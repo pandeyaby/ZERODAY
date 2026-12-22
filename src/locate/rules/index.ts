@@ -92,9 +92,10 @@ async function runEngine(
   root: string,
   files: WalkedFile[],
   cweIds: string[],
-): Promise<{ hitsByCwe: Map<string, RuleHit[]>; parsed: number; failed: number }> {
+): Promise<{ hitsByCwe: Map<string, RuleHit[]>; parsed: number; failed: number; failedPaths: string[] }> {
   const inputs: Array<{ relPath: string; lang: NonNullable<ReturnType<typeof langForPath>>; source: string }> = [];
   let failed = 0;
+  const failedPaths: string[] = [];
   for (const f of files) {
     const lang = langForPath(f.relPath);
     if (!lang) continue;
@@ -102,6 +103,7 @@ async function runEngine(
       inputs.push({ relPath: f.relPath, lang, source: fs.readFileSync(f.absPath, "utf8") });
     } catch {
       failed += 1;
+      failedPaths.push(f.relPath);
     }
   }
   let goModule: string | undefined;
@@ -112,6 +114,7 @@ async function runEngine(
   }
   const result = await analyzeProject(inputs, new Set(cweIds), { goModule });
   failed += result.failed.length;
+  failedPaths.push(...result.failed);
   const hitsByCwe = new Map<string, RuleHit[]>(cweIds.map((c) => [c, []]));
   for (const input of inputs) {
     const found = result.hits.get(input.relPath);
@@ -130,7 +133,43 @@ async function runEngine(
       });
     }
   }
-  return { hitsByCwe, parsed: inputs.length - result.failed.length, failed };
+  return { hitsByCwe, parsed: inputs.length - result.failed.length, failed, failedPaths };
+}
+
+export interface CodeHit extends RuleHit {
+  cwe: string;
+}
+
+/** Every rules hit in a tree, line by line, for all covered CWEs (used by `zeroday guard`). */
+export async function allRuleHits(root: string, only?: ReadonlySet<string>): Promise<{
+  hits: CodeHit[];
+  /** Files that were read, relative to `root`. */
+  scanned: Set<string>;
+  /** Files the engine could not analyze. */
+  failed: string[];
+  truncated?: { limit: number };
+}> {
+  const { files: walked, truncated } = walkSourceFiles(root);
+  const files = only ? walked.filter((f) => only.has(f.relPath)) : walked;
+  const engine = await runEngine(root, files, [...RULES_SUPPORTED_CWES]);
+  const others = files.filter((f) => !langForPath(f.relPath));
+  const hits: CodeHit[] = [];
+  for (const cwe of RULES_SUPPORTED_CWES) {
+    for (const h of engine.hitsByCwe.get(cwe) ?? []) hits.push({ ...h, cwe });
+    for (const h of FALLBACK[cwe]?.(others).hits ?? []) hits.push({ ...h, cwe });
+  }
+  return {
+    hits,
+    scanned: new Set(files.map((f) => f.relPath)),
+    failed: engine.failedPaths,
+    ...(truncated ? { truncated } : {}),
+  };
+}
+
+/** CWEs whose rules do not read this file's language ([] = all covered CWEs apply). */
+export function cwesNotCovering(filePath: string): string[] {
+  if (langForPath(filePath)) return [];
+  return RULES_SUPPORTED_CWES.filter((c) => !FALLBACK[c]);
 }
 
 /**

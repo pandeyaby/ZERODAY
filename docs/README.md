@@ -3,6 +3,7 @@
 | Doc | Purpose |
 |-----|---------|
 | [demo.md](./demo.md) | 3-minute demo script — CLI, Desk, pull request; offline setup and likely questions |
+| [connect.md](./connect.md) | Check every commit and pull request — git hook, GitHub, GitLab, VS Code, any CI |
 | [github-action.md](./github-action.md) | Use the Action from any repository — PR gate, baseline, advisory workflow |
 | [benchmark.md](./benchmark.md) | Measured accuracy (OWASP Benchmark Java / Python, corpus) and how to reproduce |
 | [stability.md](./stability.md) | Stable commands, output files and exit codes |

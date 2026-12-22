@@ -25,7 +25,7 @@ describe("CLI help groups", () => {
   });
 
   it("keeps the main help short and points to labs", () => {
-    assert.deepEqual(commandsIn(main.stdout, "More commands (experimental):"), ["plan", "export", "upload-sarif", "draft-fix", "play", "labs"]);
+    assert.deepEqual(commandsIn(main.stdout, "More commands (experimental):"), ["guard", "connect", "plan", "export", "upload-sarif", "draft-fix", "play", "labs"]);
     for (const hidden of ["factory", "paired-probe", "prove-doors", "gpu-evidence", "sweep"]) {
       assert.doesNotMatch(main.stdout, new RegExp(`^  ${hidden} `, "m"), hidden);
     }

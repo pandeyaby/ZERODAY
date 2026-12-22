@@ -30,6 +30,8 @@ export const SOURCE_EXTENSIONS = new Set([
   ".cjs",
   ".ts",
   ".tsx",
+  ".mts",
+  ".cts",
   ".py",
   ".rb",
   ".php",

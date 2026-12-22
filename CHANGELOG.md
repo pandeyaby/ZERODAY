@@ -3,6 +3,29 @@
 All notable changes to ZERODAY. The stable surface is defined in
 [`docs/stability.md`](./docs/stability.md).
 
+## Unreleased
+
+### Added
+- **`zeroday guard`** checks a change (staged files, uncommitted work or a pull
+  request) for vulnerabilities it introduces, for all 10 CWEs in one run. It
+  compares the code before and after, so existing findings never block and there
+  is no baseline to maintain. Offline, no keys.
+- **`zeroday connect`** wires `guard` into a repository: git hook, GitHub
+  workflow (read-only, works for forks), GitLab merge request job, VS Code task.
+  It never overwrites a file it did not write. Guide:
+  [`docs/connect.md`](./docs/connect.md). Both are experimental for now.
+
+### Fixed
+- **Vulnerabilities behind import aliases were missed.** The rules matched calls
+  by their written name, so `require("child_process").exec(…)`,
+  `import { exec as run }`, `promisify(exec)`, `import subprocess as sp` and
+  `from os import system` reported nothing. Imports are now resolved. Results on
+  the OWASP and in-repo benchmarks are unchanged.
+- **Confidence no longer depends on declaration order.** Request input read in a
+  helper declared after its caller was reported as "built at runtime" (medium)
+  instead of "request input reaches this call" (high).
+- **`.mts` and `.cts` files were never scanned**, without a notice.
+
 ## 1.0.1
 
 Security and correctness release from a pre-launch audit. **Upgrade from
