@@ -3,7 +3,10 @@
 All notable changes to ZERODAY. The stable surface is defined in
 [`docs/stability.md`](./docs/stability.md).
 
-## Unreleased
+## 1.1.0
+
+Check every commit and pull request with one setup command, and three fixes for
+vulnerabilities the rules missed or under-rated.
 
 ### Added
 - **`zeroday guard`** checks a change (staged files, uncommitted work or a pull
