@@ -452,6 +452,17 @@ class FileAnalyzer {
         case "variable_declarator": {
           // const x = require("./x") / const { a, b: c } = require("./x")
           const v = n.childForFieldName("value");
+          // const run = promisify(exec) / util.promisify(require("child_process").exec): same function, other name
+          if (v?.type === "call_expression" && /(?:^|\.)promisify$/.test(v.childForFieldName("function")?.text ?? "")) {
+            const id = n.childForFieldName("name");
+            const inner = v.childForFieldName("arguments")?.namedChildren[0]?.text;
+            const full = inner && this.importedName(inner);
+            const cut = full ? full.indexOf(".") : -1;
+            if (full && cut > 0 && id?.type === "identifier") {
+              this.imports.set(id.text, { spec: full.slice(0, cut), name: full.slice(cut + 1) });
+            }
+            return;
+          }
           if (v?.type === "call_expression" && v.childForFieldName("function")?.text === "require") {
             const spec = str(v.childForFieldName("arguments")?.namedChildren[0]);
             const target = n.childForFieldName("name");
@@ -557,7 +568,13 @@ class FileAnalyzer {
     const key = `${this.relPath}:${def.startIndex}`;
     if (stack.includes(key)) return undefined;
     const sig = `${key}|${argVals.map((v) => `${+v.tainted}${+v.dynamic}${(v.clean ?? []).join("+")}${v.num ?? ""}`).join(",")}`;
-    const cached = this.summaries.get(sig);
+    // Request input flowing in: analyze the callee for real so its sinks are reported.
+    const reporting = !callerSuppressed && this.suppress === 0 && argVals.some((v) => v.tainted);
+    // The result depends on the call chain (depth limit, recursion guard), and a
+    // silent run reports nothing: reuse only what was computed in the same situation,
+    // or findings would depend on the order files are analyzed in.
+    const memo = `${reporting ? "report" : "silent"}|${stack.join(">")}|${sig}`;
+    const cached = this.summaries.get(memo);
     if (cached) return cached;
 
     const env: Env = new Map();
@@ -567,8 +584,6 @@ class FileAnalyzer {
     });
     const body = def.childForFieldName("body");
     let result: Val;
-    // Request input flowing in: analyze the callee for real so its sinks are reported.
-    const reporting = !callerSuppressed && this.suppress === 0 && argVals.some((v) => v.tainted);
     if (!reporting) this.suppress++;
     stack.push(key);
     this.returns.push([]);
@@ -585,7 +600,7 @@ class FileAnalyzer {
       stack.pop();
       if (!reporting) this.suppress--;
     }
-    this.summaries.set(sig, result);
+    this.summaries.set(memo, result);
     return result;
   }
 
@@ -594,7 +609,38 @@ class FileAnalyzer {
   }
 
   private matches(re: RegExp | undefined, call: CallShape): boolean {
-    return !!re && (re.test(call.callee) || (!!call.typed && re.test(call.typed)));
+    if (!re) return false;
+    if (re.test(call.callee) || (!!call.typed && re.test(call.typed))) return true;
+    const full = this.importedName(call.callee);
+    return !!full && re.test(full);
+  }
+
+  /**
+   * The name behind an import: `sp.run` → `subprocess.run`, `system` → `os.system`,
+   * `require("child_process").exec` → `child_process.exec`. JS: Node built-ins with
+   * sinks only, whose exports are always called by these names.
+   */
+  private importedName(callee: string): string | undefined {
+    if (this.fam === "js") {
+      const inline = /^require\(\s*["'`]([^"'`]+)["'`]\s*\)\.([\w$.]+)$/.exec(callee);
+      if (inline) {
+        const mod = NODE_MODULE.exec(inline[1]!)?.[1];
+        return mod && `${mod}.${inline[2]}`;
+      }
+    } else if (this.fam !== "py") return undefined;
+    const dot = callee.indexOf(".");
+    const head = dot < 0 ? callee : callee.slice(0, dot);
+    const rest = dot < 0 ? "" : callee.slice(dot);
+    const imp = this.imports.get(head);
+    if (!imp || imp.spec.startsWith(".")) return undefined;
+    if (this.fam === "js") {
+      const mod = NODE_MODULE.exec(imp.spec)?.[1];
+      if (!mod) return undefined;
+      return imp.name === "*" || imp.name === "default" ? `${mod}${rest}` : `${mod}.${imp.name}${rest}`;
+    }
+    if (imp.name !== "*") return `${imp.spec}.${imp.name}${rest}`;
+    // `import os.path` binds `os`: the written name is already the full one.
+    return imp.spec.startsWith(`${head}.`) ? undefined : `${imp.spec}${rest}`;
   }
 
   private isSinkCallee(call: CallShape): boolean {
@@ -1417,6 +1463,9 @@ function dedupe(hits: EngineHit[]): EngineHit[] {
   }
   return [...best.values()].sort((a, b) => a.startLine - b.startLine || b.score - a.score);
 }
+
+/** Node built-ins that hold sinks, with or without the `node:` prefix. */
+const NODE_MODULE = /^(?:node:)?(child_process|fs|vm)(?:\/promises)?$/;
 
 const JS_EXTS = ["", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".mts", ".cts"];
 

@@ -966,6 +966,82 @@ program
     }
   });
 
+program
+  .command("guard")
+  .description(
+    "Check a change for vulnerabilities it introduces: staged files, uncommitted work, or a pull request. Compares before and after, so existing findings never block. Offline, no keys.",
+  )
+  .option("--repo <path>", "Git repository", ".")
+  .option("--staged", "Check what is staged for commit (pre-commit hook)")
+  .option("--since <ref>", "Check everything since the merge base with this ref (CI: the target branch)")
+  .option("--strict", "Also fail on medium-confidence findings", false)
+  .option("--fail-on-partial", "Exit 2 when some changed code could not be checked", false)
+  .option("--output <dir>", "Also write guard.json, guard.sarif, guard.md and gl-code-quality-report.json")
+  .option("--json", "Print the result JSON", false)
+  .action(async (opts: { repo: string; staged?: boolean; since?: string; strict: boolean; failOnPartial: boolean; output?: string; json: boolean }) => {
+    try {
+      const { guard } = await import("../src/guard/index");
+      const out = await import("../src/guard/output");
+      const r = await guard({
+        repo: opts.repo,
+        ...(opts.staged ? { staged: true } : {}),
+        ...(opts.since !== undefined ? { since: opts.since } : {}),
+        strict: opts.strict,
+      });
+      if (opts.output) {
+        const dir = path.resolve(opts.output);
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(path.join(dir, "guard.json"), JSON.stringify(r, null, 2) + "\n");
+        fs.writeFileSync(path.join(dir, "guard.sarif"), JSON.stringify(out.toGuardSarif(r), null, 2) + "\n");
+        fs.writeFileSync(path.join(dir, "guard.md"), out.toMarkdown(r));
+        fs.writeFileSync(path.join(dir, "gl-code-quality-report.json"), JSON.stringify(out.toCodeQuality(r), null, 2) + "\n");
+      }
+      if (opts.json) console.log(JSON.stringify(r, null, 2));
+      else console.log(out.toText(r));
+      if (process.env.GITHUB_ACTIONS === "true") {
+        if (!opts.json && r.findings.length > 0) console.log(out.toAnnotations(r));
+        if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, out.toMarkdown(r));
+      }
+      if (!r.ok) process.exitCode = 1;
+      else if (opts.failOnPartial && r.notChecked.length > 0) process.exitCode = 2;
+    } catch (e) {
+      // Not checked is not clean: fail with a code of its own.
+      console.error(`ZERODAY guard could not check this change: ${(e as Error).message}`);
+      process.exitCode = 2;
+    }
+  });
+
+program
+  .command("connect")
+  .description("Wire `guard` into a repository: git hook, GitHub or GitLab pipeline, VS Code task. Picks what fits; never overwrites your files.")
+  .argument("[targets...]", "hook, github, gitlab, vscode (default: detected)")
+  .option("--repo <path>", "Git repository", ".")
+  .option("--dry-run", "Show what would be written", false)
+  .option("--print <target>", "Print one configuration instead of writing files")
+  .action(async (targets: string[], opts: { repo: string; dryRun: boolean; print?: string }) => {
+    try {
+      const { connect, printTarget, TARGETS } = await import("../src/guard/connect");
+      const known = (t: string) => {
+        const hit = TARGETS.find((x) => x === t.toLowerCase());
+        if (!hit) throw new Error(`unknown target "${t}" (use ${TARGETS.join(", ")})`);
+        return hit;
+      };
+      if (opts.print) {
+        process.stdout.write(printTarget(known(opts.print)));
+        return;
+      }
+      const { top, steps } = connect({ repo: opts.repo, targets: targets.map(known), dryRun: opts.dryRun });
+      console.log(`ZERODAY connect: ${top}${opts.dryRun ? " (dry run, nothing written)" : ""}`);
+      for (const s of steps) console.log(`  ${s.status.padEnd(9)} ${s.file}${s.note ? `\n            ${s.note}` : ""}`);
+      const shared = steps.filter((s) => s.target !== "hook" && (s.status === "created" || s.status === "updated"));
+      if (shared.length > 0 && !opts.dryRun) console.log(`Next: commit ${shared.map((s) => s.file).join(", ")} so everyone on the repository gets the check.`);
+      if (steps.some((s) => s.status === "manual")) process.exitCode = 1;
+    } catch (e) {
+      console.error(`connect failed: ${(e as Error).message}`);
+      process.exitCode = 2;
+    }
+  });
+
 const antares = program
   .command("antares")
   .description(
@@ -3571,7 +3647,7 @@ live
 // flags, output files and exit codes follow semver. Everything else may change.
 const STABLE_COMMANDS = new Set(["mvp", "locate", "scan", "antares", "verify", "operate", "doctor"]);
 // Experimental but part of the everyday flow: shown under the core commands.
-const MORE_COMMANDS = new Set(["plan", "export", "upload-sarif", "draft-fix", "play"]);
+const MORE_COMMANDS = new Set(["guard", "connect", "plan", "export", "upload-sarif", "draft-fix", "play"]);
 // Everything else is listed by `zeroday labs` instead of the main help. The
 // commands themselves keep working unchanged.
 const labsCommands = program.commands.filter(

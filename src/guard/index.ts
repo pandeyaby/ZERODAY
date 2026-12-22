@@ -1,0 +1,244 @@
+/**
+ * `zeroday guard` — check a change (commit, pull request, working tree) for
+ * vulnerabilities it introduces.
+ *
+ * Scans the source tree before and after the change with every rules CWE and
+ * reports only what is new. Files linked to the changed ones are analyzed too, so
+ * request input that reaches a sink through an unchanged file is found, and
+ * existing findings never block unrelated work: no baseline file to maintain.
+ *
+ * Offline and keyless. Rules only: Antares is not used here.
+ */
+
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { allRuleHits, cwesNotCovering, type CodeHit } from "../locate/rules/index";
+import { walkSourceFiles } from "../locate/rules/walk";
+import { isLowPriorityPath } from "../locate/test-paths";
+import { affectedFiles } from "./affected";
+import { baseCommit, changes, isSource, openRepo, writeCommit, writeStaged, writeWorkingTree } from "./git";
+
+export { GuardError } from "./git";
+
+/** Request input traced to a sink: the "high confidence" operating point of docs/benchmark.md. */
+export const BLOCK_SCORE = 85;
+
+export interface GuardOptions {
+  repo: string;
+  /** Compare with the merge base of this ref. Default: HEAD (uncommitted changes). */
+  since?: string;
+  /** Check exactly what is staged (pre-commit). */
+  staged?: boolean;
+  /** Analyze every file, not only those the change can affect (same result, slower). */
+  full?: boolean;
+  /** Block on lower-confidence findings too. */
+  strict?: boolean;
+}
+
+export interface GuardFinding {
+  cwe: string;
+  ruleId: string;
+  file: string;
+  line: number;
+  endLine: number;
+  title: string;
+  note: string;
+  confidence: "high" | "medium";
+  /** Fails the check (exit 1). False: shown as a warning. */
+  blocking: boolean;
+  /** Stable across line shifts. */
+  fingerprint: string;
+}
+
+export interface GuardResult {
+  schema: "zeroday.guard/v1";
+  needs_human: true;
+  ok: boolean;
+  scope: "staged" | "since" | "working-tree";
+  base: string | null;
+  filesChanged: number;
+  findings: GuardFinding[];
+  /** New findings accepted with a `zeroday-ignore` comment. */
+  suppressed: Array<GuardFinding & { reason: string }>;
+  /** Findings that were already there before the change, in the files it can affect. */
+  existing: number;
+  /** Findings present before and gone now. */
+  fixed: number;
+  /** Changed code that was not, or not fully, checked. Never read as clean. */
+  notChecked: string[];
+}
+
+interface Tree {
+  root: string;
+  hits: CodeHit[];
+  scanned: Set<string>;
+  failed: string[];
+  truncated?: { limit: number };
+}
+
+const IGNORE = /zeroday-ignore\s+((?:CWE-\d+[\s,]*)+):\s*(\S.*)/i;
+
+/** The reason in a `zeroday-ignore CWE-89: reason` comment on the finding's line or the line above. */
+function ignoreReason(lines: string[], hit: CodeHit): string | null {
+  for (let n = Math.max(1, hit.startLine - 1); n <= Math.min(hit.endLine, hit.startLine + 20); n++) {
+    const m = IGNORE.exec(lines[n - 1] ?? "");
+    if (m && m[1]!.toUpperCase().split(/[\s,]+/).includes(hit.cwe)) {
+      return m[2]!.replace(/\s*(?:\*\/|-->|#})\s*$/, "").trim();
+    }
+  }
+  return null;
+}
+
+/** Identity of a finding that survives line shifts and renames: rule + file + the flagged code. */
+function keyed(tree: Tree, renamed?: Map<string, string>): Map<string, Array<{ hit: CodeHit; file: string; lines: string[] }>> {
+  const cache = new Map<string, string[]>();
+  const out = new Map<string, Array<{ hit: CodeHit; file: string; lines: string[] }>>();
+  for (const hit of tree.hits) {
+    let lines = cache.get(hit.filePath);
+    if (!lines) {
+      lines = fs.readFileSync(path.join(tree.root, hit.filePath), "utf8").split(/\r?\n/);
+      cache.set(hit.filePath, lines);
+    }
+    const file = renamed?.get(hit.filePath) ?? hit.filePath;
+    const code = lines.slice(hit.startLine - 1, hit.endLine).join(" ").replace(/\s+/g, " ").trim();
+    const key = [hit.cwe, hit.ruleId, file, code].join("\0");
+    const list = out.get(key) ?? [];
+    list.push({ hit, file, lines });
+    out.set(key, list);
+  }
+  return out;
+}
+
+const isHigh = (e: { hit: CodeHit }) => e.hit.score >= BLOCK_SCORE;
+/** Orders "how bad" a line's findings are: high confidence first, then how many. */
+const count = (list: Array<{ hit: CodeHit }> = []) => list.filter(isHigh).length * 1_000_000 + list.length;
+
+export async function guard(opts: GuardOptions): Promise<GuardResult> {
+  if (opts.staged && opts.since !== undefined) throw new Error("--staged and --since cannot be combined");
+  const repo = openRepo(path.resolve(opts.repo));
+  const base = baseCommit(repo, opts.since);
+  const diff = changes(repo, base, opts.staged === true);
+  const result: GuardResult = {
+    schema: "zeroday.guard/v1",
+    needs_human: true,
+    ok: true,
+    scope: opts.staged ? "staged" : opts.since !== undefined ? "since" : "working-tree",
+    base,
+    filesChanged: diff.changed.size,
+    findings: [],
+    suppressed: [],
+    existing: 0,
+    fixed: 0,
+    notChecked: [],
+  };
+  if (!diff.touchesSource) {
+    result.notChecked = notChecked(diff.changed, { root: "", hits: [], scanned: new Set(), failed: [] });
+    return result;
+  }
+
+  const scratch = fs.mkdtempSync(path.join(os.tmpdir(), "zeroday-guard-"));
+  try {
+    const beforeRoot = path.join(scratch, "before");
+    const afterRoot = path.join(scratch, "after");
+    fs.mkdirSync(beforeRoot);
+    fs.mkdirSync(afterRoot);
+    if (base) writeCommit(repo, base, beforeRoot, scratch);
+    if (opts.staged) writeStaged(repo, afterRoot);
+    else writeWorkingTree(repo, afterRoot);
+
+    // go.mod names the module every Go import starts with: treat a change to it as global.
+    const global = opts.full === true || [...diff.changed].some((f) => path.basename(f) === "go.mod");
+    const roots = [beforeRoot, afterRoot];
+    const affected = global ? undefined : affectedFiles(roots, roots.map((r) => walkSourceFiles(r).files.map((f) => f.relPath)));
+    const seeds = new Set([...diff.changed, ...diff.gone]);
+    let after: Tree;
+    let known: ReturnType<typeof keyed>;
+    let current: ReturnType<typeof keyed>;
+    for (;;) {
+      const only = affected?.(seeds);
+      after = { root: afterRoot, ...(await allRuleHits(afterRoot, only)) };
+      known = keyed({ root: beforeRoot, ...(await allRuleHits(beforeRoot, only)) }, diff.renamed);
+      current = keyed(after);
+      if (!affected) break;
+      // A dangerous call in an unchanged file may have been reachable already, from
+      // a caller outside this set. Add the callers of such files before calling it new.
+      const more = [...current].flatMap(([key, list]) => {
+        const file = list[0]!.file;
+        return seeds.has(file) || count(list) <= count(known.get(key)) ? [] : [file];
+      });
+      if (more.length === 0) break;
+      for (const f of more) seeds.add(f);
+    }
+
+    for (const [key, list] of current) {
+      const had = known.get(key) ?? [];
+      const high = list.filter(isHigh);
+      const medium = list.filter((e) => !isHigh(e));
+      // The same line copied once more is one new finding. So is a line that was
+      // only suspicious before and is now reached by request input: the change can
+      // be in another file.
+      const newHigh = Math.max(0, high.length - had.filter(isHigh).length);
+      const newMedium = Math.max(0, list.length - had.length - newHigh);
+      const fresh = [...high.slice(high.length - newHigh), ...medium.slice(medium.length - newMedium)];
+      result.existing += list.length - fresh.length;
+      fresh.forEach((entry, i) => {
+        const { hit, file, lines } = entry;
+        const finding: GuardFinding = {
+          cwe: hit.cwe,
+          ruleId: hit.ruleId,
+          file,
+          line: hit.startLine,
+          endLine: hit.endLine,
+          title: hit.title,
+          note: hit.note,
+          confidence: isHigh(entry) ? "high" : "medium",
+          blocking: (isHigh(entry) || opts.strict === true) && !isLowPriorityPath(file),
+          fingerprint: createHash("sha256").update(`${key}\0${had.length + i}`).digest("hex").slice(0, 32),
+        };
+        const reason = ignoreReason(lines, hit);
+        if (reason) result.suppressed.push({ ...finding, blocking: false, reason });
+        else result.findings.push(finding);
+      });
+    }
+    for (const [key, list] of known) result.fixed += Math.max(0, list.length - (current.get(key)?.length ?? 0));
+
+    result.findings.sort(
+      (a, b) =>
+        Number(b.blocking) - Number(a.blocking) ||
+        Number(b.confidence === "high") - Number(a.confidence === "high") ||
+        a.file.localeCompare(b.file) ||
+        a.line - b.line,
+    );
+    result.notChecked = notChecked(diff.changed, after);
+    result.ok = !result.findings.some((f) => f.blocking);
+    return result;
+  } finally {
+    fs.rmSync(scratch, { recursive: true, force: true });
+  }
+}
+
+/** Changed source files the rules did not read, or read for some CWEs only. */
+function notChecked(changed: Set<string>, after: Tree): string[] {
+  const out: string[] = [];
+  if (after.truncated) {
+    out.push(`the scan stopped at ${after.truncated.limit} source files (raise ZERODAY_RULES_MAX_FILES)`);
+  }
+  const failed = new Set(after.failed);
+  for (const file of [...changed].sort()) {
+    if (UNREAD.test(file)) out.push(`${file}: no rules for this language`);
+    if (!isSource(file) || file.toLowerCase().endsWith(".sql")) continue;
+    if (failed.has(file)) out.push(`${file}: could not be analyzed`);
+    else if (!after.scanned.has(file)) {
+      out.push(`${file}: skipped (over 512 KiB, a link, or in a build / vendor folder)`);
+    } else {
+      const missing = cwesNotCovering(file);
+      if (missing.length > 0) out.push(`${file}: not checked for ${missing.join(", ")} (no rules for this language)`);
+    }
+  }
+  return out;
+}
+
+/** Program source in languages no rule reads. */
+const UNREAD = /\.(?:c|cc|cpp|cxx|h|hpp|rs|kt|kts|scala|swift|m|mm|pl|pm|lua|ex|exs|erl|clj|groovy|dart|vb|fs|sh|bash|ps1|vue|svelte|jsp|erb|aspx|cshtml|sol)$/i;

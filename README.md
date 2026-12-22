@@ -193,7 +193,20 @@ Every run writes one folder (default `zeroday-reports/<advisory>-<timestamp>/`, 
 output files and exit codes are listed in [`docs/stability.md`](./docs/stability.md)
 ([`CHANGELOG.md`](./CHANGELOG.md) for changes).
 
-### In CI
+### On every commit and pull request
+
+```bash
+cd your-repo && npx zeroday-cli connect
+```
+
+This adds a pre-commit hook and a GitHub or GitLab check that run
+`zeroday guard`: it compares the code before and after a change and blocks only
+what the change introduces. Existing findings never block, nothing is uploaded,
+and code it could not read is listed instead of passed as clean. Editor task,
+other CI systems, organization-wide setup and limits:
+[`docs/connect.md`](./docs/connect.md).
+
+### One CWE or advisory in CI
 
 Add the Action to any repository — it brings its own ZERODAY. On a pull request
 it scans the files the PR changed, uploads SARIF to Code Scanning and posts a
