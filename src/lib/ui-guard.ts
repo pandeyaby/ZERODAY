@@ -3,8 +3,12 @@
  *
  * The Desk runs scans and writes reports on the machine it runs on, so it only
  * answers:
+ *  - without a token only when it listens on this machine alone. The Host header
+ *    proves nothing: any client can send "Host: localhost". scripts/desk-server.mjs
+ *    knows the listen address and says so with ZERODAY_UI_LOOPBACK; started any
+ *    other way, the Desk asks for a token;
  *  - on loopback hosts (localhost / 127.0.0.1 / ::1) — a foreign Host header is
- *    refused, which also defeats DNS rebinding;
+ *    refused, which defeats DNS rebinding;
  *  - on hosts listed in ZERODAY_UI_ALLOWED_HOSTS, and only when ZERODAY_UI_TOKEN
  *    is set;
  *  - with the token (cookie, `Authorization: Bearer`, or `?token=` once) on every
@@ -31,6 +35,8 @@ export interface GuardRequest {
 }
 
 export interface GuardEnv {
+  /** The server listens on a loopback address only (set by scripts/desk-server.mjs). */
+  loopback?: boolean;
   token?: string;
   allowedHosts?: string;
 }
@@ -83,6 +89,16 @@ export function checkUiRequest(req: GuardRequest, env: GuardEnv): GuardResult {
     }
   }
 
+  if (!token && !env.loopback) {
+    return {
+      ok: false,
+      status: 403,
+      error:
+        "Desk needs a token when it is not limited to this machine. Start it with `npm run play` (this machine only), " +
+        "with the Docker image's default command (prints a link with a token), or set ZERODAY_UI_TOKEN.",
+    };
+  }
+
   let setTokenCookie = false;
   if (token) {
     const bearer = /^Bearer\s+(.+)$/i.exec(req.authorization ?? "")?.[1]?.trim();
@@ -118,4 +134,21 @@ export function checkUiRequest(req: GuardRequest, env: GuardEnv): GuardResult {
   }
 
   return { ok: true, setTokenCookie };
+}
+
+/** Shown for a moment after `?token=`: continues to the same page without the token. */
+export function tokenLandingPage(pathname: string, search: string): string {
+  const params = new URLSearchParams(search);
+  params.delete("token");
+  const qs = params.toString();
+  // One leading slash: "//host/…" would leave the Desk.
+  const to = `/${pathname.replace(/^[/\\]+/, "")}${qs ? `?${qs}` : ""}`.replace(
+    /[&<>"']/g,
+    (c) => `&#${c.charCodeAt(0)};`,
+  );
+  return (
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ZERODAY Desk</title>` +
+    `<meta http-equiv="refresh" content="0;url=${to}"></head>` +
+    `<body><p>Signed in. <a href="${to}">Open the Desk</a></p></body></html>\n`
+  );
 }

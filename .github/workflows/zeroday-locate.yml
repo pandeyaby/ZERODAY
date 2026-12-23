@@ -73,6 +73,30 @@ jobs:
       - name: Docker image build
         run: docker build -t zeroday:ci .
 
+      - name: Docker image asks for a token, whatever the Host header claims
+        run: |
+          set -euo pipefail
+          docker run -d --name desk -p 3000:3000 zeroday:ci
+          for _ in $(seq 1 30); do
+            code="$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/api/health || true)"
+            [ "$code" = 401 ] && break
+            sleep 1
+          done
+          docker logs desk
+          expect() { got="$(curl -s -o /dev/null -w '%{http_code}' "${@:2}")"; echo "$got (want $1): ${*:2}"; [ "$got" = "$1" ]; }
+          ip="$(hostname -I | awk '{print $1}')"
+          token="$(docker logs desk | grep -o 'token=[0-9a-f]*' | cut -d= -f2)"
+          test "${#token}" = 48
+          expect 401 http://localhost:3000/play
+          expect 401 -H 'Host: localhost' "http://$ip:3000/api/reports"
+          expect 401 -H 'Host: localhost' -H 'Content-Type: application/json' -X POST -d '{"action":"rules","repo":".","cwe":"CWE-89"}' "http://$ip:3000/api/desk"
+          expect 200 -H "Authorization: Bearer $token" http://localhost:3000/api/health
+          # The printed link signs the browser in; the cookie then opens the Desk.
+          expect 200 -c /tmp/desk.jar "http://localhost:3000/play?token=$token"
+          expect 200 -b /tmp/desk.jar http://localhost:3000/play
+          expect 200 -b /tmp/desk.jar "http://localhost:3000/api/reports"
+          docker rm -f desk
+
       - name: npm package (zeroday-cli) — pack + install + smoke from a clean project
         run: |
           set -euo pipefail

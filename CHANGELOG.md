@@ -3,6 +3,25 @@
 All notable changes to ZERODAY. The stable surface is defined in
 [`docs/stability.md`](./docs/stability.md).
 
+## Unreleased
+
+### Security
+- **The Desk no longer trusts `Host: localhost`.** With the Docker image's port
+  published on a network interface (`-p 3000:3000`), anyone who could reach it
+  and sent that header could read reports and start scans without a token.
+  Affects every version with the Docker image; `-p 127.0.0.1:3000:3000`, as
+  documented, was not reachable from the network.
+
+### Fixed
+- **Opening the Desk with `?token=…` failed with HTTP 500**, so a Desk protected
+  by `ZERODAY_UI_TOKEN` could not be opened in a browser as documented.
+
+### Changed
+- **The Docker image always asks for a token** and prints a link that contains
+  one. Set `ZERODAY_UI_TOKEN` to choose it. `npm run play` and `npm start` work
+  as before, without a token, on `127.0.0.1`; with `-H <other address>` they now
+  use a token too. `next start` run directly needs `ZERODAY_UI_TOKEN`.
+
 ## 1.1.1
 
 Supply-chain release: a smaller install with pinned dependencies, and a CI and
