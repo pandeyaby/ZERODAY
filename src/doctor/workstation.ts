@@ -6,6 +6,7 @@
  * loadGpuEvidence + loadOrgCassette loaders — no reimplementation.
  */
 
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -189,11 +190,10 @@ function checkCassetteFixture(
 }
 
 function checkProveDoorsEntrypoints(cwd: string): DoctorCheck {
-  // index.mjs: the compiled CLI of the npm package.
-  const cliEntry = ["index.ts", "index.mjs"].map((f) => path.join(cwd, "cli", f)).find((p) => fs.existsSync(p));
+  const cliEntry = path.join(cwd, "cli", "index.ts");
   const strangerScript = path.join(cwd, "scripts", "stranger-verify.sh");
   const missing: string[] = [];
-  if (!cliEntry) missing.push("cli/index.ts");
+  if (!fs.existsSync(cliEntry)) missing.push("cli/index.ts");
   if (!fs.existsSync(strangerScript)) missing.push("scripts/stranger-verify.sh");
   if (missing.length > 0) {
     return {
@@ -208,6 +208,32 @@ function checkProveDoorsEntrypoints(cwd: string): DoctorCheck {
     detail:
       "Entrypoints resolvable: cli/index.ts (prove-doors) + scripts/stranger-verify.sh",
   };
+}
+
+/** The npm package holds the CLI compiled; a clone holds its TypeScript sources. */
+function isInstalledPackage(cwd: string): boolean {
+  return fs.existsSync(path.join(cwd, "cli", "index.mjs")) && !fs.existsSync(path.join(cwd, "cli", "index.ts"));
+}
+
+const GRAMMARS = ["javascript", "typescript", "tsx", "python", "java", "go"];
+
+/** npm package: the parsers `locate`, `scan` and `guard` read code with. */
+function checkRulesEngine(cwd: string): DoctorCheck {
+  const missing = GRAMMARS.filter((g) => {
+    const st = fs.statSync(path.join(cwd, "grammars", `tree-sitter-${g}.wasm`), { throwIfNoEntry: false });
+    return !st?.isFile() || st.size === 0;
+  });
+  return missing.length > 0
+    ? { id: "rules_engine", ok: false, detail: `Language parsers missing: ${missing.join(", ")} — reinstall zeroday-cli` }
+    : { id: "rules_engine", ok: true, detail: `Language parsers present: ${GRAMMARS.join(", ")}` };
+}
+
+/** npm package: guard, connect and --changed-since compare git commits. */
+function checkGit(): DoctorCheck {
+  const r = spawnSync("git", ["--version"], { encoding: "utf8" });
+  return r.status === 0
+    ? { id: "git", ok: true, detail: `${r.stdout.trim()} usable (guard, connect, --changed-since)` }
+    : { id: "git", ok: false, detail: "git not found on PATH — guard, connect and --changed-since need it" };
 }
 
 function checkNoLiveGpu(): DoctorCheck {
@@ -230,12 +256,13 @@ export function runDoctor(opts: RunDoctorOptions = {}): DoctorResult {
   const nodeVersion = opts.nodeVersion?.trim() || process.version;
   const minMajor = opts.minNodeMajor ?? 20;
 
+  const installed = isInstalledPackage(cwd);
   const checks: DoctorCheck[] = [
     checkNodeRuntime(nodeVersion, minMajor),
-    checkPackageScripts(packageJsonPath),
+    installed ? checkRulesEngine(cwd) : checkPackageScripts(packageJsonPath),
     checkGpuEvidence(cwd, opts.gpuEvidencePath),
     checkCassetteFixture(cwd, opts.cassettePath),
-    checkProveDoorsEntrypoints(cwd),
+    installed ? checkGit() : checkProveDoorsEntrypoints(cwd),
     checkNoLiveGpu(),
   ];
 
@@ -289,7 +316,7 @@ export function formatDoctorBanner(result: DoctorResult): string {
     "Honesty: fail-closed · historical gpu-evidence only · no RunPod · no live GPU · localization ≠ exploitability",
   );
   lines.push(
-    `Keyless local-brain checklist: npm run zeroday -- doctor --local-brain · default evidence: ${GPU_EVIDENCE_REL}`,
+    `Keyless local-brain checklist: ${isInstalledPackage(DOCTOR_REPO_ROOT) ? "zeroday" : "npm run zeroday --"} doctor --local-brain · default evidence: ${GPU_EVIDENCE_REL}`,
   );
   lines.push("");
   return lines.join("\n");
