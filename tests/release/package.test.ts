@@ -4,7 +4,9 @@
 
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { absoluteReadmeLinks, buildManifest, NPM_PACKAGE_NAME } from "../../scripts/pack-cli.mjs";
@@ -15,15 +17,43 @@ import { runRulesLocalization } from "../../src/locate/index.ts";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const rootPkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
 
+const rootLock = JSON.parse(fs.readFileSync(path.join(root, "package-lock.json"), "utf8"));
+
 describe("npm CLI package (zeroday-cli)", () => {
-  it("manifest is CLI-only: bin zeroday, deps commander + tsx + web-tree-sitter", () => {
-    const m = buildManifest(rootPkg);
+  it("manifest is CLI-only: bin zeroday, deps commander + web-tree-sitter", () => {
+    const m = buildManifest(rootPkg, rootLock);
     assert.equal(m.name, NPM_PACKAGE_NAME);
     assert.equal(m.version, rootPkg.version);
     assert.deepEqual(m.bin, { zeroday: "bin/zeroday.mjs" });
-    assert.deepEqual(Object.keys(m.dependencies).sort(), ["commander", "tsx", "web-tree-sitter"]);
-    for (const v of Object.values(m.dependencies)) assert.ok(v, "dependency version resolved");
+    assert.deepEqual(Object.keys(m.dependencies).sort(), ["commander", "web-tree-sitter"]);
+    for (const [name, v] of Object.entries(m.dependencies)) {
+      assert.match(v as string, /^\d+\.\d+\.\d+$/, `${name}: exact version, not a range`);
+      assert.equal(v, rootLock.packages[`node_modules/${name}`].version, `${name}: the tested version`);
+    }
     assert.ok(!("private" in m), "published manifest must not be private");
+  });
+
+  it("refuses a dependency that brings its own dependencies", () => {
+    const lock = structuredClone(rootLock);
+    lock.packages["node_modules/commander"].dependencies = { "left-pad": "^1.0.0" };
+    assert.throws(() => buildManifest(rootPkg, lock), /commander now depends on left-pad/);
+  });
+
+  it("is published compiled and runs without tsx", () => {
+    // Staged outside the repo, where neither tsx nor the TypeScript sources can be found.
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "zd-pack-"));
+    const staged = path.join(dir, "package");
+    execFileSync(process.execPath, [path.join(root, "scripts/pack-cli.mjs"), "--no-pack", "--out", staged], { encoding: "utf8" });
+    assert.ok(fs.existsSync(path.join(staged, "cli/index.mjs")));
+    assert.ok(!fs.existsSync(path.join(staged, "cli/index.ts")) && !fs.existsSync(path.join(staged, "src/version.ts")));
+    fs.mkdirSync(path.join(dir, "node_modules"));
+    for (const name of ["commander", "web-tree-sitter"]) {
+      fs.cpSync(path.join(root, "node_modules", name), path.join(dir, "node_modules", name), { recursive: true });
+    }
+    const run = (...args: string[]) => execFileSync(process.execPath, [path.join(staged, "bin/zeroday.mjs"), ...args], { cwd: dir, encoding: "utf8" });
+    assert.equal(run("--version").trim(), rootPkg.version);
+    const out = run("locate", "--cwe", "CWE-89", "--rules", "--offline", "--repo", path.join(root, "fixtures/locate/rules-sample"), "--output", path.join(dir, "out"));
+    assert.match(out, /Findings : 1/);
   });
 
   it("bin launcher exists and is executable", () => {

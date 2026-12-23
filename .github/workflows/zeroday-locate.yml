@@ -81,6 +81,7 @@ jobs:
           mkdir -p /tmp/consumer && cd /tmp/consumer
           npm init -y >/dev/null
           npm install --no-audit --no-fund "$tgz"
+          node "$GITHUB_WORKSPACE/scripts/assert-cli-install.mjs" .
           npx --no-install zeroday --version
           npx --no-install zeroday mvp
 

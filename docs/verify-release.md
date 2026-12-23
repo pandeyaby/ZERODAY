@@ -78,6 +78,16 @@ docker buildx imagetools inspect ghcr.io/pandeyaby/zeroday:latest   # digest of 
 npm install "zeroday-cli@$V" && npm audit signatures
 ```
 
+### Dependencies
+
+The package has two dependencies, `commander` and `web-tree-sitter`, each at the
+one exact version the release was tested with. Neither has dependencies of its
+own and neither runs a script on install, so `npm ls --all` shows three packages
+in total and `npm install --ignore-scripts` works. The release stops if an
+installed version or hash differs from the tested lockfile. A security fix in a
+dependency reaches you with the next ZERODAY release; to force one sooner, use
+`overrides` in your own `package.json`.
+
 ## What this does not prove
 
 A valid signature says *where and how* an artifact was built, not that it is

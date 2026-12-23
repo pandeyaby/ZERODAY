@@ -189,10 +189,11 @@ function checkCassetteFixture(
 }
 
 function checkProveDoorsEntrypoints(cwd: string): DoctorCheck {
-  const cliEntry = path.join(cwd, "cli", "index.ts");
+  // index.mjs: the compiled CLI of the npm package.
+  const cliEntry = ["index.ts", "index.mjs"].map((f) => path.join(cwd, "cli", f)).find((p) => fs.existsSync(p));
   const strangerScript = path.join(cwd, "scripts", "stranger-verify.sh");
   const missing: string[] = [];
-  if (!fs.existsSync(cliEntry)) missing.push("cli/index.ts");
+  if (!cliEntry) missing.push("cli/index.ts");
   if (!fs.existsSync(strangerScript)) missing.push("scripts/stranger-verify.sh");
   if (missing.length > 0) {
     return {
