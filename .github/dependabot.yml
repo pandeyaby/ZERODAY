@@ -1,0 +1,27 @@
+# Weekly update pull requests. Security updates are opened as soon as an
+# advisory is published (when enabled in the repository's security settings).
+# The cooldown avoids adopting a release that is found malicious within days.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.github/actions/zeroday-locate-gate
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]

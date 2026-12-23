@@ -3,6 +3,19 @@
 All notable changes to ZERODAY. The stable surface is defined in
 [`docs/stability.md`](./docs/stability.md).
 
+## Unreleased
+
+### Security
+- **Every GitHub Action used by the workflows and by the published
+  `zeroday-locate-gate` Action is pinned to a commit**, so a moved tag cannot
+  change what runs in CI, in a release or in your pipeline.
+- Workflow tokens are read-only except in the two jobs that publish results, and
+  are no longer left in the checkout.
+- New daily and per-change dependency audit; releases stop on a known high or
+  critical advisory. Dependabot proposes updates.
+- Updated development and transitive packages with known advisories
+  (`cross-spawn`, `semver`, `minimatch`). `npm audit` reports none.
+
 ## 1.1.0
 
 Check every commit and pull request with one setup command, and three fixes for
