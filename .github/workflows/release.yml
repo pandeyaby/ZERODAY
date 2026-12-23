@@ -131,7 +131,10 @@ jobs:
           node-version: "22"
           registry-url: https://registry.npmjs.org
 
-      - name: Stage + pack CLI package
+      # TypeScript, to compile the CLI. No install scripts next to the publish token.
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Compile + pack CLI package
         run: node scripts/pack-cli.mjs
 
       - name: Smoke-test the packed CLI from a clean project
@@ -141,6 +144,7 @@ jobs:
           mkdir -p /tmp/consumer && cd /tmp/consumer
           npm init -y >/dev/null
           npm install --no-audit --no-fund "$tgz"
+          node "$GITHUB_WORKSPACE/scripts/assert-cli-install.mjs" .
           # Exactly the tree a user gets from `npm install zeroday-cli` today.
           npm audit --audit-level=high
           npx --no-install zeroday --version

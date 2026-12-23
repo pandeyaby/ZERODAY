@@ -9,6 +9,13 @@ All notable changes to ZERODAY. The stable surface is defined in
 - **Every GitHub Action used by the workflows and by the published
   `zeroday-locate-gate` Action is pinned to a commit**, so a moved tag cannot
   change what runs in CI, in a release or in your pipeline.
+- **`zeroday-cli` is published compiled, with two pinned dependencies.** It used
+  to compile its TypeScript at every start through `tsx`, and accepted the newest
+  matching `tsx`, `esbuild` and `commander`: a bad release of one would have
+  reached users at once. Now only `commander` and `web-tree-sitter` remain, at
+  the exact versions tested, and neither has dependencies. npm, npx, yarn and
+  pnpm all install the same code, no package runs a script on install, the
+  install is half the size and the CLI starts about 3× faster.
 - Workflow tokens are read-only except in the two jobs that publish results, and
   are no longer left in the checkout.
 - New daily and per-change dependency audit; releases stop on a known high or
