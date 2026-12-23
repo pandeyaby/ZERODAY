@@ -1,6 +1,6 @@
 {
   "name": "zeroday",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "private": true,
   "description": "ZERODAY — defensive vulnerability localization daily driver around Antares (keyless operate + fixture/live locate → SARIF). Not a Cisco product.",
   "license": "Apache-2.0",
