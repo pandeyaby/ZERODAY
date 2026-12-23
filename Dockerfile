@@ -27,10 +27,12 @@ COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 COPY --from=builder /app/data ./data
 COPY --from=builder /app/grammars ./grammars
+COPY --from=builder /app/scripts/desk-server.mjs ./desk-server.mjs
 
 RUN chown -R zeroday:nodejs /app /data
 
 USER zeroday
 EXPOSE 3000
 VOLUME ["/data"]
-CMD ["node", "server.js"]
+# Always asks for a token: inside a container every request looks local.
+CMD ["node", "desk-server.mjs", "standalone"]

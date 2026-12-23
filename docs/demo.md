@@ -88,4 +88,4 @@ reproduce it with `npm run bench`. `npx zeroday-cli`, Apache-2.0."
   never use the network.
 - **Desk won't load:** use the CLI; a screenshot of the Desk result is
   [`images/desk-advisory.png`](./images/desk-advisory.png).
-- **Port busy:** `npx next dev -H 127.0.0.1 -p 3334`, then open `/play` on that port.
+- **Port busy:** `npm run play -- -p 3334`, then open `/play` on that port.

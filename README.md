@@ -84,7 +84,7 @@ your own repo.
 ```bash
 npx zeroday-cli mvp                                   # CLI only — or: npm i -g zeroday-cli → zeroday
 npx zeroday-cli locate --cwe CWE-89 --repo . --rules --offline
-docker run --rm -p 127.0.0.1:3000:3000 ghcr.io/pandeyaby/zeroday   # Desk web UI → http://localhost:3000
+docker run --rm -p 127.0.0.1:3000:3000 ghcr.io/pandeyaby/zeroday   # Desk web UI → open the link it prints
 ```
 
 Releases are signed and ship SBOMs (keyless Sigstore, GitHub build provenance, CycloneDX / SPDX):

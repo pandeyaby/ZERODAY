@@ -8,11 +8,11 @@
     "zeroday": "./bin/zeroday.mjs"
   },
   "scripts": {
-    "dev": "next dev --turbopack -H 127.0.0.1 -p 3333",
-    "operator": "next dev --turbopack -H 127.0.0.1 -p 3333",
-    "play": "next dev --turbopack -H 127.0.0.1 -p 3333",
+    "dev": "node scripts/desk-server.mjs dev --turbopack -H 127.0.0.1 -p 3333",
+    "operator": "node scripts/desk-server.mjs dev --turbopack -H 127.0.0.1 -p 3333",
+    "play": "node scripts/desk-server.mjs dev --turbopack -H 127.0.0.1 -p 3333",
     "build": "next build",
-    "start": "next start -H 127.0.0.1 -p 3333",
+    "start": "node scripts/desk-server.mjs start -H 127.0.0.1 -p 3333",
     "lint": "eslint .",
     "pack:cli": "node scripts/pack-cli.mjs",
     "bench": "tsx scripts/bench.ts",
