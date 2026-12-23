@@ -3,7 +3,15 @@
 All notable changes to ZERODAY. The stable surface is defined in
 [`docs/stability.md`](./docs/stability.md).
 
-## Unreleased
+## 1.1.1
+
+Supply-chain release: a smaller install with pinned dependencies, and a CI and
+release pipeline built from pinned parts. Scan results are unchanged.
+
+### Fixed
+- **`zeroday doctor` failed for everyone who installed from npm.** It looked for
+  a clone's npm scripts and TypeScript files. Installed, it now checks Node, the
+  language parsers, git and the bundled fixtures.
 
 ### Security
 - **Every GitHub Action used by the workflows and by the published

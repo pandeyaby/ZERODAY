@@ -743,7 +743,7 @@ program
 program
   .command("doctor")
   .description(
-    "Fail-closed local workstation readiness (Day-1): Node, package scripts, historical gpu-evidence, cassette fixture, prove-doors entrypoints. No RunPod / no live GPU / no network. Keyless local-brain checklist: --local-brain. Antares path: antares doctor.",
+    "Fail-closed local readiness check. Installed from npm: Node, language parsers, git, bundled fixtures. In a clone: Node, package scripts, historical gpu-evidence, cassette fixture, prove-doors entrypoints. No RunPod / no live GPU / no network. Keyless local-brain checklist: --local-brain. Antares path: antares doctor.",
   )
   .option("--json", "Print zeroday.doctor/v1 JSON to stdout", false)
   .option(

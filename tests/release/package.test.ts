@@ -4,7 +4,7 @@
 
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -54,6 +54,19 @@ describe("npm CLI package (zeroday-cli)", () => {
     assert.equal(run("--version").trim(), rootPkg.version);
     const out = run("locate", "--cwe", "CWE-89", "--rules", "--offline", "--repo", path.join(root, "fixtures/locate/rules-sample"), "--output", path.join(dir, "out"));
     assert.match(out, /Findings : 1/);
+
+    // doctor checks what an installed CLI needs, not a clone's npm scripts.
+    const doctor = () => {
+      const r = spawnSync(process.execPath, [path.join(staged, "bin/zeroday.mjs"), "doctor", "--json"], { cwd: dir, encoding: "utf8" });
+      return { status: r.status, checks: JSON.parse(r.stdout).checks as Array<{ id: string; ok: boolean; detail: string }> };
+    };
+    const healthy = doctor();
+    assert.equal(healthy.status, 0, JSON.stringify(healthy.checks.filter((c) => !c.ok)));
+    assert.deepEqual(healthy.checks.map((c) => c.id), ["node_runtime", "rules_engine", "gpu_evidence", "cassette_fixture", "git", "no_live_gpu"]);
+    fs.rmSync(path.join(staged, "grammars/tree-sitter-go.wasm"));
+    const broken = doctor();
+    assert.equal(broken.status, 1);
+    assert.match(broken.checks.find((c) => c.id === "rules_engine")!.detail, /missing: go/);
   });
 
   it("bin launcher exists and is executable", () => {
