@@ -3,7 +3,11 @@
 All notable changes to ZERODAY. The stable surface is defined in
 [`docs/stability.md`](./docs/stability.md).
 
-## Unreleased
+## 1.1.2
+
+Security release for the Desk web UI. **Upgrade if you run the Docker image**, in
+particular if its port is reachable from a network. Until then publish it with
+`-p 127.0.0.1:3000:3000`. The CLI and scan results are unchanged.
 
 ### Security
 - **The Desk no longer trusts `Host: localhost`.** With the Docker image's port

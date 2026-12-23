@@ -62,7 +62,7 @@ Checked every route in `src/app/api/` against a running server.
 | 5 | No anti-framing headers | Low | Fixed |
 | 6 | Server-side URL probe (SSRF by design) | Info | Accepted — loopback-only by default (see above) |
 
-### Fixed after 1.1.1
+### Fixed in 1.1.2
 
 | # | Finding | Severity | Status |
 |---|---------|----------|--------|
