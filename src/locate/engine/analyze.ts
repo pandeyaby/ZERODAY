@@ -1212,11 +1212,21 @@ class FileAnalyzer {
         if (spec.kind !== "return") continue;
         const expr = n.namedChildren[0] ?? null;
         if (expr && (/^(?:dictionary|list|dictionary_comprehension|list_comprehension)$/.test(expr.type) || /^(?:jsonify|json\.dumps|JSONResponse|Response\.json)\s*\(/.test(expr.text))) continue;
+        if (this.returnsJson(n)) continue;
         const val = this.evaluate(expr, env);
         if (!val.tainted || val.clean?.includes(spec.cwe)) continue;
         if (!spec.literalRe || spec.literalRe.test(val.literal) || this.inRouteHandler(n)) this.report(spec, n, val);
       }
     }
+  }
+
+  /** FastAPI sends what a handler returns as JSON, unless the route says otherwise. */
+  private returnsJson(n: Node): boolean {
+    if (this.fam !== "py" || !/^\s*(?:from|import)\s+fastapi\b/m.test(this.source) || !this.inRouteHandler(n)) return false;
+    for (let p = n.parent; p; p = p.parent) {
+      if (p.type === "function_definition") return !/HTMLResponse/.test(p.parent!.text.slice(0, p.startIndex - p.parent!.startIndex));
+    }
+    return false;
   }
 
   /** Inside a web route handler (`@app.route`, `@bp.get`, `@router.post`, …)? */
@@ -1393,7 +1403,9 @@ class FileAnalyzer {
     const written = join(call.args.map((a) => this.evaluate(a, env)));
     if (!written.dynamic && !written.tainted) return;
     const cur = env.get(key) ?? SAFE;
-    env.set(key, { ...join([cur, written]), literal: cur.literal + written.literal });
+    // Text inside an appended record is not text of the list: `messages.append({"content": "<b>"})`.
+    const text = call.args.some((a) => /^(?:dictionary|object)$/.test(a.type)) ? "" : written.literal;
+    env.set(key, { ...join([cur, written]), literal: cur.literal + text });
   }
 
   private visitIf(n: Node, env: Env): void {

@@ -42,6 +42,17 @@ describe("engine: calls that only look dangerous", () => {
     assert.deepEqual(await scores("javascript", "CWE-94", "app.get('/', (req, res) => { setTimeout(() => { send(req.path); }, 10); });"), []);
     assert.ok(await high("javascript", "CWE-94", "app.get('/', (req, res) => { setTimeout(req.query.code, 10); });"));
   });
+  it("FastAPI returns JSON, not a page, unless told otherwise", async () => {
+    const app = (deco: string) => `from fastapi import FastAPI\n@app.get('/x'${deco})\ndef x(id: str):\n  return f"<b>{id}</b>"`;
+    assert.deepEqual(await scores("python", "CWE-79", app("")), []);
+    assert.ok(await high("python", "CWE-79", app(", response_class=HTMLResponse")));
+    assert.ok(await high("python", "CWE-79", app("").replace("fastapi import FastAPI", "flask import Flask")));
+  });
+  it("markup inside a record is not a page", async () => {
+    const add = (what: string) => `def f():\n  out = []\n  out.append(${what})\n  return out`;
+    assert.deepEqual(await scores("python", "CWE-79", add(`{"role": "<b>", "text": request.args["q"]}`)), []);
+    assert.ok(await high("python", "CWE-79", add(`"<b>" + request.args["q"]`)));
+  });
   it("a private key has a body", async () => {
     assert.deepEqual(await scores("python", "CWE-798", `print("Is it surrounded by '-----BEGIN PRIVATE KEY-----' and\\n markers?")`), []);
     const body = "MIIEvQIBADANBgkqhkiG9w0BAQEFAASC" + "A".repeat(30);
