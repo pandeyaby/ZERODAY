@@ -6,7 +6,8 @@ via an OpenAI-compatible API that exposes **`POST /v1/completions`** (required b
 
 > **One command:** `npm run zeroday -- antares up` creates the pod described
 > here on your own account (after you confirm), waits for Antares, saves the
-> endpoint and deletes the pod at a deadline (`--max-minutes`, default 30);
+> endpoint and deletes the pod at a deadline (`--max-minutes`, default 30; RunPod's own timer
+> stops it then even if your computer is off);
 > `antares down` deletes it sooner. The pod's vLLM runs with a random
 > per-pod `--api-key`, kept with the pod in `.zeroday/antares-pod.json` (owner-only)
 > and sent by ZERODAY and the Antares CLI, so the public proxy URL does not

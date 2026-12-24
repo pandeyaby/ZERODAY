@@ -35,6 +35,10 @@ All notable changes to ZERODAY. The stable surface is defined in
   value just compared equal to an allowed one, made-up requests in tests, and
   text that mentions a private key marker without a key, masked tokens
   (`ghp_xxxx…`), and English sentences read as SQL in PHP, Ruby and C#.
+- **`antares up` works again.** Runpod switched off the API it used (v1) in late
+  2026, so every earlier version fails with `fetch failed`. It now uses v2.
+- **The GPU stops at `--max-minutes` even if your computer is asleep or offline.**
+  Runpod's own timer does it. Before, only a process on your computer did.
 - **`antares up`: a connection lost while the GPU was being created could leave it
   running with nothing to delete it.** It now looks for that pod and deletes it, or
   names it for you to check, and says why the connection failed.

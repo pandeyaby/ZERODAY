@@ -1101,7 +1101,11 @@ antares
     }
     try {
       const existing = readPodState();
-      if (existing && !existing.deletedAt && (await getRunpodPod(existing.podId)).exists) {
+      const old = existing && !existing.deletedAt ? await getRunpodPod(existing.podId) : null;
+      if (existing && old?.exists && (old.status === "EXITED" || old.status === "ERROR")) {
+        // Stopped at its deadline while this computer was away: nothing to use, only to clean up.
+        await deleteRunpodPod(existing.podId);
+      } else if (existing && old?.exists) {
         console.log(`Antares is already up: ${existing.endpoint} (pod ${existing.podId}, deleted automatically at ${new Date(existing.deadline).toLocaleTimeString()}).`);
         console.log("Stop it with: zeroday antares down");
         return;
@@ -1200,8 +1204,8 @@ antares
       console.log(state ? `Last pod ${state.podId} was deleted at ${state.deletedAt} (${podMinutesAlive(state).toFixed(0)} min, ≈ ${fmtUsd(podCostSoFar(state))}).` : "No pod from `zeroday antares up`.");
       return;
     }
-    const info = await getRunpodPod(state.podId).catch(() => ({ exists: true as boolean, desiredStatus: "unknown" }));
-    console.log(`Pod      : ${state.podId} (${info.exists ? (info as { desiredStatus?: string }).desiredStatus ?? "running" : "gone"})`);
+    const info = await getRunpodPod(state.podId).catch(() => ({ exists: true as boolean, status: "unknown" }));
+    console.log(`Pod      : ${state.podId} (${info.exists ? (info as { status?: string }).status ?? "running" : "gone"})`);
     console.log(`Endpoint : ${state.endpoint}`);
     console.log(`Running  : ${podMinutesAlive(state).toFixed(0)} min · ≈ ${fmtUsd(podCostSoFar(state))} so far`);
     console.log(`Deletes  : ${new Date(state.deadline).toLocaleString()} (watchdog pid ${state.watchdogPid ?? "—"})`);

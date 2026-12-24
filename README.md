@@ -333,8 +333,8 @@ npm run zeroday -- antares down        # delete the pod now (status: antares sta
 
 ZERODAY never downloads weights to your machine and **never creates paid RunPod
 pods** unless you run `antares up` and confirm; every pod it creates has a
-deadline and a watchdog (a background process on your machine) that deletes it,
-and its vLLM answers only requests that carry a random per-pod API key, which
+deadline: RunPod itself stops it then, even if your machine is off, and a
+background process on your machine deletes it. Its vLLM answers only requests that carry a random per-pod API key, which
 ZERODAY sends for you. Already serving Antares yourself
 (vLLM / Ollama / LM Studio, or `docs/runpod-antares.md`)? `--live` finds it.
 Non-loopback endpoints need `--remote-inference` (`antares up` sets it for the pod

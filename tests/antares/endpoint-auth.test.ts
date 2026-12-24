@@ -37,21 +37,41 @@ function podDir(extra: Partial<PodState> = {}): string {
 
 describe("antares up: the pod's vLLM requires an API key", () => {
   it("createPod starts vLLM with a random --api-key and keeps it in the pod state", async () => {
-    let body: { dockerStartCmd?: string[]; env?: Record<string, string> } = {};
+    let body: { cmd?: string[]; env?: Record<string, string>; stopAt?: string } = {};
     globalThis.fetch = (async (_url: unknown, init?: RequestInit) => {
       body = JSON.parse(String(init?.body));
-      return new Response(JSON.stringify({ id: "abc123", costPerHr: 0.4 }), { status: 201 });
+      return new Response(JSON.stringify({ id: "abc123", cost: 0.4, gpu: { id: "NVIDIA A40" } }), { status: 201 });
     }) as typeof fetch;
     const state = await createPod({ env: { RUNPOD_API_KEY: "rp", HF_TOKEN: "hf" } as unknown as NodeJS.ProcessEnv });
-    const cmd = body.dockerStartCmd ?? [];
+    const cmd = body.cmd ?? [];
     const i = cmd.indexOf("--api-key");
     assert.ok(i >= 0, "vLLM gets --api-key");
     assert.equal(cmd[i + 1], state.apiKey);
     assert.match(state.apiKey ?? "", /^zd-[A-Za-z0-9_-]{32}$/);
+    assert.equal(state.costPerHr, 0.4);
+    assert.equal(body.stopAt, state.deadline, "Runpod stops it even if this computer cannot");
     assert.ok(!Object.values(body.env ?? {}).includes(state.apiKey!), "key is not an env var on the pod");
 
     const second = await createPod({ env: { RUNPOD_API_KEY: "rp", HF_TOKEN: "hf" } as unknown as NodeJS.ProcessEnv });
     assert.notEqual(second.apiKey, state.apiKey, "a new key per pod");
+  });
+
+  it("tries the next GPU type when one cannot be placed, and stops on any other refusal", async () => {
+    const env = { RUNPOD_API_KEY: "rp", HF_TOKEN: "hf" } as unknown as NodeJS.ProcessEnv;
+    const run = async (statuses: number[]) => {
+      const tried: string[] = [];
+      globalThis.fetch = (async (_url: unknown, init?: RequestInit) => {
+        tried.push(JSON.parse(String(init?.body)).gpu.id);
+        const status = statuses.shift()!;
+        return new Response(JSON.stringify(status === 201 ? { id: "p" } : { detail: `no ${status}` }), { status });
+      }) as typeof fetch;
+      return { tried, result: await createPod({ env, gpus: ["A", "B", "C"] }).then((s) => s.gpu, (e: Error) => e.message) };
+    };
+    assert.deepEqual(await run([400, 201]), { tried: ["A", "B"], result: "B" });
+    const broke = await run([402]);
+    assert.deepEqual(broke.tried, ["A"]);
+    assert.match(String(broke.result), /no 402/);
+    assert.match(String((await run([400, 403, 400])).result), /A: HTTP 400[^]*B: HTTP 403[^]*C: HTTP 400/);
   });
 
   it("a create request that gets no answer leaves no pod behind, and says why it failed", async () => {
@@ -70,7 +90,7 @@ describe("antares up: the pod's vLLM requires an API key", () => {
           return new Response(null, { status: 204 });
         }
         if (!listing) throw drop();
-        if (String(url).endsWith("/pods")) return new Response(JSON.stringify([{ id: "other", name: "mine" }, ...(arrived ? [{ id: "lost", name }] : [])]));
+        if (/\/pods(\?|$)/.test(String(url))) return new Response(JSON.stringify(String(url).includes("cursor=") ? { pods: arrived ? [{ id: "lost", name }] : [] } : { pods: [{ id: "other", name: "mine" }], pagination: { hasNextPage: true, nextCursor: "a/b" } }));
         return new Response("", { status: 404 });
       }) as typeof fetch;
       const message = await createPod({ env }).then(() => assert.fail("created"), (e: Error) => e.message);
