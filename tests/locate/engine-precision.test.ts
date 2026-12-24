@@ -111,6 +111,26 @@ describe("engine: request input of common frameworks", () => {
   ];
   for (const [name, lang, cwe, source] of cases) it(name, async () => assert.ok(await high(lang, cwe, source)));
 
+  it("under any parameter name", async () => {
+    const js = (code: string) => high("javascript", "CWE-78", `const cp = require("child_process");\n${code}`);
+    assert.ok(await js(`a.get("/", (q, r) => { cp.exec("ls " + q.query.d); });`));
+    assert.ok(await js(`router.use(function (rq, rs, next) { cp.exec("ls " + rq.body.d); });`));
+    assert.ok(await js(`app.use((e, q, r, next) => { cp.exec("ls " + q.query.d); });`));
+    assert.ok(await js(`http.createServer((q, r) => { cp.exec("ls " + q.url); });`));
+    assert.ok(await js(`app.get("/", (q, r) => { const d = q.query.d; list.forEach((x) => cp.exec("ls " + d)); });`));
+    assert.ok(await high("typescript", "CWE-78", `import cp from "child_process";\nexport function h(q: Request, r: Response) { cp.exec("ls " + q.query.d); }`));
+    // The same shape on something that is not a request.
+    assert.equal(await js(`app.get("/", (q, r) => { rows.map((q, i) => cp.exec("ls " + q.path)); });`), false);
+    assert.equal(await js(`rows.forEach((q, i) => cp.exec("ls " + q.path));`), false);
+    assert.equal(await js(`app.get("/", (q, r) => cp.exec("ls " + r.path));`), false);
+    assert.equal(await js(`cache.get(key, (e, v) => cp.exec("ls " + e.path));`), false);
+
+    const go = (param: string, use: string) => high("go", "CWE-918", `package a\nfunc h(w http.ResponseWriter, ${param}) { http.Get(${use}) }`);
+    assert.ok(await go("rq *http.Request", `rq.FormValue("u")`));
+    assert.ok(await go("gc *gin.Context", `gc.Query("u")`));
+    assert.equal(await go("db *sql.DB", `db.Query("u")`), false);
+  });
+
   it("not what the framework injects or converts", async () => {
     for (const p of ["n: int", "url=Depends(get_url)", "url: Annotated[str, Depends(get_url)]", "db: Session"]) {
       assert.equal(await high("python", "CWE-918", `@app.get('/x')\ndef x(${p}):\n  return requests.get(${p.split(/[:=]/)[0]})`), false, p);

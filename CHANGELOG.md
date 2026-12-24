@@ -5,7 +5,24 @@ All notable changes to ZERODAY. The stable surface is defined in
 
 ## Unreleased
 
+## 1.2.1
+
+Everything in 1.2.0, which was released as a Docker image only, plus one fix. npm
+goes from 1.1.2 to 1.2.1.
+
+### Fixed
+- **Request input is recognized under any parameter name** in JavaScript,
+  TypeScript and Go handlers: `app.get("/", (q, r) => …)` and
+  `func h(w http.ResponseWriter, rq *http.Request)`. Before, only the usual names
+  (`req`, `request`, `ctx`, `r`, `c`) were, and anything else was a warning at most.
+
+### Changed
+- npm releases use trusted publishing: GitHub Actions proves its identity to npm,
+  and there is no publish token to leak or expire.
+
 ## 1.2.0
+
+Docker image only; on npm, use 1.2.1.
 
 **Upgrade if you use `antares up`.** Runpod switched off the API it relied on, so it
 fails in every earlier version. This release also adds Antares as a second reviewer
