@@ -171,6 +171,7 @@ export async function guard(opts: GuardOptions): Promise<GuardResult> {
   };
   if (!diff.touchesSource) {
     result.notChecked = notChecked(diff.changed, { root: "", hits: [], scanned: new Set(), failed: [] });
+    if (opts.antares) result.antares = nothingToRead(opts.antares);
     return result;
   }
 
@@ -259,13 +260,19 @@ export async function guard(opts: GuardOptions): Promise<GuardResult> {
   }
 }
 
+const cwesFor = (o: GuardAntaresOptions): string[] => (o.cwes?.length ? o.cwes : ANTARES_CWES);
+
+/** Only documents, or built files that are skipped: said so, rather than leaving Antares out. */
+const nothingToRead = (o: GuardAntaresOptions): NonNullable<GuardResult["antares"]> =>
+  ({ model: o.model ?? "fdtn-ai/antares-1b", cwes: cwesFor(o), filesRead: 0, seconds: 0, suggestions: [], unfinished: [] });
+
 /** Adds Antares' suggestions to the result, or says that it did not run. */
 async function askAntares(
   opts: GuardAntaresOptions,
   result: GuardResult,
   change: { repo: string; scratch: string; afterRoot: string; changed: Set<string>; affected?: Set<string> },
 ): Promise<void> {
-  const cwes = opts.cwes?.length ? opts.cwes : ANTARES_CWES;
+  const cwes = cwesFor(opts);
   // The changed files and their neighbours, not the whole repository: less to
   // search through, and less code sent to the endpoint.
   const tree = path.join(change.scratch, "review");
@@ -277,7 +284,10 @@ async function askAntares(
     fs.copyFileSync(absPath, to);
     filesRead++;
   }
-  if (filesRead === 0) return;
+  if (filesRead === 0) {
+    result.antares = nothingToRead(opts);
+    return;
+  }
   try {
     const antares = await connectAntares(opts);
     const t0 = Date.now();

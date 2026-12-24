@@ -94,6 +94,22 @@ describe("guard --antares", () => {
     assert.match(toMarkdown(r), /nothing to suggest in the changed files, but its review did not finish/);
   });
 
+  it("says that it read nothing when the change has no source file", async () => {
+    const dir = repo();
+    spawnSync("git", ["checkout", "-q", "-f", "."], { cwd: dir });
+    spawnSync("git", ["clean", "-qfd"], { cwd: dir });
+    fs.writeFileSync(path.join(dir, "NOTES.md"), "hello\n");
+    const readsNothing = async () => {
+      const r = await guard({ repo: dir, antares: { cli: "/nonexistent/antares", endpoint } });
+      assert.equal(r.antares?.filesRead, 0);
+      assert.match(toText(r), /read 0 files/);
+    };
+    await readsNothing();
+    fs.mkdirSync(path.join(dir, "dist"));
+    fs.writeFileSync(path.join(dir, "dist", "main.js"), "x();\n");
+    await readsNothing();
+  });
+
   it("says so when Antares did not run, instead of passing as reviewed", async () => {
     const dead = "http://127.0.0.1:9/v1";
     for (const antares of [{ cli: fakeCli().cli, endpoint: dead }, { cli: "/nonexistent/antares", endpoint }, { cli: fakeCli().cli, endpoint: "https://gpu.example.com/v1" }]) {
