@@ -16,6 +16,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import type { TreeCache } from "../locate/engine/analyze";
 import { connectAntares, sweepAntares } from "../locate/antares-sweep";
 import { allRuleHits, cwesNotCovering, type CodeHit } from "../locate/rules/index";
 import { walkSourceFiles } from "../locate/rules/walk";
@@ -183,13 +184,15 @@ export async function guard(opts: GuardOptions): Promise<GuardResult> {
     const roots = [beforeRoot, afterRoot];
     const affected = global ? undefined : affectedFiles(roots, roots.map((r) => walkSourceFiles(r).files.map((f) => f.relPath)));
     const seeds = new Set([...diff.changed, ...diff.gone]);
+    // Most files are the same before and after the change: read them once.
+    const trees: TreeCache = new Map();
     let after: Tree;
     let known: ReturnType<typeof keyed>;
     let current: ReturnType<typeof keyed>;
     for (;;) {
       const only = affected?.(seeds);
-      after = { root: afterRoot, ...(await allRuleHits(afterRoot, only)) };
-      known = keyed({ root: beforeRoot, ...(await allRuleHits(beforeRoot, only)) }, diff.renamed);
+      after = { root: afterRoot, ...(await allRuleHits(afterRoot, only, trees)) };
+      known = keyed({ root: beforeRoot, ...(await allRuleHits(beforeRoot, only, trees)) }, diff.renamed);
       current = keyed(after);
       if (!affected) break;
       // A dangerous call in an unchanged file may have been reachable already, from

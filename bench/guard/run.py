@@ -15,6 +15,10 @@ counted the same way: findings after the change that were not there before.
 Protocol fixed before the first run: random sample (seed below), up to PER_CWE
 advisories per CWE, one per project, fixes since 2023, 1-5 modified source files.
 
+Two samples: cases.json (first run; its mistakes were studied and the rules
+fixed) and, with --fresh, cases-fresh.json (other projects, drawn afterwards,
+run once). Only the second is a fair measure of the current rules.
+
 Usage: python3 bench/guard/run.py curate <dir with OSV zips>   → cases.json
        python3 bench/guard/run.py run <work dir> <semgrep binary> <p/default.yml> [workers]
        python3 bench/guard/run.py antares <work dir> [workers]        → antares.json (needs an endpoint)
@@ -27,6 +31,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 SEED, PER_CWE, COMMITS = 20261224, 12, 8
+SET = "-fresh" if "--fresh" in sys.argv else ""
+sys.argv = [a for a in sys.argv if a != "--fresh"]
 RULES = ["CWE-89", "CWE-79", "CWE-22", "CWE-78", "CWE-94", "CWE-502", "CWE-918", "CWE-611", "CWE-798", "CWE-601"]
 MODEL_ONLY = ["CWE-862", "CWE-287", "CWE-1333", "CWE-1321"]
 EXT = {".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".mts", ".cts", ".py", ".java", ".go"}
@@ -73,7 +79,7 @@ def inspect(c, tmp):
         shutil.rmtree(d, ignore_errors=True)
 
 
-def curate(src):
+def curate(src, used=()):
     pool = collections.defaultdict(list)
     for eco in ["npm", "PyPI", "Go", "Maven"]:
         with zipfile.ZipFile(Path(src) / f"{eco}.zip") as z:
@@ -87,7 +93,7 @@ def curate(src):
                     continue
                 o, p, sha = fixes[0].groups()
                 pool[cwes[0]].append({"id": r["id"], "cwe": cwes[0], "ecosystem": eco, "repo": f"https://github.com/{o}/{p}", "fixCommit": sha, "published": r["published"][:10], "summary": r.get("summary", "")[:140]})
-    rnd, seen, cases, tmp = random.Random(SEED), set(), [], Path(sys.argv[2]) / "tmp"
+    rnd, seen, cases, tmp = random.Random(SEED + len(used)), set(used), [], Path(sys.argv[2]) / "tmp"
     for cwe in RULES + MODEL_ONLY:
         order = pool[cwe][:]
         rnd.shuffle(order)
@@ -106,7 +112,7 @@ def curate(src):
                         seen.add(c["repo"].lower())
         cases += got
         print(cwe, len(got), "of", len(pool[cwe]), flush=True)
-    (HERE / "cases.json").write_text(json.dumps({"schema": "zeroday.guard-bench.cases/v1", "seed": SEED, "perCwe": PER_CWE, "source": "OSV bulk export, GitHub-reviewed advisories", "cases": cases}, indent=1) + "\n")
+    (HERE / f"cases{SET}.json").write_text(json.dumps({"schema": "zeroday.guard-bench.cases/v1", "seed": SEED + len(used), "perCwe": PER_CWE, "source": "OSV bulk export, GitHub-reviewed advisories", "cases": cases}, indent=1) + "\n")
 
 
 def run_guard(d, base):
@@ -147,6 +153,16 @@ def run_semgrep(tree, binary, config):
     return res
 
 
+def public(res):
+    """Findings in ordinary commits may be real and unreported: publish what kind, not where."""
+    out = []
+    for ch in res.get("changes", []):
+        if ch["kind"] == "ordinary":
+            ch = {"kind": "ordinary", "guard": [{"cwe": f["cwe"], "blocking": f["blocking"]} for f in ch["guard"]], "semgrep": [{"cwes": f["cwes"], "severity": f["severity"]} for f in ch["semgrep"]]}
+        out.append(ch)
+    return {**res, "changes": out} if out else res
+
+
 def run_case(c, work, binary, config):
     done = work / "results" / f"{c['id']}.json"
     if done.exists():
@@ -181,7 +197,7 @@ def run_case(c, work, binary, config):
                         p.parent.mkdir(parents=True, exist_ok=True)
                         p.write_bytes(b.stdout)
             res["changes"].append({"kind": "vulnerable" if n == 0 else "ordinary", "commit": sha if n else None, "guard": run_guard(d, base)})
-        sem = run_semgrep(sg, binary, config)
+        sem = run_semgrep(sg, binary, config) if binary != "-" else {}
         for n, ch in enumerate(res["changes"]):
             ch["semgrep"] = sem.get(str(n), [])
     except Exception as e:
@@ -253,12 +269,12 @@ def pct(values):
 
 
 def summarize():
-    cases = {c["id"]: c for c in json.loads((HERE / "cases.json").read_text())["cases"]}
-    data = json.loads((HERE / "results.json").read_text())
+    cases = {c["id"]: c for c in json.loads((HERE / f"cases{SET}.json").read_text())["cases"]}
+    data = json.loads((HERE / f"results{SET}.json").read_text())
     ok = [r for r in data["results"] if "error" not in r]
     tools = {
-        "ZERODAY guard, blocking": lambda ch: [{"cwes": [f["cwe"]], "file": f["file"]} for f in ch["guard"] if f["blocking"]],
-        "ZERODAY guard, with warnings": lambda ch: [{"cwes": [f["cwe"]], "file": f["file"]} for f in ch["guard"]],
+        "ZERODAY guard, blocking": lambda ch: [{"cwes": [f["cwe"]], "file": f.get("file")} for f in ch["guard"] if f["blocking"]],
+        "ZERODAY guard, with warnings": lambda ch: [{"cwes": [f["cwe"]], "file": f.get("file")} for f in ch["guard"]],
         "Semgrep CE, severity ERROR": lambda ch: [f for f in ch["semgrep"] if f["severity"] == "ERROR"],
         "Semgrep CE, all": lambda ch: ch["semgrep"],
     }
@@ -279,16 +295,17 @@ def summarize():
 
 if __name__ == "__main__":
     if sys.argv[1] == "curate":
-        curate(sys.argv[2])
+        # The second sample shares no project with the first: rules changed after looking at the first.
+        curate(sys.argv[2], sorted(c["repo"].lower() for c in json.loads((HERE / "cases.json").read_text())["cases"]) if SET else ())
     elif sys.argv[1] == "antares":
         work = Path(sys.argv[2]).resolve()
-        cases = [c for c in json.loads((HERE / "cases.json").read_text())["cases"] if c["cwe"] in MODEL_ONLY]
+        cases = [c for c in json.loads((HERE / f"cases{SET}.json").read_text())["cases"] if c["cwe"] in MODEL_ONLY]
         with ThreadPoolExecutor(int(sys.argv[3]) if len(sys.argv) > 3 else 2) as ex:
             results = list(ex.map(lambda c: run_antares(c, work), cases))
         (HERE / "antares.json").write_text(json.dumps({"schema": "zeroday.guard-bench.antares/v1", "results": results}, indent=1) + "\n")
         print(sum("error" not in r for r in results), "of", len(results), "cases reviewed")
     else:
-        cases = json.loads((HERE / "cases.json").read_text())["cases"]
+        cases = json.loads((HERE / f"cases{SET}.json").read_text())["cases"]
         with ThreadPoolExecutor(int(sys.argv[5]) if len(sys.argv) > 5 else 4) as ex:
             results = list(ex.map(lambda c: run_case(c, Path(sys.argv[2]).resolve(), sys.argv[3], sys.argv[4]), cases))
-        (HERE / "results.json").write_text(json.dumps({"schema": "zeroday.guard-bench.results/v1", "semgrepConfig": "p/default sha256:" + hashlib.sha256(Path(sys.argv[4]).read_bytes()).hexdigest(), "results": results}, indent=1) + "\n")
+        (HERE / f"results{SET}.json").write_text(json.dumps({"schema": "zeroday.guard-bench.results/v1", "semgrepConfig": "p/default sha256:" + hashlib.sha256(Path(sys.argv[4]).read_bytes()).hexdigest(), "results": [public(r) for r in results]}, indent=1) + "\n")

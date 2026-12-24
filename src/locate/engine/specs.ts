@@ -28,10 +28,10 @@ export function familyOf(lang: LangId): Family {
  * selector nodes and against call callees.
  */
 export const SOURCES: Record<Family, RegExp> = {
-  js: /^(?:req|request|ctx|ctx\.request)\.(?:query|params|body|headers|cookies|files|file|hostname|path|url|originalUrl)\b|^(?:req|request)\.(?:get|header|param)$|^(?:window\.|document\.)?location\.(?:search|hash|href)\b|^document\.(?:URL|documentURI|referrer|cookie)\b|^(?:new\s+)?URLSearchParams\b/,
-  py: /^request\.(?:args|form|values|json|data|files|cookies|headers|GET|POST|body|query_params|path_params|FILES|COOKIES|META|get_json|get_data)\b/,
-  java: /\.(?:getParameter|getParameterValues|getParameterMap|getParameterNames|getHeader|getHeaders|getHeaderNames|getQueryString|getCookies|getInputStream|getReader|getPathInfo|getRequestURI|getRequestURL|getPart)$/,
-  go: /^(?:r|req|request)\.(?:URL|Form|PostForm|MultipartForm|Header|Body|FormValue|PostFormValue|Cookie|Cookies|RequestURI)\b|^mux\.Vars$|^(?:c|ctx)\.(?:Query|Param|PostForm|DefaultQuery|DefaultPostForm|GetHeader|FormValue|QueryParam|Params)$/,
+  js: /^(?:req|request|ctx|ctx\.request)\.(?:query|params|body|headers|cookies|files|file|hostname|path|url|originalUrl)\b|^(?:req|request)\.(?:get|header|param)$|^(?:window\.|document\.)?location\.(?:search|hash|href)\b|^document\.(?:URL|documentURI|referrer|cookie)\b|^(?:c|ctx|context)\.req\.(?:query|queries|param|header|json|text|formData|parseBody|valid|url|path)\b|^(?:req|request)\.(?:json|formData|text|nextUrl)\b|^(?:getQuery|readBody|getRouterParams?)$/,
+  py: /^self\.get_(?:query_|body_)?arguments?$|^(?:self\.)?request\.(?:args|form|values|json|data|files|cookies|headers|GET|POST|body|query_params|path_params|FILES|COOKIES|META|get_json|get_data)\b/,
+  java: /\.(?:getParameter|getParameterValues|getParameterMap|getParameterNames|getHeader|getHeaders|getHeaderNames|getQueryString|getCookies|getInputStream|getReader|getPathInfo|getServletPath|getOriginalFilename|getRequestURI|getRequestURL|getPart)$/,
+  go: /^(?:r|req|request)\.(?:URL|Form|PostForm|MultipartForm|Header|Body|FormValue|PostFormValue|Cookie|Cookies|RequestURI|PathValue)\b|^mux\.Vars$|^chi\.URLParam$|^(?:c|ctx)\.(?:Query|Param|PostForm|DefaultQuery|DefaultPostForm|GetHeader|FormValue|QueryParam|QueryParams|Params|Queries)$/,
 };
 
 /** Java handler parameters bound from the request (Spring / JAX-RS annotations). */
@@ -55,7 +55,8 @@ const CMD = ["CWE-78"];
 export const SANITIZERS: Record<Family, Sanitizer[]> = {
   js: [
     { re: /(?:^|\.)(?:parseInt|parseFloat|Number|Boolean|isValidObjectId|isInteger|isUUID)$/, cwes: "all" },
-    { re: /(?:^|\.)(?:escapeHtml|escapeHTML|htmlEscape|sanitizeHtml|encodeURIComponent|encodeURI)$|^(?:xss|he\.(?:encode|escape)|validator\.escape|DOMPurify\.sanitize|_\.escape|lodash\.escape)$/, cwes: XSS },
+    { re: /(?:^|\.)encodeURIComponent$/, cwes: [...XSS, "url-part"] },
+    { re: /(?:^|\.)(?:escapeHtml|escapeHTML|htmlEscape|sanitizeHtml|encodeURI)$|^(?:xss|he\.(?:encode|escape)|validator\.escape|DOMPurify\.sanitize|_\.escape|lodash\.escape)$/, cwes: XSS },
     { re: /(?:^|\.)basename$/, cwes: PATH },
     { re: /^(?:mysql|SqlString|sqlstring|connection|pool|db|conn)\.(?:escape|escapeId|format)$|(?:^|\.)escapeLiteral$/, cwes: SQL },
     { re: /^(?:shellescape|shellEscape|shellQuote\.quote|quote)$/, cwes: CMD },
@@ -64,18 +65,21 @@ export const SANITIZERS: Record<Family, Sanitizer[]> = {
     { re: /^(?:int|float|bool|uuid\.UUID|UUID|decimal\.Decimal|Decimal)$/, cwes: "all" },
     { re: /^(?:html\.escape|escape|markupsafe\.escape|flask\.escape|bleach\.clean|escape_html|html_escape|escape_for_html|cgi\.escape|django\.utils\.html\.escape|conditional_escape)$/, cwes: XSS },
     { re: /^(?:secure_filename|werkzeug\.utils\.secure_filename|os\.path\.basename|basename)$/, cwes: PATH },
+    { re: /^(?:urllib\.parse\.quote|urllib\.parse\.quote_plus|quote_plus|urllib\.quote)$/, cwes: ["url-part"] },
     { re: /^(?:shlex\.quote|pipes\.quote|quote)$/, cwes: CMD },
   ],
   java: [
     { re: /(?:^|\.)(?:parseInt|parseLong|parseDouble|parseFloat|parseBoolean)$|^(?:Integer|Long|Double|Boolean|UUID)\.(?:valueOf|fromString)$/, cwes: "all" },
     { re: /(?:^|\.)(?:escapeHtml4|escapeHtml|escapeXml11|forHtml|forHtmlContent|forHtmlAttribute|forJavaScript|encodeForHTML|encodeForHTMLAttribute|encodeForJavaScript|htmlEscape)$/, cwes: XSS },
+    { re: /^(?:URLEncoder\.encode|UriUtils\.encode\w*)$/, cwes: ["url-part"] },
     { re: /(?:^|\.)encodeForSQL$/, cwes: SQL },
     { re: /(?:^|\.)encodeForOS$/, cwes: CMD },
     { re: /^FilenameUtils\.getName$|\.getFileName$/, cwes: PATH },
   ],
   go: [
     { re: /^strconv\.(?:Atoi|ParseInt|ParseUint|ParseFloat|ParseBool|Itoa|FormatInt|FormatUint|FormatFloat|FormatBool)$|^uuid\.Parse$/, cwes: "all" },
-    { re: /^(?:html\.EscapeString|template\.HTMLEscapeString|template\.JSEscapeString|url\.QueryEscape|url\.PathEscape)$/, cwes: XSS },
+    { re: /^(?:html\.EscapeString|template\.HTMLEscapeString|template\.JSEscapeString)$/, cwes: XSS },
+    { re: /^url\.(?:QueryEscape|PathEscape)$/, cwes: [...XSS, "url-part"] },
     { re: /^(?:filepath\.Base|path\.Base)$/, cwes: PATH },
   ],
 };
@@ -107,6 +111,8 @@ export interface SinkSpec {
   notTarget?: RegExp;
   /** Argument indexes to check; default: all. "query" = first argument that is not a Go context. */
   args?: number[] | "query";
+  /** Python: the name of that argument when it is passed by keyword. */
+  keyword?: string;
   when: SinkWhen;
   /** Dynamic-only matches must have literal text matching this (e.g. SQL keywords). */
   literalRe?: RegExp;
@@ -585,6 +591,7 @@ export const SINKS: SinkSpec[] = [
     families: ["py"],
     kind: "call",
     target: /^(?:requests|httpx|session|s|client)\.(?:get|post|put|patch|delete|head|options|request|stream)$|^(?:urlopen|urllib\.request\.urlopen|urllib2\.urlopen|request\.urlopen|http\.client\.HTTPConnection|aiohttp\.request)$/,
+    keyword: "url",
     safePrefix: /^[a-z][a-z0-9+.-]*:\/\/[^/?#]+[/?#]/i,
     when: "tainted",
     title: "Request input chooses an outbound request URL",
@@ -615,8 +622,9 @@ export const SINKS: SinkSpec[] = [
     cwe: "CWE-918",
     families: ["go"],
     kind: "call",
-    target: /^http\.(?:Get|Post|Head|PostForm|NewRequest|NewRequestWithContext)$|\.(?:Get|Post|Head)$/,
-    notTarget: /^(?:r|req|request|c|ctx|q|query|values|params|m|cache|v|os|db|tx|rows)\.|\.(?:Header|URL|Query\(\)|Form|PostForm)\.Get$/,
+    target: /^http\.(?:Get|Post|Head|PostForm|NewRequest|NewRequestWithContext)$|(?:^|\.)(?:\w*[hH]ttp\w*|\w*(?:Http|HTTP)?[cC]lient|resty|R\(\))\.(?:Get|Post|Head)$/,
+    // Clients of something else: a cache, a cluster, a database.
+    notTarget: /(?:redis|cache|kube|k8s|etcd|db|store|mongo|consul|vault)\w*\.(?:Get|Post|Head)$/i,
     safePrefix: /^[a-z][a-z0-9+.-]*:\/\/[^/?#]+[/?#]/i,
     when: "tainted",
     title: "Request input chooses an outbound request URL",
@@ -629,7 +637,7 @@ export const SINKS: SinkSpec[] = [
     families: ["java"],
     kind: "call",
     target: /^(?:DocumentBuilderFactory|SAXParserFactory|XMLInputFactory|TransformerFactory|SAXTransformerFactory|SchemaFactory|XMLReaderFactory)\.(?:newInstance|newFactory|newDefaultInstance|createXMLReader)$|^SAXReader$/,
-    fileLacks: /disallow-doctype-decl|external-general-entities|FEATURE_SECURE_PROCESSING|SUPPORT_DTD|IS_SUPPORTING_EXTERNAL_ENTITIES|ACCESS_EXTERNAL_DTD|setExpandEntityReferences\s*\(\s*false/,
+    fileLacks: /disallow-doctype-decl|external-general-entities|FEATURE_SECURE_PROCESSING|SUPPORT_DTD|IS_SUPPORTING_EXTERNAL_ENTITIES|ACCESS_EXTERNAL_DTD|setExpandEntityReferences\s*\(\s*false|setEntityResolver/,
     when: "always",
     title: "XML parser created without disabling external entities",
   },
@@ -691,8 +699,9 @@ export const SINKS: SinkSpec[] = [
     cwe: "CWE-601",
     families: ["py"],
     kind: "call",
-    target: /^(?:redirect|HttpResponseRedirect|HttpResponsePermanentRedirect|RedirectResponse|flask\.redirect)$/,
+    target: /^(?:redirect|HttpResponseRedirect|HttpResponsePermanentRedirect|RedirectResponse|flask\.redirect)$|^self\.redirect$/,
     args: [0],
+    keyword: "url",
     safePrefix: /^(?:\/(?![/\\])|[a-z][a-z0-9+.-]*:\/\/[^/?#]+[/?#])/i,
     when: "tainted",
     title: "Request input used as a redirect target",
