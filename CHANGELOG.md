@@ -5,6 +5,12 @@ All notable changes to ZERODAY. The stable surface is defined in
 
 ## Unreleased
 
+## 1.2.0
+
+**Upgrade if you use `antares up`.** Runpod switched off the API it relied on, so it
+fails in every earlier version. This release also adds Antares as a second reviewer
+of a change, and publishes how well `guard` does on real changes.
+
 ### Added
 - **`zeroday guard --antares`**: Antares-1B as a second reviewer of a change. It
   reads the changed files and what they are linked to, and suggests what to
@@ -37,7 +43,7 @@ All notable changes to ZERODAY. The stable surface is defined in
   input in the path or query of a URL whose host the application chose (now a
   warning, or nothing when escaped), `.Get()` of a Go store or cache read as an
   HTTP request, a function passed to `setTimeout` read as a string of code, a
-  value just compared equal to an allowed one, made-up requests in tests, and
+  value just compared equal to an allowed one, made-up requests in tests,
   text that mentions a private key marker without a key, masked tokens
   (`ghp_xxxx…`), and English sentences read as SQL in PHP, Ruby and C#.
 - **`antares up` works again.** Runpod switched off the API it used (v1) in late
