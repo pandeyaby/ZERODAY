@@ -268,9 +268,9 @@ def pct(values):
     return f"{m * 100:.0f}% <sub>{lo * 100:.0f}–{hi * 100:.0f}</sub>"
 
 
-def summarize():
-    cases = {c["id"]: c for c in json.loads((HERE / f"cases{SET}.json").read_text())["cases"]}
-    data = json.loads((HERE / f"results{SET}.json").read_text())
+def summarize(which):
+    cases = {c["id"]: c for c in json.loads((HERE / f"cases{which}.json").read_text())["cases"]}
+    data = json.loads((HERE / f"results{which}.json").read_text())
     ok = [r for r in data["results"] if "error" not in r]
     tools = {
         "ZERODAY guard, blocking": lambda ch: [{"cwes": [f["cwe"]], "file": f.get("file")} for f in ch["guard"] if f["blocking"]],
@@ -293,10 +293,38 @@ def summarize():
     return cases, data, ok, rows
 
 
+def table(which):
+    cases, data, ok, rows = summarize(which)
+    out = ["| | Real vulnerabilities caught | Ordinary commits with an alert | Alerts per 100 ordinary commits |", "| --- | --- | --- | --- |"]
+    for name, r in rows.items():
+        covered = [v for i, v in r["caught"].items() if cases[i]["cwe"] in RULES]
+        out.append(f"| {name} | {pct(covered)} ({int(sum(covered))} of {len(covered)}) | {pct(r['shareRepo'])} | {100 * r['alerts'] / r['ordinary']:.1f} |")
+    per = ["| Weakness | Cases | guard, blocking | guard, with warnings | Semgrep CE, all |", "| --- | --- | --- | --- | --- |"]
+    for cwe in RULES + MODEL_ONLY:
+        ids = [r["id"] for r in ok if r["cwe"] == cwe]
+        if ids:
+            n = [int(sum(rows[t]["caught"][i] for i in ids)) for t in ("ZERODAY guard, blocking", "ZERODAY guard, with warnings", "Semgrep CE, all")]
+            per.append(f"| {cwe} | {len(ids)} | {n[0]} | {n[1]} | {n[2]} |")
+    failed = [r["id"] for r in data["results"] if "error" in r]
+    ordinary = rows["Semgrep CE, all"]["ordinary"]
+    return "\n".join(out), "\n".join(per), len(ok), ordinary, failed
+
+
+def report():
+    text = (HERE / "report.template.md").read_text()
+    for which, tag in (("-fresh", "FRESH"), ("", "FIRST")):
+        main, per, n, ordinary, failed = table(which)
+        for key, value in {"MAIN": main, "PER_CWE": per, "CASES": str(n), "ORDINARY": f"{ordinary:,}", "FAILED": f" {len(failed)} more could not be run ({', '.join(failed)})." if failed else ""}.items():
+            text = text.replace(f"{{{{{tag}_{key}}}}}", value)
+    (ROOT / "docs/guard-benchmark.md").write_text(text)
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "curate":
         # The second sample shares no project with the first: rules changed after looking at the first.
         curate(sys.argv[2], sorted(c["repo"].lower() for c in json.loads((HERE / "cases.json").read_text())["cases"]) if SET else ())
+    elif sys.argv[1] == "report":
+        report()
     elif sys.argv[1] == "antares":
         work = Path(sys.argv[2]).resolve()
         cases = [c for c in json.loads((HERE / f"cases{SET}.json").read_text())["cases"] if c["cwe"] in MODEL_ONLY]
@@ -304,6 +332,8 @@ if __name__ == "__main__":
             results = list(ex.map(lambda c: run_antares(c, work), cases))
         (HERE / "antares.json").write_text(json.dumps({"schema": "zeroday.guard-bench.antares/v1", "results": results}, indent=1) + "\n")
         print(sum("error" not in r for r in results), "of", len(results), "cases reviewed")
+    elif sys.argv[1] != "run":
+        sys.exit(__doc__)
     else:
         cases = json.loads((HERE / f"cases{SET}.json").read_text())["cases"]
         with ThreadPoolExecutor(int(sys.argv[5]) if len(sys.argv) > 5 else 4) as ex:

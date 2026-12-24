@@ -5,7 +5,7 @@
  * rarely what a reviewer should read first.
  */
 const TEST_PATH =
-  /(?:^|\/)(?:tests?|__tests__|__mocks__|spec|specs|testing|testdata|fixtures?|e2e|cypress)\/|(?:^|\/)test_[^/]*\.py$|_test\.(?:go|py)$|\.(?:test|spec|e2e)\.[cm]?[jt]sx?$|Tests?\.java$/;
+  /(?:^|\/)(?:tests?|__tests__|__mocks__|spec|specs|testing|testdata|fixtures?|e2e|cypress)\/|(?:^|\/)test_[^/]*\.py$|_test\.(?:go|py)$|(?:^|\/)tests?\.py$|\.(?:test|spec|e2e)\.[cm]?[jt]sx?$|Tests?\.java$/;
 
 export function isTestPath(filePath: string): boolean {
   return TEST_PATH.test(filePath.replace(/\\/g, "/"));

@@ -11,6 +11,28 @@ All notable changes to ZERODAY. The stable surface is defined in
   review for weaknesses the rules have no model of: missing authorization, broken
   authentication, ReDoS and prototype pollution. It never blocks, and the result
   says so when it did not run. `--antares-cwe` picks other weaknesses.
+- **`guard` measured on real changes**, next to Semgrep CE:
+  [`docs/guard-benchmark.md`](./docs/guard-benchmark.md).
+- Request input of Django class views, FastAPI and Flask handler parameters,
+  Tornado, Hono, h3, Next.js route handlers, chi and Go 1.22 path values, and
+  redirect or request URLs passed by keyword in Python.
+
+### Changed
+- **`guard` lists fewer weak findings.** Medium-confidence findings in test and
+  vendored files are counted in the summary; `--strict` lists them.
+- **`guard` and `scan` need far less time and memory on large repositories.**
+  Hugging Face Transformers (2,700 files): 4.7 GB before, 0.7 GB now. Vitess
+  (3,600 files): did not finish in five minutes before.
+
+### Fixed
+- **False high-confidence findings**, which blocked harmless commits: request
+  input in the path or query of a URL whose host the application chose (now a
+  warning, or nothing when escaped), `.Get()` of a Go store or cache read as an
+  HTTP request, a function passed to `setTimeout` read as a string of code, a
+  value just compared equal to an allowed one, made-up requests in tests, and
+  text that mentions a private key marker without a key.
+- `LICENSE` holds the plain Apache-2.0 text, so tools recognize it. The copyright
+  line moved to `NOTICE`.
 
 ## 1.1.2
 

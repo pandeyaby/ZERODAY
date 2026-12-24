@@ -84,6 +84,8 @@ export interface GuardResult {
   findings: GuardFinding[];
   /** New findings accepted with a `zeroday-ignore` comment. */
   suppressed: Array<GuardFinding & { reason: string }>;
+  /** New medium-confidence findings in test and vendored files: counted, not listed (`strict` lists them). */
+  inTests: number;
   /** Findings that were already there before the change, in the files it can affect. */
   existing: number;
   /** Findings present before and gone now. */
@@ -160,6 +162,7 @@ export async function guard(opts: GuardOptions): Promise<GuardResult> {
     filesChanged: diff.changed.size,
     findings: [],
     suppressed: [],
+    inTests: 0,
     existing: 0,
     fixed: 0,
     notChecked: [],
@@ -232,6 +235,7 @@ export async function guard(opts: GuardOptions): Promise<GuardResult> {
         };
         const reason = ignoreReason(lines, hit);
         if (reason) result.suppressed.push({ ...finding, blocking: false, reason });
+        else if (finding.confidence === "medium" && !opts.strict && isLowPriorityPath(file)) result.inTests++;
         else result.findings.push(finding);
       });
     }

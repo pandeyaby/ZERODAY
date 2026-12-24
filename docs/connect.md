@@ -28,10 +28,13 @@ are never changed; it prints what to add instead. Commit the CI file, then
 - **Existing findings never block.** There is no baseline file to keep.
 - **Linked files are read too**, so a change that sends request input to an
   unchanged file is found. Files the change cannot affect are left out, which
-  keeps the hook fast: about a second for a one-file change in a 5,000-file tree.
+  keeps the hook fast: about a second for a one-file change in most repositories.
+  Where thousands of files import each other it takes longer (Hugging Face
+  Transformers, 2,700 files: 45 seconds, 0.7 GB).
 - **Blocking:** request input traced to a dangerous call (the *high confidence*
   point in [`benchmark.md`](./benchmark.md)). Weaker findings, and findings in
-  tests, are warnings. `--strict` blocks on the weaker ones too.
+  tests, are warnings. Weaker ones in test and vendored files are only counted.
+  `--strict` lists those too, and blocks on every weaker one outside them.
 - **Not checked is said out loud.** Changed files in languages without rules,
   oversized files and files that failed to parse are listed, and the result says
   `PARTIAL`. `--fail-on-partial` turns that into a failure.

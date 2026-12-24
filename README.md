@@ -28,7 +28,7 @@ leaves your machine or CI runner.
 Static rules answer the first question. The second needs a model:
 missing authorization, broken authentication and ReDoS have no pattern to match.
 [Antares-1B](https://cisco-foundation-ai.github.io/antares/), Cisco Foundation
-AI's open-weight model for finding vulnerable files, reads the change and
+AI's model for finding vulnerable files, reads the change and
 suggests what to review. It never blocks. `zeroday antares up` starts it on your
 own GPU account in about 2 minutes.
 

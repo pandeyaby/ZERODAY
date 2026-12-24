@@ -40,6 +40,7 @@ const INCLUDE = [
   "examples",
   "scripts",
   "LICENSE",
+  "NOTICE",
   "README.md",
   "SECURITY.md",
   "SCOPE_AND_AUTHORIZATION.md",

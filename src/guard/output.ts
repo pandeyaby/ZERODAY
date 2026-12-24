@@ -9,6 +9,7 @@ function clean(s: string): string {
 }
 
 const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
+const inTests = (r: GuardResult) => (r.inTests > 0 ? ` · ${plural(r.inTests, "weaker finding")} in tests or vendored code not listed (--strict)` : "");
 
 const SCOPE: Record<GuardResult["scope"], string> = {
   staged: "staged changes",
@@ -37,7 +38,7 @@ export function toText(r: GuardResult): string {
   if (L.length > 0) L.push("");
   L.push(`ZERODAY guard: ${verdict(r)}`);
   L.push(
-    `  ${SCOPE[r.scope]} · ${plural(r.filesChanged, "file")} changed · ${r.existing} existing in affected files (not blocking) · ${r.fixed} fixed · ${r.suppressed.length} accepted`,
+    `  ${SCOPE[r.scope]} · ${plural(r.filesChanged, "file")} changed · ${r.existing} existing in affected files (not blocking) · ${r.fixed} fixed · ${r.suppressed.length} accepted${inTests(r)}`,
   );
   if (r.antares) L.push(`  Antares (${clean(r.antares.model)}) read ${plural(r.antares.filesRead, "file")} for ${r.antares.cwes.join(", ")} in ${r.antares.seconds}s; suggestions never block`);
   for (const n of r.notChecked.slice(0, 20)) L.push(`  NOT CHECKED ${clean(n)}`);
@@ -99,7 +100,7 @@ export function toMarkdown(r: GuardResult): string {
     L.push("");
   }
   L.push(
-    `${plural(r.filesChanged, "file")} changed · ${r.existing} existing findings in affected files (not blocking) · ${r.fixed} fixed`,
+    `${plural(r.filesChanged, "file")} changed · ${r.existing} existing findings in affected files (not blocking) · ${r.fixed} fixed${inTests(r)}`,
     "",
     "_Candidates for human review, not proof of exploitability. No finding is not proof the change is safe._",
   );
