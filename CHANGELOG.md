@@ -12,7 +12,10 @@ All notable changes to ZERODAY. The stable surface is defined in
   authentication, ReDoS and prototype pollution. It never blocks, and the result
   says so when it did not run. `--antares-cwe` picks other weaknesses.
 - **`guard` measured on real changes**, next to Semgrep CE:
-  [`docs/guard-benchmark.md`](./docs/guard-benchmark.md).
+  [`docs/guard-benchmark.md`](./docs/guard-benchmark.md). On 150 projects the rules
+  were not tuned on, it catches 12% of real vulnerabilities (Semgrep CE: 8%, within
+  the noise) with about half as many alerts on ordinary commits (7.9 against 14.3
+  per 100).
 - Request input of Django class views, FastAPI and Flask handler parameters,
   Tornado, Hono, h3, Next.js route handlers, chi and Go 1.22 path values, and
   redirect or request URLs passed by keyword in Python.
@@ -30,7 +33,8 @@ All notable changes to ZERODAY. The stable surface is defined in
   warning, or nothing when escaped), `.Get()` of a Go store or cache read as an
   HTTP request, a function passed to `setTimeout` read as a string of code, a
   value just compared equal to an allowed one, made-up requests in tests, and
-  text that mentions a private key marker without a key.
+  text that mentions a private key marker without a key, masked tokens
+  (`ghp_xxxx…`), and English sentences read as SQL in PHP, Ruby and C#.
 - `LICENSE` holds the plain Apache-2.0 text, so tools recognize it. The copyright
   line moved to `NOTICE`.
 

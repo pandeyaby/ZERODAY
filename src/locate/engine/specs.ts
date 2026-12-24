@@ -732,14 +732,14 @@ export const SINKS: SinkSpec[] = [
 export const SECRET_NAME =
   /(?:^|_|\b)(?:pass(?:word|wd)?|pwd|secret|api_?key|apikey|access_?key|secret_?key|private_?key|auth_?token|access_?token|client_?secret|token|credentials?)$/i;
 
-/** Well-known credential formats — flagged wherever they appear in a literal. */
+/** Well-known credential formats — flagged wherever they appear in a literal, unless it is a mask (`ghp_xxxxxxxx…`). */
 export const SECRET_FORMATS: Array<{ id: string; re: RegExp; title: string }> = [
-  { id: "aws-access-key", re: /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/, title: "AWS access key ID in source" },
-  { id: "github-token", re: /\bgh[pousr]_[A-Za-z0-9]{36,}\b/, title: "GitHub token in source" },
+  { id: "aws-access-key", re: /\b(?:AKIA|ASIA)(?!(.)\1{7})[0-9A-Z]{16}\b/, title: "AWS access key ID in source" },
+  { id: "github-token", re: /\bgh[pousr]_(?!(.)\1{7})[A-Za-z0-9]{36,}\b/, title: "GitHub token in source" },
   { id: "slack-token", re: /\bxox[abprs]-[A-Za-z0-9-]{10,}\b/, title: "Slack token in source" },
-  { id: "stripe-key", re: /\b(?:sk|rk)_live_[A-Za-z0-9]{20,}\b/, title: "Stripe live secret key in source" },
+  { id: "stripe-key", re: /\b(?:sk|rk)_live_(?!(.)\1{7})[A-Za-z0-9]{20,}\b/, title: "Stripe live secret key in source" },
   { id: "private-key", re: /-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/, title: "Private key in source" },
-  { id: "google-api-key", re: /\bAIza[0-9A-Za-z_-]{35}\b/, title: "Google API key in source" },
+  { id: "google-api-key", re: /\bAIza(?!(.)\1{7})[0-9A-Za-z_-]{35}\b/, title: "Google API key in source" },
 ];
 
 /** Literal values that are obviously not real secrets. */

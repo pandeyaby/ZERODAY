@@ -75,6 +75,7 @@ const SQL_CONCAT_PATTERNS: Array<{
   },
   {
     id: "php-sql-dot-concat",
+    // Keywords in capitals, or in the shape of a statement: "Update x from 1 to 2?" is English.
     // PHP: "SELECT … WHERE id = '" . $_GET['id'] . "'"
     // Either quote style; the other quote may appear inside (SQL string values).
     re: /(?:"[^"\n]{0,160}\b(?:SELECT|INSERT|UPDATE|DELETE|WHERE)\b[^"\n]{0,160}"|'[^'\n]{0,160}\b(?:SELECT|INSERT|UPDATE|DELETE|WHERE)\b[^'\n]{0,160}')\s*\.\s*\$/i,
@@ -85,7 +86,7 @@ const SQL_CONCAT_PATTERNS: Array<{
   {
     id: "php-sql-interpolation",
     // PHP: "SELECT … WHERE user_id = '$id'"  or  "… {$row['id']}"
-    re: /"[^"\n]*\b(?:SELECT|INSERT|UPDATE|DELETE)\b[^"\n]*(?:\$[A-Za-z_]|\{\$)/i,
+    re: /"[^"\n]*(?:\b(?:SELECT|INSERT|UPDATE|DELETE)\b|\b(?=[Ss]elect\b[^"\n]*\b[Ff]rom\b|[Ii]nsert\s+into\b|[Uu]pdate\s+\S+\s+set\b|[Dd]elete\s+from\b)\w+)[^"\n]*(?:\$[A-Za-z_]|\{\$)/,
     title: "SQL built with PHP variable interpolation",
     note: "Double-quoted SQL interpolates a PHP variable — candidate for parameterized-query review.",
     score: 92,
@@ -93,7 +94,7 @@ const SQL_CONCAT_PATTERNS: Array<{
   {
     id: "ruby-sql-interpolation",
     // Ruby: "SELECT … WHERE id = #{params[:id]}"
-    re: /"[^"\n]*\b(?:SELECT|INSERT|UPDATE|DELETE|WHERE)\b[^"\n]*#\{/i,
+    re: /"[^"\n]*(?:\b(?:SELECT|INSERT|UPDATE|DELETE|WHERE)\b|\b(?=[Ss]elect\b[^"\n]*\b[Ff]rom\b|[Ii]nsert\s+into\b|[Uu]pdate\s+\S+\s+set\b|[Dd]elete\s+from\b|[Ww]here\s+[\w.]+\s*(?:[=<>]|in\b|like\b|is\b))\w+)[^"\n]*#\{/,
     title: "SQL built with Ruby string interpolation",
     note: "SQL string interpolates a Ruby expression — candidate for CWE-89 review.",
     score: 90,
@@ -101,7 +102,7 @@ const SQL_CONCAT_PATTERNS: Array<{
   {
     id: "csharp-sql-interpolation",
     // C#: $"SELECT … WHERE id = {id}"
-    re: /\$@?"[^"\n]*\b(?:SELECT|INSERT|UPDATE|DELETE|WHERE)\b[^"\n]*\{/i,
+    re: /\$@?"[^"\n]*(?:\b(?:SELECT|INSERT|UPDATE|DELETE|WHERE)\b|\b(?=[Ss]elect\b[^"\n]*\b[Ff]rom\b|[Ii]nsert\s+into\b|[Uu]pdate\s+\S+\s+set\b|[Dd]elete\s+from\b|[Ww]here\s+[\w.]+\s*(?:[=<>]|in\b|like\b|is\b))\w+)[^"\n]*\{/,
     title: "SQL built with C# string interpolation",
     note: "Interpolated C# string builds SQL — candidate for parameterized-query review.",
     score: 90,

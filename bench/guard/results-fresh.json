@@ -1,0 +1,9625 @@
+{
+ "schema": "zeroday.guard-bench.results/v1",
+ "semgrepConfig": "p/default sha256:3be23ae776ff19410f26d1da6e3d6b765014238f45897f1e784f5886609738b6",
+ "results": [
+  {
+   "id": "GHSA-6m59-8fmv-m5f9",
+   "cwe": "CWE-89",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-q97m-8853-pq76",
+   "cwe": "CWE-89",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-p6gw-4frg-j7jw",
+   "cwe": "CWE-89",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [
+      {
+       "cwe": "CWE-89",
+       "file": "wsgidav/samples/mysql_dav_provider.py",
+       "line": 230,
+       "blocking": false,
+       "title": "SQL query built from dynamic input",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      },
+      {
+       "cwe": "CWE-89",
+       "file": "wsgidav/samples/mysql_dav_provider.py",
+       "line": 391,
+       "blocking": false,
+       "title": "SQL query built from dynamic input",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      },
+      {
+       "cwe": "CWE-89",
+       "file": "wsgidav/samples/mysql_dav_provider.py",
+       "line": 404,
+       "blocking": false,
+       "title": "SQL query built from dynamic input",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      },
+      {
+       "cwe": "CWE-89",
+       "file": "wsgidav/samples/mysql_dav_provider.py",
+       "line": 443,
+       "blocking": false,
+       "title": "SQL query built from dynamic input",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      },
+      {
+       "cwe": "CWE-89",
+       "file": "wsgidav/samples/mysql_dav_provider.py",
+       "line": 456,
+       "blocking": false,
+       "title": "SQL query built from dynamic input",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      },
+      {
+       "cwe": "CWE-89",
+       "file": "wsgidav/samples/mysql_dav_provider.py",
+       "line": 497,
+       "blocking": false,
+       "title": "SQL query built from dynamic input",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      },
+      {
+       "cwe": "CWE-89",
+       "file": "wsgidav/samples/mysql_dav_provider.py",
+       "line": 508,
+       "blocking": false,
+       "title": "SQL query built from dynamic input",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      },
+      {
+       "cwe": "CWE-89",
+       "file": "wsgidav/samples/mysql_dav_provider.py",
+       "line": 547,
+       "blocking": false,
+       "title": "SQL query built from dynamic input",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      }
+     ],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-89"
+       ],
+       "file": "wsgidav/samples/mysql_dav_provider.py",
+       "line": 230,
+       "severity": "ERROR",
+       "rule": "sqlalchemy-execute-raw-query"
+      },
+      {
+       "cwes": [
+        "CWE-89"
+       ],
+       "file": "wsgidav/samples/mysql_dav_provider.py",
+       "line": 339,
+       "severity": "ERROR",
+       "rule": "sqlalchemy-execute-raw-query"
+      },
+      {
+       "cwes": [
+        "CWE-89"
+       ],
+       "file": "wsgidav/samples/mysql_dav_provider.py",
+       "line": 376,
+       "severity": "ERROR",
+       "rule": "sqlalchemy-execute-raw-query"
+      },
+      {
+       "cwes": [
+        "CWE-89"
+       ],
+       "file": "wsgidav/samples/mysql_dav_provider.py",
+       "line": 391,
+       "severity": "ERROR",
+       "rule": "sqlalchemy-execute-raw-query"
+      },
+      {
+       "cwes": [
+        "CWE-89"
+       ],
+       "file": "wsgidav/samples/mysql_dav_provider.py",
+       "line": 404,
+       "severity": "ERROR",
+       "rule": "sqlalchemy-execute-raw-query"
+      },
+      {
+       "cwes": [
+        "CWE-89"
+       ],
+       "file": "wsgidav/samples/mysql_dav_provider.py",
+       "line": 428,
+       "severity": "ERROR",
+       "rule": "sqlalchemy-execute-raw-query"
+      },
+      {
+       "cwes": [
+        "CWE-89"
+       ],
+       "file": "wsgidav/samples/mysql_dav_provider.py",
+       "line": 443,
+       "severity": "ERROR",
+       "rule": "sqlalchemy-execute-raw-query"
+      },
+      {
+       "cwes": [
+        "CWE-89"
+       ],
+       "file": "wsgidav/samples/mysql_dav_provider.py",
+       "line": 456,
+       "severity": "ERROR",
+       "rule": "sqlalchemy-execute-raw-query"
+      },
+      {
+       "cwes": [
+        "CWE-89"
+       ],
+       "file": "wsgidav/samples/mysql_dav_provider.py",
+       "line": 482,
+       "severity": "ERROR",
+       "rule": "sqlalchemy-execute-raw-query"
+      },
+      {
+       "cwes": [
+        "CWE-89"
+       ],
+       "file": "wsgidav/samples/mysql_dav_provider.py",
+       "line": 497,
+       "severity": "ERROR",
+       "rule": "sqlalchemy-execute-raw-query"
+      },
+      {
+       "cwes": [
+        "CWE-89"
+       ],
+       "file": "wsgidav/samples/mysql_dav_provider.py",
+       "line": 508,
+       "severity": "ERROR",
+       "rule": "sqlalchemy-execute-raw-query"
+      },
+      {
+       "cwes": [
+        "CWE-89"
+       ],
+       "file": "wsgidav/samples/mysql_dav_provider.py",
+       "line": 531,
+       "severity": "ERROR",
+       "rule": "sqlalchemy-execute-raw-query"
+      },
+      {
+       "cwes": [
+        "CWE-89"
+       ],
+       "file": "wsgidav/samples/mysql_dav_provider.py",
+       "line": 547,
+       "severity": "ERROR",
+       "rule": "sqlalchemy-execute-raw-query"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-6xp3-p59p-q4fj",
+   "cwe": "CWE-89",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-vf2h-7x3w-97fr",
+   "cwe": "CWE-89",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [
+      {
+       "cwe": "CWE-918",
+       "blocking": false
+      }
+     ],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-wp6c-29r3-jqw9",
+   "cwe": "CWE-89",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-v74c-qc46-9gg9",
+   "cwe": "CWE-89",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-96"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-5wgp-vjxm-3x2r",
+   "cwe": "CWE-89",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-45rp-9p97-h852",
+   "cwe": "CWE-89",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [
+      {
+       "cwe": "CWE-89",
+       "file": "packages/nocodb/src/db/functionMappings/mysql.ts",
+       "line": 53,
+       "blocking": false,
+       "title": "SQL query built from dynamic input",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      }
+     ],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [
+      {
+       "cwe": "CWE-89",
+       "blocking": false
+      }
+     ],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-54wc-49qj-5ghj",
+   "cwe": "CWE-89",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-328"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-pmpg-2mxq-6xwr",
+   "cwe": "CWE-89",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-v9hf-5j83-6xpp",
+   "cwe": "CWE-89",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-x2rg-q646-7m2v",
+   "cwe": "CWE-79",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-vggc-6pg2-xvp9",
+   "cwe": "CWE-79",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      }
+     ],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-522"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-522"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-522"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-522"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-522"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-915"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-915"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-798",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-798",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-798",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-798",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-798",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-798",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-94",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-798",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-798",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-798",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-798",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-798",
+       "blocking": false
+      }
+     ],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-522"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-522"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-522"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-522"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-522"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-319"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-134"
+       ],
+       "severity": "INFO"
+      },
+      {
+       "cwes": [
+        "CWE-134"
+       ],
+       "severity": "INFO"
+      },
+      {
+       "cwes": [
+        "CWE-134"
+       ],
+       "severity": "INFO"
+      },
+      {
+       "cwes": [
+        "CWE-134"
+       ],
+       "severity": "INFO"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-116"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-915"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-95"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-319"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-95"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-915"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      }
+     ],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      }
+     ],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-w5m3-xh75-mp55",
+   "cwe": "CWE-79",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-7grw-xfx6-qhx6",
+   "cwe": "CWE-79",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-4whp-jx7j-xvrm",
+   "cwe": "CWE-79",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-832w-fhmw-w4f4",
+   "cwe": "CWE-79",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-xrpq-4g9w-qrwj",
+   "cwe": "CWE-79",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-xpjq-3w4w-w5wr",
+   "cwe": "CWE-79",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-798"
+       ],
+       "severity": "ERROR"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-8775-5hwv-wr6v",
+   "cwe": "CWE-79",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-134"
+       ],
+       "severity": "INFO"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-g3qx-frcg-j979",
+   "cwe": "CWE-79",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [
+      {
+       "cwe": "CWE-79",
+       "file": "backend/src/apiserver/server/pipeline_upload_server.go",
+       "line": 375,
+       "blocking": true,
+       "title": "Request input written to the HTTP response",
+       "note": "Request input from line 112 (`r.URL.Query().Get`) reaches this call."
+      }
+     ],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-327"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-327"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-95"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [
+      {
+       "cwe": "CWE-79",
+       "blocking": true
+      }
+     ],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-79"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-xf94-h87h-g9wr",
+   "cwe": "CWE-79",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [
+      {
+       "cwe": "CWE-79",
+       "file": "src/js/console/grid.js",
+       "line": 966,
+       "blocking": false,
+       "title": "HTML built from dynamic input assigned to innerHTML",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      },
+      {
+       "cwe": "CWE-79",
+       "file": "src/js/console/grid.js",
+       "line": 968,
+       "blocking": false,
+       "title": "HTML built from dynamic input assigned to innerHTML",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      },
+      {
+       "cwe": "CWE-79",
+       "file": "src/js/console/grid.js",
+       "line": 980,
+       "blocking": false,
+       "title": "HTML built from dynamic input assigned to innerHTML",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      },
+      {
+       "cwe": "CWE-79",
+       "file": "src/js/console/grid.js",
+       "line": 985,
+       "blocking": false,
+       "title": "HTML built from dynamic input assigned to innerHTML",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      },
+      {
+       "cwe": "CWE-79",
+       "file": "src/js/console/grid.js",
+       "line": 1169,
+       "blocking": false,
+       "title": "HTML built from dynamic input assigned to innerHTML",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      }
+     ],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      }
+     ],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-134"
+       ],
+       "severity": "INFO"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-gvf2-2rh5-mpgf",
+   "cwe": "CWE-79",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [
+      {
+       "cwe": "CWE-89",
+       "blocking": true
+      },
+      {
+       "cwe": "CWE-89",
+       "blocking": true
+      }
+     ],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-134"
+       ],
+       "severity": "INFO"
+      },
+      {
+       "cwes": [
+        "CWE-915"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-f6pr-83pg-ghh6",
+   "cwe": "CWE-22",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-53jx-vvf9-4x38",
+   "cwe": "CWE-22",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": false
+      }
+     ],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-8cj5-5rvv-wf4v",
+   "cwe": "CWE-22",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "file": "index.js",
+       "line": 231,
+       "severity": "WARNING",
+       "rule": "path-join-resolve-traversal"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "file": "index.js",
+       "line": 321,
+       "severity": "WARNING",
+       "rule": "path-join-resolve-traversal"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-hxp3-63hc-5366",
+   "cwe": "CWE-22",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-qc22-rmgc-vg94",
+   "cwe": "CWE-22",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-p8rw-8qj3-hf33",
+   "cwe": "CWE-22",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-28gh-q3gw-pvx8",
+   "cwe": "CWE-22",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-vx32-xf7g-9ghr",
+   "cwe": "CWE-22",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-400"
+       ],
+       "file": "app/utils/tar.go",
+       "line": 108,
+       "severity": "WARNING",
+       "rule": "potential-dos-via-decompression-bomb"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-vrhw-v2hw-jffx",
+   "cwe": "CWE-22",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [
+      {
+       "cwe": "CWE-22",
+       "file": "src/interfaces/applicationData.js",
+       "line": 199,
+       "blocking": true,
+       "title": "Request input used as a filesystem path",
+       "note": "Request input from line 116 (`req.params.appid`) reaches this call."
+      },
+      {
+       "cwe": "CWE-22",
+       "file": "src/interfaces/applicationData.js",
+       "line": 284,
+       "blocking": true,
+       "title": "Request input used as a filesystem path",
+       "note": "Request input from line 154 (`req.params.appid`) reaches this call."
+      }
+     ],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-hr2v-4r36-88hr",
+   "cwe": "CWE-22",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-5gjq-5339-x5cv",
+   "cwe": "CWE-22",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-jqc5-w2xx-5vq4",
+   "cwe": "CWE-22",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-fm76-w8jw-xf8m",
+   "cwe": "CWE-78",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [
+      {
+       "cwe": "CWE-78",
+       "file": "packages/plugins-loader/download_utils.js",
+       "line": 110,
+       "blocking": false,
+       "title": "Shell command built from dynamic input",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      },
+      {
+       "cwe": "CWE-78",
+       "file": "packages/plugins-loader/download_utils.js",
+       "line": 112,
+       "blocking": false,
+       "title": "Shell command built from dynamic input",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      }
+     ],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-78"
+       ],
+       "file": "packages/plugins-loader/download_utils.js",
+       "line": 110,
+       "severity": "ERROR",
+       "rule": "detect-child-process"
+      },
+      {
+       "cwes": [
+        "CWE-78"
+       ],
+       "file": "packages/plugins-loader/download_utils.js",
+       "line": 112,
+       "severity": "ERROR",
+       "rule": "detect-child-process"
+      },
+      {
+       "cwes": [
+        "CWE-78"
+       ],
+       "file": "packages/plugins-loader/download_utils.js",
+       "line": 112,
+       "severity": "ERROR",
+       "rule": "detect-child-process"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [
+      {
+       "cwe": "CWE-89",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-89",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-89",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-89",
+       "blocking": false
+      }
+     ],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [
+      {
+       "cwe": "CWE-79",
+       "blocking": true
+      }
+     ],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-79"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-v5px-423j-pf7p",
+   "cwe": "CWE-78",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-f5pj-2738-996m",
+   "cwe": "CWE-78",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-94"
+       ],
+       "severity": "ERROR"
+      },
+      {
+       "cwes": [
+        "CWE-94"
+       ],
+       "severity": "ERROR"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-94"
+       ],
+       "severity": "ERROR"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-c978-59m8-c77v",
+   "cwe": "CWE-78",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-hm92-vgmw-qfmx",
+   "cwe": "CWE-78",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [
+      {
+       "cwe": "CWE-78",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-78",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-78",
+       "blocking": false
+      }
+     ],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-pqg4-j6r4-53mv",
+   "cwe": "CWE-78",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-2m8m-jhrm-w6j2",
+   "cwe": "CWE-78",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [
+      {
+       "cwe": "CWE-601",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-918",
+       "blocking": false
+      }
+     ],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [
+      {
+       "cwe": "CWE-601",
+       "blocking": false
+      }
+     ],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-xvcc-vqjv-phqh",
+   "cwe": "CWE-78",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-g4cf-pp4x-hqgw",
+   "cwe": "CWE-78",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [
+      {
+       "cwe": "CWE-22",
+       "file": "src/routes/gitImportSite.js",
+       "line": 60,
+       "blocking": true,
+       "title": "Request input used as a filesystem path",
+       "note": "Request input from line 44 (`req.body['site']['git']['url']`) reaches this call."
+      },
+      {
+       "cwe": "CWE-79",
+       "file": "src/routes/gitImportSite.js",
+       "line": 67,
+       "blocking": true,
+       "title": "Request input reflected into an HTTP response",
+       "note": "Request input from line 44 (`req.body['site']['git']['url']`) reaches this call."
+      }
+     ],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-9277-mp7x-85jf",
+   "cwe": "CWE-78",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-qwwm-vrm9-4mw8",
+   "cwe": "CWE-78",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-6xpm-ggf7-wc3p",
+   "cwe": "CWE-78",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-134"
+       ],
+       "severity": "INFO"
+      },
+      {
+       "cwes": [
+        "CWE-134"
+       ],
+       "severity": "INFO"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-3645-fxcv-hqr4",
+   "cwe": "CWE-94",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-99p5-qpqx-mhwc",
+   "cwe": "CWE-94",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-29h4-r29x-hchv",
+   "cwe": "CWE-94",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [
+      {
+       "cwe": "CWE-94",
+       "file": "redshift_connector/utils/type_utils.py",
+       "line": 86,
+       "blocking": false,
+       "title": "Dynamic code evaluated with eval / exec",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      }
+     ],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-95"
+       ],
+       "file": "redshift_connector/utils/type_utils.py",
+       "line": 86,
+       "severity": "WARNING",
+       "rule": "eval-detected"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-7fv4-fmmc-86g2",
+   "cwe": "CWE-94",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [
+      {
+       "cwe": "CWE-78",
+       "file": "server/routes/git.js",
+       "line": 205,
+       "blocking": true,
+       "title": "Shell command built from dynamic input",
+       "note": "Request input from line 192 (`req.query`) reaches this call."
+      },
+      {
+       "cwe": "CWE-78",
+       "file": "server/routes/git.js",
+       "line": 226,
+       "blocking": true,
+       "title": "Shell command built from dynamic input",
+       "note": "Request input from line 192 (`req.query`) reaches this call."
+      },
+      {
+       "cwe": "CWE-78",
+       "file": "server/routes/git.js",
+       "line": 233,
+       "blocking": true,
+       "title": "Shell command built from dynamic input",
+       "note": "Request input from line 192 (`req.query`) reaches this call."
+      },
+      {
+       "cwe": "CWE-78",
+       "file": "server/routes/git.js",
+       "line": 240,
+       "blocking": true,
+       "title": "Shell command built from dynamic input",
+       "note": "Request input from line 192 (`req.query`) reaches this call."
+      },
+      {
+       "cwe": "CWE-78",
+       "file": "server/routes/git.js",
+       "line": 267,
+       "blocking": true,
+       "title": "Shell command built from dynamic input",
+       "note": "Request input from line 254 (`req.query`) reaches this call."
+      },
+      {
+       "cwe": "CWE-78",
+       "file": "server/routes/git.js",
+       "line": 276,
+       "blocking": true,
+       "title": "Shell command built from dynamic input",
+       "note": "Request input from line 254 (`req.query`) reaches this call."
+      },
+      {
+       "cwe": "CWE-78",
+       "file": "server/routes/git.js",
+       "line": 294,
+       "blocking": true,
+       "title": "Shell command built from dynamic input",
+       "note": "Request input from line 254 (`req.query`) reaches this call."
+      },
+      {
+       "cwe": "CWE-78",
+       "file": "server/routes/git.js",
+       "line": 375,
+       "blocking": true,
+       "title": "Shell command built from dynamic input",
+       "note": "Request input from line 361 (`req.body`) reaches this call."
+      },
+      {
+       "cwe": "CWE-78",
+       "file": "server/routes/git.js",
+       "line": 379,
+       "blocking": true,
+       "title": "Shell command built from dynamic input",
+       "note": "Request input from line 361 (`req.body`) reaches this call."
+      },
+      {
+       "cwe": "CWE-78",
+       "file": "server/routes/git.js",
+       "line": 442,
+       "blocking": true,
+       "title": "Shell command built from dynamic input",
+       "note": "Request input from line 432 (`req.body`) reaches this call."
+      },
+      {
+       "cwe": "CWE-78",
+       "file": "server/routes/git.js",
+       "line": 463,
+       "blocking": true,
+       "title": "Shell command built from dynamic input",
+       "note": "Request input from line 453 (`req.body`) reaches this call."
+      },
+      {
+       "cwe": "CWE-78",
+       "file": "server/routes/git.js",
+       "line": 541,
+       "blocking": true,
+       "title": "Shell command built from dynamic input",
+       "note": "Request input from line 531 (`req.query`) reaches this call."
+      },
+      {
+       "cwe": "CWE-78",
+       "file": "server/routes/git.js",
+       "line": 573,
+       "blocking": true,
+       "title": "Shell command built from dynamic input",
+       "note": "Request input from line 555 (`req.body`) reaches this call."
+      },
+      {
+       "cwe": "CWE-78",
+       "file": "server/routes/git.js",
+       "line": 1043,
+       "blocking": true,
+       "title": "Shell command built from dynamic input",
+       "note": "Request input from line 1005 (`req.body`) reaches this call."
+      },
+      {
+       "cwe": "CWE-78",
+       "file": "server/routes/git.js",
+       "line": 1092,
+       "blocking": true,
+       "title": "Shell command built from dynamic input",
+       "note": "Request input from line 1081 (`req.body`) reaches this call."
+      },
+      {
+       "cwe": "CWE-78",
+       "file": "server/routes/git.js",
+       "line": 1112,
+       "blocking": true,
+       "title": "Shell command built from dynamic input",
+       "note": "Request input from line 1081 (`req.body`) reaches this call."
+      },
+      {
+       "cwe": "CWE-78",
+       "file": "server/routes/git.js",
+       "line": 1115,
+       "blocking": true,
+       "title": "Shell command built from dynamic input",
+       "note": "Request input from line 1081 (`req.body`) reaches this call."
+      },
+      {
+       "cwe": "CWE-78",
+       "file": "server/routes/git.js",
+       "line": 1138,
+       "blocking": true,
+       "title": "Shell command built from dynamic input",
+       "note": "Request input from line 1127 (`req.body`) reaches this call."
+      },
+      {
+       "cwe": "CWE-78",
+       "file": "server/routes/user.js",
+       "line": 58,
+       "blocking": true,
+       "title": "Shell command built from dynamic input",
+       "note": "Request input from line 43 (`req.body`) reaches this call."
+      },
+      {
+       "cwe": "CWE-78",
+       "file": "server/routes/git.js",
+       "line": 512,
+       "blocking": false,
+       "title": "Shell command built from dynamic input",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      },
+      {
+       "cwe": "CWE-78",
+       "file": "server/routes/git.js",
+       "line": 774,
+       "blocking": false,
+       "title": "Shell command built from dynamic input",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      },
+      {
+       "cwe": "CWE-78",
+       "file": "server/routes/git.js",
+       "line": 802,
+       "blocking": false,
+       "title": "Shell command built from dynamic input",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      },
+      {
+       "cwe": "CWE-78",
+       "file": "server/routes/git.js",
+       "line": 843,
+       "blocking": false,
+       "title": "Shell command built from dynamic input",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      },
+      {
+       "cwe": "CWE-78",
+       "file": "server/routes/git.js",
+       "line": 850,
+       "blocking": false,
+       "title": "Shell command built from dynamic input",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      },
+      {
+       "cwe": "CWE-78",
+       "file": "server/routes/git.js",
+       "line": 885,
+       "blocking": false,
+       "title": "Shell command built from dynamic input",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      },
+      {
+       "cwe": "CWE-78",
+       "file": "server/routes/git.js",
+       "line": 894,
+       "blocking": false,
+       "title": "Shell command built from dynamic input",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      },
+      {
+       "cwe": "CWE-78",
+       "file": "server/routes/git.js",
+       "line": 952,
+       "blocking": false,
+       "title": "Shell command built from dynamic input",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      },
+      {
+       "cwe": "CWE-78",
+       "file": "server/routes/git.js",
+       "line": 961,
+       "blocking": false,
+       "title": "Shell command built from dynamic input",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      }
+     ],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [
+      {
+       "cwe": "CWE-798",
+       "blocking": true
+      }
+     ],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-134"
+       ],
+       "severity": "INFO"
+      },
+      {
+       "cwes": [
+        "CWE-134"
+       ],
+       "severity": "INFO"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-6q6h-j7hj-3r64",
+   "cwe": "CWE-94",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-915"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-7hp6-g3pq-3pc3",
+   "cwe": "CWE-94",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-79"
+       ],
+       "file": "internal/configgen/generator.go",
+       "line": 7,
+       "severity": "WARNING",
+       "rule": "import-text-template"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [
+      {
+       "cwe": "CWE-79",
+       "blocking": true
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": true
+      },
+      {
+       "cwe": "CWE-79",
+       "blocking": true
+      }
+     ],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-79"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-79"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-79"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-614"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-614"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-614"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-614"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-614"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-614"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-7gfq-f96f-g85j",
+   "cwe": "CWE-94",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-3965-hpx2-q597",
+   "cwe": "CWE-94",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-q765-wm9j-66qj",
+   "cwe": "CWE-94",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [
+      {
+       "cwe": "CWE-94",
+       "blocking": false
+      }
+     ],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-4x76-22x2-rx8v",
+   "cwe": "CWE-94",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-915"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-mf6x-hrgr-658f",
+   "cwe": "CWE-94",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-1333"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-7gfh-x38p-prh3",
+   "cwe": "CWE-94",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-915"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-wf5f-4jwr-ppcp",
+   "cwe": "CWE-502",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-c59x-vh6j-3w8v",
+   "cwe": "CWE-502",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-502"
+       ],
+       "file": "nltk/parse/transitionparser.py",
+       "line": 564,
+       "severity": "WARNING",
+       "rule": "avoid-pickle"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-6px8-mr29-cj4r",
+   "cwe": "CWE-502",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [
+      {
+       "cwe": "CWE-502",
+       "file": "src/datachain/data_storage/serializer.py",
+       "line": 28,
+       "blocking": false,
+       "title": "Unsafe deserialization API",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      }
+     ],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-502"
+       ],
+       "file": "src/datachain/data_storage/serializer.py",
+       "line": 21,
+       "severity": "WARNING",
+       "rule": "avoid-pickle"
+      },
+      {
+       "cwes": [
+        "CWE-502"
+       ],
+       "file": "src/datachain/data_storage/serializer.py",
+       "line": 28,
+       "severity": "WARNING",
+       "rule": "avoid-pickle"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-jmw5-58c7-587h",
+   "cwe": "CWE-502",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-319"
+       ],
+       "file": "collector/log4j-socket/src/main/java/org/apache/karaf/decanter/collector/log/socket/SocketCollector.java",
+       "line": 78,
+       "severity": "WARNING",
+       "rule": "unencrypted-socket"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-378x-6p4f-8jgm",
+   "cwe": "CWE-502",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-297x-2qf3-jrj3",
+   "cwe": "CWE-502",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [
+      {
+       "cwe": "CWE-502",
+       "file": "llama_hub/tools/chatgpt_plugin/base.py",
+       "line": 34,
+       "blocking": false,
+       "title": "yaml.load without a safe Loader",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      },
+      {
+       "cwe": "CWE-502",
+       "file": "llama_hub/tools/openapi/base.py",
+       "line": 29,
+       "blocking": false,
+       "title": "yaml.load without a safe Loader",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      }
+     ],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-502"
+       ],
+       "file": "llama_hub/tools/chatgpt_plugin/base.py",
+       "line": 34,
+       "severity": "ERROR",
+       "rule": "avoid-pyyaml-load"
+      },
+      {
+       "cwes": [
+        "CWE-502"
+       ],
+       "file": "llama_hub/tools/openapi/base.py",
+       "line": 29,
+       "severity": "ERROR",
+       "rule": "avoid-pyyaml-load"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-7c5v-895v-w4q5",
+   "cwe": "CWE-502",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [
+      {
+       "cwe": "CWE-502",
+       "file": "modules/jooby-pac4j/src/main/java/io/jooby/internal/pac4j/SessionStoreImpl.java",
+       "line": 131,
+       "blocking": false,
+       "title": "Java native / XMLDecoder deserialization",
+       "note": "Value is built at runtime (not a constant) \u2014 check whether it can carry untrusted input."
+      }
+     ],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-502"
+       ],
+       "file": "modules/jooby-pac4j/src/main/java/io/jooby/internal/pac4j/SessionStoreImpl.java",
+       "line": 131,
+       "severity": "WARNING",
+       "rule": "object-deserialization"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-4hvc-qwr2-f8rv",
+   "cwe": "CWE-502",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-470"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-33xw-247w-6hmc",
+   "cwe": "CWE-502",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-33cr-m232-xqch",
+   "cwe": "CWE-502",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-h4rm-mm56-xf63",
+   "cwe": "CWE-502",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-x4x5-jv3x-9c7m",
+   "cwe": "CWE-502",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-jxpm-75mh-9fp7",
+   "cwe": "CWE-918",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-g5cg-6c7v-mmpw",
+   "cwe": "CWE-918",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-8mc6-xjpr-h98x",
+   "cwe": "CWE-918",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-j3rg-3rgm-537h",
+   "cwe": "CWE-918",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-998g-7v5w-cr7g",
+   "cwe": "CWE-918",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-r48c-v28r-pf6v",
+   "cwe": "CWE-918",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "ERROR"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-mhrg-94vw-45c5",
+   "cwe": "CWE-918",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-vv7q-7jx5-f767",
+   "cwe": "CWE-918",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [
+      {
+       "cwe": "CWE-79",
+       "blocking": true
+      }
+     ],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-939"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-939"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-939"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-79"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-r32g-3hfv-h4jj",
+   "cwe": "CWE-918",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-3xm7-qw7j-qc8v",
+   "cwe": "CWE-918",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-g26j-5385-hhw3",
+   "cwe": "CWE-918",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-94v4-2fvf-ff8p",
+   "cwe": "CWE-918",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-pcc2-w6m8-x5w4",
+   "cwe": "CWE-611",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-9vx8-f5c4-862x",
+   "cwe": "CWE-611",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [
+      {
+       "cwe": "CWE-611",
+       "file": "core/src/main/java/apoc/export/graphml/XmlGraphMLReader.java",
+       "line": 206,
+       "blocking": false,
+       "title": "XML parser created without disabling external entities",
+       "note": "Dangerous API in use \u2014 review how its input is produced."
+      }
+     ],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-24hm-wm2h-h8w7",
+   "cwe": "CWE-611",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-6wxg-wh7f-rqpr",
+   "cwe": "CWE-611",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [
+      {
+       "cwe": "CWE-611",
+       "file": "core/src/main/java/apoc/export/graphml/XmlGraphMLReader.java",
+       "line": 200,
+       "blocking": false,
+       "title": "XML parser created without disabling external entities",
+       "note": "Dangerous API in use \u2014 review how its input is produced."
+      }
+     ],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-p72g-pv48-7w9x",
+   "cwe": "CWE-611",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-6673-4983-2vx5",
+   "cwe": "CWE-611",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-mg3v-6m49-jhp3",
+   "cwe": "CWE-601",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-6qvv-pj99-48qm",
+   "cwe": "CWE-601",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-4hr2-xf7w-jf76",
+   "cwe": "CWE-601",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-h5g6-xmh4-hc37",
+   "cwe": "CWE-601",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-115"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-9qv8-7jfq-73j2",
+   "cwe": "CWE-601",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-8w27-c4vc-88q9",
+   "cwe": "CWE-601",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-hj3f-6gcp-jg8j",
+   "cwe": "CWE-601",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-xh43-g2fq-wjrj",
+   "cwe": "CWE-601",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-134"
+       ],
+       "severity": "INFO"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-59fq-727j-hm3f",
+   "cwe": "CWE-601",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [
+      {
+       "cwe": "CWE-601",
+       "blocking": true
+      },
+      {
+       "cwe": "CWE-601",
+       "blocking": true
+      },
+      {
+       "cwe": "CWE-601",
+       "blocking": true
+      },
+      {
+       "cwe": "CWE-601",
+       "blocking": true
+      },
+      {
+       "cwe": "CWE-601",
+       "blocking": true
+      }
+     ],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-352"
+       ],
+       "severity": "INFO"
+      },
+      {
+       "cwes": [
+        "CWE-522"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-522"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-522"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-522"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-522"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-522"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "GHSA-8f24-v5vv-gm5j",
+   "cwe": "CWE-601",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-5fwq-9x7j-2qpg",
+   "cwe": "CWE-601",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-9phm-9p8f-hw5m",
+   "cwe": "CWE-601",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-wjmq-rpqq-w4h9",
+   "cwe": "CWE-862",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-9xm2-gw56-wj7m",
+   "cwe": "CWE-862",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-55q6-r3hm-7ff4",
+   "cwe": "CWE-862",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-w65c-fvp5-fvc5",
+   "cwe": "CWE-862",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [
+      {
+       "cwe": "CWE-601",
+       "blocking": true
+      }
+     ],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-pc2w-4mq8-32qw",
+   "cwe": "CWE-862",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-ggxw-g3cp-mgf8",
+   "cwe": "CWE-862",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-w89x-c962-c44g",
+   "cwe": "CWE-862",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-mrpq-9jr3-rqq9",
+   "cwe": "CWE-862",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-xchc-cqwg-g76q",
+   "cwe": "CWE-862",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-665"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-665"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-vhr5-ggp3-qq85",
+   "cwe": "CWE-862",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [
+      {
+       "cwe": "CWE-79",
+       "file": "proxy/proxy_test.go",
+       "line": 32,
+       "blocking": false,
+       "title": "Request input written to the HTTP response",
+       "note": "Request input from line 32 (`r.Header.Get`) reaches this call."
+      },
+      {
+       "cwe": "CWE-79",
+       "file": "proxy/proxy_test.go",
+       "line": 34,
+       "blocking": false,
+       "title": "Request input written to the HTTP response",
+       "note": "Request input from line 34 (`r.URL.String`) reaches this call."
+      },
+      {
+       "cwe": "CWE-79",
+       "file": "proxy/proxy_test.go",
+       "line": 36,
+       "blocking": false,
+       "title": "Request input written to the HTTP response",
+       "note": "Request input from line 35 (`r.Header`) reaches this call."
+      }
+     ],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "ERROR"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-wvhv-qcqf-f3cx",
+   "cwe": "CWE-862",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [
+      {
+       "cwe": "CWE-601",
+       "blocking": true
+      }
+     ],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-601"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-798"
+       ],
+       "severity": "ERROR"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-p5w6-75f9-cc2p",
+   "cwe": "CWE-862",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-614"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-614"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-614"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [
+      {
+       "cwe": "CWE-798",
+       "blocking": false
+      }
+     ],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-614"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-614"
+       ],
+       "severity": "WARNING"
+      },
+      {
+       "cwes": [
+        "CWE-614"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-f6qq-3m3h-4g42",
+   "cwe": "CWE-287",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-328"
+       ],
+       "file": "provider/providers.go",
+       "line": 257,
+       "severity": "WARNING",
+       "rule": "use-of-sha1"
+      },
+      {
+       "cwes": [
+        "CWE-328"
+       ],
+       "file": "v2/provider/providers.go",
+       "line": 257,
+       "severity": "WARNING",
+       "rule": "use-of-sha1"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-vq6g-g6c7-5f2j",
+   "cwe": "CWE-287",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-gvrq-cg5r-7chp",
+   "cwe": "CWE-287",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-4g9m-rffv-h6wq",
+   "cwe": "CWE-287",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-q6qc-xp4q-rjq5",
+   "cwe": "CWE-287",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [
+      {
+       "cwe": "CWE-22",
+       "blocking": true
+      }
+     ],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-vc7j-h8xg-fv5x",
+   "cwe": "CWE-287",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-fpvw-6m5v-hqfp",
+   "cwe": "CWE-287",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-mhjq-8c7m-3f7p",
+   "cwe": "CWE-287",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-mc97-99j4-vm2v",
+   "cwe": "CWE-287",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-v667-gc2r-2xm7",
+   "cwe": "CWE-287",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-453r-g2pg-cxxq",
+   "cwe": "CWE-287",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [
+      {
+       "cwe": "CWE-22",
+       "blocking": true
+      },
+      {
+       "cwe": "CWE-22",
+       "blocking": true
+      }
+     ],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-3jp2-3mrg-2vxc",
+   "cwe": "CWE-287",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-68jq-fhch-4xq4",
+   "cwe": "CWE-1333",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-8j4g-w8fx-2239",
+   "cwe": "CWE-1333",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-xgh8-jp6q-p5x8",
+   "cwe": "CWE-1333",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-23c5-xmqv-rm74",
+   "cwe": "CWE-1333",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-jgm3-qmp2-c4p7",
+   "cwe": "CWE-1333",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-6655-6qjp-jx7x",
+   "cwe": "CWE-1333",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [
+      {
+       "cwe": "CWE-94",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-94",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-94",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-94",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-94",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-94",
+       "blocking": false
+      }
+     ],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-prg7-hcfm-mfcr",
+   "cwe": "CWE-1333",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-r6ch-mqf9-qc9w",
+   "cwe": "CWE-1333",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-3p6v-hrg8-8qj7",
+   "cwe": "CWE-1333",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-x4hg-hfwf-p9mw",
+   "cwe": "CWE-1333",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-jwrc-g2q2-pq5p",
+   "cwe": "CWE-1333",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-r7g9-xpmj-5fcq",
+   "cwe": "CWE-1333",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [
+      {
+       "cwe": "CWE-78",
+       "blocking": false
+      },
+      {
+       "cwe": "CWE-78",
+       "blocking": false
+      }
+     ],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-cmxg-94mg-jq94",
+   "cwe": "CWE-1321",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-2xv9-ghh9-xc69",
+   "cwe": "CWE-1321",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-7px2-3c2p-q4v4",
+   "cwe": "CWE-1321",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-xp7r-j8r6-j9h3",
+   "cwe": "CWE-1321",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-3q56-9cc2-46j4",
+   "cwe": "CWE-1321",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-9v98-6g37-x9g6",
+   "cwe": "CWE-1321",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [
+      {
+       "cwe": "CWE-78",
+       "blocking": false
+      }
+     ],
+     "semgrep": [
+      {
+       "cwes": [
+        "CWE-22"
+       ],
+       "severity": "WARNING"
+      }
+     ]
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-hwmc-4c8j-xxj7",
+   "cwe": "CWE-1321",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-2933-q333-qg83",
+   "cwe": "CWE-1321",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-qjx8-664m-686j",
+   "cwe": "CWE-1321",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-c96f-x56v-gq3h",
+   "cwe": "CWE-1321",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-hpqf-m68j-2pfx",
+   "cwe": "CWE-1321",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  },
+  {
+   "id": "GHSA-mjw6-4jj6-33hc",
+   "cwe": "CWE-1321",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "commit": null,
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    },
+    {
+     "kind": "ordinary",
+     "guard": [],
+     "semgrep": []
+    }
+   ]
+  }
+ ]
+}

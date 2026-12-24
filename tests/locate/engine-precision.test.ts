@@ -4,9 +4,14 @@
  */
 
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { describe, it } from "node:test";
 import { analyzeProject, analyzeSource } from "../../src/locate/engine/analyze";
 import type { LangId } from "../../src/locate/engine/grammar";
+import { scanFileForCwe89 } from "../../src/locate/rules/cwe-89";
+import type { WalkedFile } from "../../src/locate/rules/walk";
 
 const scores = async (lang: LangId, cwe: string, source: string) =>
   (await analyzeSource(lang, source, new Set([cwe]))).map((h) => h.score);
@@ -58,6 +63,24 @@ describe("engine: calls that only look dangerous", () => {
     const body = "MIIEvQIBADANBgkqhkiG9w0BAQEFAASC" + "A".repeat(30);
     assert.deepEqual(await scores("python", "CWE-798", `K = """-----BEGIN PRIVATE KEY-----\n${body}\n"""`), [85]);
     assert.deepEqual(await scores("javascript", "CWE-798", `const k = "-----BEGIN RSA PRIVATE KEY-----\\n${body}";`), [85]);
+  });
+  it("a masked token is not a token", async () => {
+    assert.deepEqual(await scores("tsx", "CWE-798", `const a = <Input placeholder="ghp_${"x".repeat(36)}" />;`), []);
+    assert.ok(await high("tsx", "CWE-798", `const a = <Input value="ghp_${"a1B2".repeat(9)}" />;`));
+  });
+  it("English is not SQL, in the languages read line by line", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "zd-sql-"));
+    const found = (file: string, line: string) => {
+      fs.writeFileSync(path.join(dir, file), line);
+      return scanFileForCwe89({ absPath: path.join(dir, file), relPath: file, bytes: line.length } as WalkedFile).length > 0;
+    };
+    assert.equal(found("a.rb", 'prompt("Update #{name} from #{a} to #{b}?")'), false);
+    assert.equal(found("a.cs", 'Log($"Delete {name}?");'), false);
+    assert.equal(found("a.php", '$m = "Select $name please";'), false);
+    assert.ok(found("a.rb", 'q("select * from t where id = #{id}")'));
+    assert.ok(found("a.rb", 'q("update t set a = #{id}")'));
+    assert.ok(found("a.cs", 'Run($"SELECT * FROM T WHERE Id = {id}");'));
+    assert.ok(found("a.php", '$q = "delete from t where id = $id";'));
   });
   it("a value equal to one the application had is not request input", async () => {
     const go = (body: string) => `package a\nfunc h(c echo.Context) { next := c.FormValue("next")\n ${body} }`;

@@ -35,6 +35,10 @@ are never changed; it prints what to add instead. Commit the CI file, then
   point in [`benchmark.md`](./benchmark.md)). Weaker findings, and findings in
   tests, are warnings. Weaker ones in test and vendored files are only counted.
   `--strict` lists those too, and blocks on every weaker one outside them.
+- **What to expect:** on 150 real projects it caught about one in eight known
+  vulnerabilities and blocked about one ordinary commit in a hundred
+  ([measured](./guard-benchmark.md)). Start with the check not required if a
+  wrong stop would hurt.
 - **Not checked is said out loud.** Changed files in languages without rules,
   oversized files and files that failed to parse are listed, and the result says
   `PARTIAL`. `--fail-on-partial` turns that into a failure.

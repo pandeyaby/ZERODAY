@@ -166,7 +166,11 @@ never reports code it did not check as clean.
 **Measured accuracy** (high-confidence findings, [`docs/benchmark.md`](./docs/benchmark.md)):
 OWASP Benchmark Java **57.7** (80% precision, 80% recall) and Python **53.7**
 (81% precision, 62% recall), scored as true-positive rate − false-positive rate.
-Reproduce with `npm run bench`.
+Reproduce with `npm run bench`. Those are small test programs. **On real changes the
+numbers are much lower:** in 150 open-source projects, `guard` caught 12% of known
+vulnerabilities (Semgrep CE: 8%, within the noise) and raised 7.9 alerts per 100
+ordinary commits (Semgrep CE: 14.3). It is a safety net for known patterns, not a
+replacement for review: [`docs/guard-benchmark.md`](./docs/guard-benchmark.md).
 
 ### An advisory just landed: which files matter?
 
@@ -365,6 +369,7 @@ details: [`docs/paths.md`](./docs/paths.md#live-antares-opt-in) ·
 | Antares accuracy on real advisories | [`docs/antares-benchmark.md`](./docs/antares-benchmark.md) |
 | GitHub Action guide | [`docs/github-action.md`](./docs/github-action.md) |
 | Accuracy numbers and how they're measured | [`docs/benchmark.md`](./docs/benchmark.md) |
+| `guard` on real changes, next to Semgrep | [`docs/guard-benchmark.md`](./docs/guard-benchmark.md) |
 | Stable commands, outputs, exit codes, `report.json` schema | [`docs/stability.md`](./docs/stability.md) · [`CHANGELOG.md`](./CHANGELOG.md) |
 | Verify a release (signatures, SBOMs) | [`docs/verify-release.md`](./docs/verify-release.md) |
 | Every mode and flag | [`docs/paths.md`](./docs/paths.md) |

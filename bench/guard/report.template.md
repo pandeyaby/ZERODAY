@@ -9,10 +9,28 @@ catch real vulnerabilities, and does it leave ordinary work alone?
 
 {{FRESH_MAIN}}
 
-Percentages carry a 95% interval over projects. "Caught" counts the ten
-weaknesses `guard` has rules for; the other four are in the table below.
+Percentages carry a 95% interval over projects. "Caught" counts the
+weaknesses `guard` has rules for; the other four are in the table below. No
+advisory for hard-coded credentials (CWE-798) was left for this sample.
 
-{{READING}}
+**What this means**
+
+- **`guard` finds a minority of real vulnerabilities: about one in eight.** It
+  found 12, Semgrep CE 8, and 6 of those are the same. That gap is within the
+  noise; this sample does not show that `guard` catches more.
+- **It raises fewer alerts on ordinary work:** 89 against 162, on 28 commits
+  against 44. That difference is small but measurable.
+- **Blocking is rare, and here mostly wrong.** It stopped 2 of the 102 real
+  vulnerabilities and 11 of the 1,130 ordinary commits. We read all 11: most are
+  harmless, a few are patterns worth a look. A team that wants no false stops can
+  run `guard` as a check that is not required, and read its comments.
+- A clean `guard` result means "none of the patterns it knows". It does not
+  replace review.
+
+Two of the 11 came from plain mistakes: a masked token (`ghp_xxxx…`) read as a real
+one, and an English sentence ("Update … from …") read as SQL. Both were fixed
+after this run. **The numbers above are from before those fixes** and were not
+measured again.
 
 {{FRESH_PER_CWE}}
 
@@ -45,7 +63,9 @@ follows data within one function only.
 `guard` 1.1.2 was measured on another {{FIRST_CASES}} projects first. It blocked
 12 of 1,196 ordinary commits. Reading each of those blocks led to the fixes in the
 changelog, so these numbers are **not** a fair measure of the current rules. The
-sample above shares no project with this one and was drawn after the fixes.
+sample above shares no project with this one and was run after the fixes. The gap
+between the two tables is the reason to have both: on projects nobody tuned for,
+`guard` catches about half as much and blocks harmless commits as often as 1.1.2 did.
 
 {{FIRST_MAIN}}
 
