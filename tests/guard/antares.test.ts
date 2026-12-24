@@ -11,7 +11,7 @@ import { ANTARES_CWES, guard } from "../../src/guard/index.ts";
 import { toAnnotations, toCodeQuality, toGuardSarif, toMarkdown, toText } from "../../src/guard/output.ts";
 
 /** Stand-in for the Antares CLI: records its arguments and the files it was given, then flags three. */
-function fakeCli(): { cli: string; seen: () => { argv: string[]; files: string[]; key?: string } } {
+function fakeCli(report: object = {}): { cli: string; seen: () => { argv: string[]; files: string[]; key?: string } } {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "zd-guard-antares-"));
   const cli = path.join(dir, "antares");
   fs.writeFileSync(
@@ -25,7 +25,7 @@ fs.writeFileSync(path.join(out, "report.json"), JSON.stringify({ findings: [
   { file_path: "src/admin.js", submission_rank: 1, cwe_ids: ["CWE-862"], title: "Route without a permission check\\n::error::x" },
   { file_path: "src/admin.js", submission_rank: 1, cwe_ids: ["CWE-287"], title: "Same file" },
   { file_path: "src/auth.js", submission_rank: 2, cwe_ids: ["CWE-862"], title: "Unchanged file" },
-], summary: { tool_call_count: 5 } }));
+], summary: { tool_call_count: 5 }, ...${JSON.stringify(report)} }));
 `,
   );
   fs.chmodSync(cli, 0o755);
@@ -80,6 +80,18 @@ describe("guard --antares", () => {
     // Machine-read reports carry what the rules found. A suggestion is not a finding.
     assert.equal(toCodeQuality(r).length, 0);
     assert.doesNotMatch(JSON.stringify(toGuardSarif(r)), /admin\.js/);
+  });
+
+  it("says so when the review broke off for some weaknesses, instead of passing as nothing found", async () => {
+    // The shape of cisco-antares-cli 0.1.0: failures per CWE, not in summary.incomplete_reason.
+    const { cli } = fakeCli({ findings: [], per_cwe_results: [
+      { cwe_id: "CWE-862", finding_count: 0, error_message: "Model ended without an explicit final submission." },
+      { cwe_id: "CWE-287", finding_count: 0, error_message: null },
+    ] });
+    const r = await guard({ repo: repo(), antares: { cli, endpoint } });
+    assert.deepEqual(r.antares!.unfinished, ["CWE-862"]);
+    assert.match(r.notChecked.join("\n"), /did not finish its review of CWE-862 \(Model ended/);
+    assert.match(toMarkdown(r), /nothing to suggest in the changed files, but its review did not finish/);
   });
 
   it("says so when Antares did not run, instead of passing as reviewed", async () => {

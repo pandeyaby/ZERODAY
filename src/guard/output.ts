@@ -84,7 +84,7 @@ export function toMarkdown(r: GuardResult): string {
   }
   if (r.antares) {
     L.push(`**Antares** (${code(r.antares.model)}) read ${plural(r.antares.filesRead, "file")} for ${r.antares.cwes.join(", ")}:`, "");
-    if (r.antares.suggestions.length === 0) L.push("- nothing to suggest in the changed files");
+    if (r.antares.suggestions.length === 0) L.push(`- nothing to suggest in the changed files${r.antares.unfinished.length ? ", but its review did not finish" : ""}`);
     for (const s of r.antares.suggestions) L.push(`- review ${code(s.file)} for ${s.cwes.join(", ")}: ${md(s.title)}`);
     L.push("", "_Suggestions from a model. They never block, may be wrong, and may concern code that was there before._", "");
   }

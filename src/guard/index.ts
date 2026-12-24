@@ -98,6 +98,8 @@ export interface GuardResult {
     filesRead: number;
     seconds: number;
     suggestions: Array<{ file: string; cwes: string[]; title: string }>;
+    /** Weaknesses whose review broke off; also in `notChecked`. */
+    unfinished: string[];
   };
   /** Changed code that was not, or not fully, checked. Never read as clean. */
   notChecked: string[];
@@ -287,8 +289,8 @@ async function askAntares(
       s.cwes = [...new Set([...s.cwes, ...f.cweIds])].sort();
       byFile.set(f.filePath, s);
     }
-    result.antares = { model: antares.model, cwes, filesRead, seconds: Math.round((Date.now() - t0) / 1000), suggestions: [...byFile.values()] };
-    if (r.incomplete) result.notChecked.push(`Antares did not finish its review: ${r.incomplete}`);
+    result.antares = { model: antares.model, cwes, filesRead, seconds: Math.round((Date.now() - t0) / 1000), suggestions: [...byFile.values()], unfinished: r.unfinished };
+    if (r.incomplete) result.notChecked.push(`Antares did not finish its review of ${r.incomplete}`);
   } catch (e) {
     result.notChecked.push(`Antares review did not run: ${(e as Error).message.split("\n")[0]}`);
   }

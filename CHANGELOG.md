@@ -28,6 +28,9 @@ All notable changes to ZERODAY. The stable surface is defined in
   (3,600 files): did not finish in five minutes before.
 
 ### Fixed
+- **`scan` with Antares says when its review broke off for some weaknesses.** The
+  Antares CLI reports that per weakness, where ZERODAY did not look, so it read as
+  nothing found.
 - **False high-confidence findings**, which blocked harmless commits: request
   input in the path or query of a URL whose host the application chose (now a
   warning, or nothing when escaped), `.Get()` of a Go store or cache read as an

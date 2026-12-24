@@ -324,7 +324,7 @@ account — you accept the Hugging Face terms for
 `RUNPOD_API_KEY` + `HF_TOKEN` (read from the environment, never saved):
 
 ```bash
-npm run zeroday -- antares up          # installs the Antares CLI, starts a Secure A40 (~$0.50/hr),
+npm run zeroday -- antares up          # installs the Antares CLI, starts a Secure GPU ($0.50–1.10/hr),
                                        # waits for the model, saves the endpoint; deleted after 30 min
 npm run zeroday -- scan --repo /path/to/authorized/repo     # anything: rules + Antares-picked CWEs
 npm run zeroday -- locate --cve CVE-2021-23337 --repo /path/to/authorized/repo --live

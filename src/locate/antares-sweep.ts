@@ -51,6 +51,8 @@ export interface SweepResult {
   toolCalls: number | null;
   failedToolCalls: number | null;
   incomplete: string | null;
+  /** CWEs whose review broke off: no finding there does not mean nothing to find. */
+  unfinished: string[];
 }
 
 export function sweepAntares(
@@ -97,10 +99,21 @@ export function sweepAntares(
   });
   const s = (raw.summary ?? {}) as Record<string, unknown>;
   const num = (v: unknown) => (typeof v === "number" ? v : null);
+  // One worker per CWE. The CLI reports a worker that broke off here only, not in the summary.
+  const rows = Array.isArray(raw.per_cwe_results) ? (raw.per_cwe_results as Array<Record<string, unknown>>) : [];
+  const broken = rows.filter((w) => typeof w.error_message === "string" && w.error_message);
+  const unfinished = broken.map((w) => String(w.cwe_id));
+  const failedWorkers = num(s.failed_workers) ?? 0;
+  const reason = broken.length
+    ? `${unfinished.join(", ")} (${[...new Set(broken.map((w) => String(w.error_message).slice(0, 200)))].join("; ")})`
+    : failedWorkers > 0
+      ? `${failedWorkers} of ${num(s.total_workers) ?? "?"} weaknesses`
+      : null;
   return {
     files: adapted.rankedFiles,
     toolCalls: num(s.tool_call_count),
     failedToolCalls: num(s.failed_tool_calls),
-    incomplete: typeof s.incomplete_reason === "string" ? s.incomplete_reason : null,
+    incomplete: typeof s.incomplete_reason === "string" ? s.incomplete_reason : reason,
+    unfinished,
   };
 }

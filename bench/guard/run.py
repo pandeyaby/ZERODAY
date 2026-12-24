@@ -244,7 +244,7 @@ def run_antares(c, work):
     done.parent.mkdir(parents=True, exist_ok=True)
     done.write_text(json.dumps(res))
     shutil.rmtree(d, ignore_errors=True)
-    print(c["id"], c["cwe"], [(x["kind"], [s["cwes"] for s in x["antares"]["suggestions"]], x["antares"]["seconds"]) for x in res["changes"]], flush=True)
+    print(c["id"], c["cwe"], [(x["kind"], [s["cwes"] for s in x["antares"]["suggestions"]], "unfinished: " + (", ".join(x["antares"]["unfinished"]) or "none"), x["antares"]["seconds"]) for x in res["changes"]], flush=True)
     return res
 
 

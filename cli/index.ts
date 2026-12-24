@@ -1117,7 +1117,7 @@ antares
       console.log("ZERODAY antares up");
       console.log("──────────────────");
       console.log(`Creates a RunPod Secure Cloud pod on YOUR account: ${gpus[0]}${gpus.length > 1 ? ` (or ${gpus.slice(1).join(" / ")})` : ""}, vLLM serving ${opts.model}.`);
-      console.log(`Typical rate ~$0.50/hr. The pod is deleted automatically after ${maxMinutes} minutes, or now with: zeroday antares down`);
+      console.log(`Usually $0.50/hr (A40) to $1.10/hr (L40S), whichever is free. The pod is deleted automatically after ${maxMinutes} minutes, or now with: zeroday antares down`);
       console.log("Repository content you scan is sent to this pod for inference. Your keys are read from the environment and never saved.");
       if (!opts.yes && !(await confirm("Create it? [y/N] "))) {
         console.log("Cancelled — nothing created.");
