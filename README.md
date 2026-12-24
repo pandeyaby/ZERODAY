@@ -4,18 +4,35 @@
 [![npm](https://img.shields.io/npm/v/zeroday-cli)](https://www.npmjs.com/package/zeroday-cli)
 [![Open in GitHub Codespaces](https://img.shields.io/badge/GitHub_Codespaces-Open-darkblue?logo=github)](https://codespaces.new/pandeyaby/ZERODAY)
 
-**An advisory just landed — which files in your repo should a human look at first?**
+**Catch vulnerabilities in the change that introduces them, on every commit and
+pull request.**
 
-Give ZERODAY a CWE, CVE or GHSA plus a repo you are authorized to assess. It
-checks your lockfiles against the advisory, ranks the files a reviewer should
-read first — with the line, the code and the reason — and writes standard
-**SARIF** for GitHub Code Scanning, IDEs and SIEMs. It runs on your machine: no
-API keys, no GPU, your source never leaves it.
+```bash
+cd your-repo && npx zeroday-cli connect
+```
 
-For the weaknesses rules can't model — missing authorization, broken
-authentication, ReDoS — one command starts
-[Antares-1B](https://cisco-foundation-ai.github.io/antares/) on your own GPU
-account, and `zeroday scan` puts both answers side by side.
+That adds a pre-commit hook and a GitHub or GitLab check. Each one compares the
+code before and after a change and blocks only what the change introduces:
+request input that reaches a database query, a shell, a file path or a page.
+Existing findings never block. No account, no API key, and your code never
+leaves your machine or CI runner.
+
+**Three questions it answers**
+
+| | Command | Needs |
+|--|--|--|
+| Does this change introduce a vulnerability? | `zeroday guard` | Node, git |
+| What else should a reviewer look at, such as a missing permission check? | `zeroday guard --antares` | [Antares-1B](https://cisco-foundation-ai.github.io/antares/) on your GPU |
+| An advisory just landed: which of our files matter? | `zeroday locate --cve CVE-…` | Node |
+
+Static rules answer the first question. The second needs a model:
+missing authorization, broken authentication and ReDoS have no pattern to match.
+On 47 real vulnerabilities of these kinds, where our rules and Semgrep CE found
+none, Antares [pointed to the right weakness and file in 22](./docs/guard-benchmark.md#what-antares-1b-adds).
+[Antares-1B](https://cisco-foundation-ai.github.io/antares/), Cisco Foundation
+AI's model for finding vulnerable files, reads the change and
+suggests what to review. It never blocks. `zeroday antares up` starts it on your
+own GPU account in about 2 minutes.
 
 <a href="#demo"><img src="./docs/images/zeroday-demo-poster.png" alt="ZERODAY + Antares-1B demo video (3:32): antares up, then rules vs Antares on a real Traefik authentication advisory — rules say NOT SCANNED, Antares ranks the file the real fix changed first — then a whole-repo scan, the benchmark, and antares down" width="720"></a>
 
@@ -151,7 +168,11 @@ never reports code it did not check as clean.
 **Measured accuracy** (high-confidence findings, [`docs/benchmark.md`](./docs/benchmark.md)):
 OWASP Benchmark Java **57.7** (80% precision, 80% recall) and Python **53.7**
 (81% precision, 62% recall), scored as true-positive rate − false-positive rate.
-Reproduce with `npm run bench`.
+Reproduce with `npm run bench`. Those are small test programs. **On real changes the
+numbers are much lower:** in 150 open-source projects, `guard` caught 12% of known
+vulnerabilities (Semgrep CE: 8%, within the noise) and raised 7.9 alerts per 100
+ordinary commits (Semgrep CE: 14.3). It is a safety net for known patterns, not a
+replacement for review: [`docs/guard-benchmark.md`](./docs/guard-benchmark.md).
 
 ### An advisory just landed: which files matter?
 
@@ -305,7 +326,7 @@ account — you accept the Hugging Face terms for
 `RUNPOD_API_KEY` + `HF_TOKEN` (read from the environment, never saved):
 
 ```bash
-npm run zeroday -- antares up          # installs the Antares CLI, starts a Secure A40 (~$0.50/hr),
+npm run zeroday -- antares up          # installs the Antares CLI, starts a Secure GPU ($0.50–1.10/hr),
                                        # waits for the model, saves the endpoint; deleted after 30 min
 npm run zeroday -- scan --repo /path/to/authorized/repo     # anything: rules + Antares-picked CWEs
 npm run zeroday -- locate --cve CVE-2021-23337 --repo /path/to/authorized/repo --live
@@ -314,8 +335,8 @@ npm run zeroday -- antares down        # delete the pod now (status: antares sta
 
 ZERODAY never downloads weights to your machine and **never creates paid RunPod
 pods** unless you run `antares up` and confirm; every pod it creates has a
-deadline and a watchdog (a background process on your machine) that deletes it,
-and its vLLM answers only requests that carry a random per-pod API key, which
+deadline: RunPod itself stops it then, even if your machine is off, and a
+background process on your machine deletes it. Its vLLM answers only requests that carry a random per-pod API key, which
 ZERODAY sends for you. Already serving Antares yourself
 (vLLM / Ollama / LM Studio, or `docs/runpod-antares.md`)? `--live` finds it.
 Non-loopback endpoints need `--remote-inference` (`antares up` sets it for the pod
@@ -350,6 +371,7 @@ details: [`docs/paths.md`](./docs/paths.md#live-antares-opt-in) ·
 | Antares accuracy on real advisories | [`docs/antares-benchmark.md`](./docs/antares-benchmark.md) |
 | GitHub Action guide | [`docs/github-action.md`](./docs/github-action.md) |
 | Accuracy numbers and how they're measured | [`docs/benchmark.md`](./docs/benchmark.md) |
+| `guard` on real changes, next to Semgrep | [`docs/guard-benchmark.md`](./docs/guard-benchmark.md) |
 | Stable commands, outputs, exit codes, `report.json` schema | [`docs/stability.md`](./docs/stability.md) · [`CHANGELOG.md`](./CHANGELOG.md) |
 | Verify a release (signatures, SBOMs) | [`docs/verify-release.md`](./docs/verify-release.md) |
 | Every mode and flag | [`docs/paths.md`](./docs/paths.md) |

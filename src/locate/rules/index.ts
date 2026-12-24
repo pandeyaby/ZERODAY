@@ -12,7 +12,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { AdvisoryRef, LocalizationResult, TraceStep } from "../types";
-import { analyzeProject } from "../engine/analyze";
+import { analyzeProject, type TreeCache } from "../engine/analyze";
 import { langForPath } from "../engine/grammar";
 import { MAX_FILE_BYTES, walkSourceFiles, type WalkedFile } from "./walk";
 import { hitsToRankedFiles, scanRepoForCwe89, type RuleHit } from "./cwe-89";
@@ -92,6 +92,7 @@ async function runEngine(
   root: string,
   files: WalkedFile[],
   cweIds: string[],
+  trees?: TreeCache,
 ): Promise<{ hitsByCwe: Map<string, RuleHit[]>; parsed: number; failed: number; failedPaths: string[] }> {
   const inputs: Array<{ relPath: string; lang: NonNullable<ReturnType<typeof langForPath>>; source: string }> = [];
   let failed = 0;
@@ -112,7 +113,7 @@ async function runEngine(
   } catch {
     /* not a Go module */
   }
-  const result = await analyzeProject(inputs, new Set(cweIds), { goModule });
+  const result = await analyzeProject(inputs, new Set(cweIds), { goModule, trees });
   failed += result.failed.length;
   failedPaths.push(...result.failed);
   const hitsByCwe = new Map<string, RuleHit[]>(cweIds.map((c) => [c, []]));
@@ -141,7 +142,7 @@ export interface CodeHit extends RuleHit {
 }
 
 /** Every rules hit in a tree, line by line, for all covered CWEs (used by `zeroday guard`). */
-export async function allRuleHits(root: string, only?: ReadonlySet<string>): Promise<{
+export async function allRuleHits(root: string, only?: ReadonlySet<string>, trees?: TreeCache): Promise<{
   hits: CodeHit[];
   /** Files that were read, relative to `root`. */
   scanned: Set<string>;
@@ -151,7 +152,7 @@ export async function allRuleHits(root: string, only?: ReadonlySet<string>): Pro
 }> {
   const { files: walked, truncated } = walkSourceFiles(root);
   const files = only ? walked.filter((f) => only.has(f.relPath)) : walked;
-  const engine = await runEngine(root, files, [...RULES_SUPPORTED_CWES]);
+  const engine = await runEngine(root, files, [...RULES_SUPPORTED_CWES], trees);
   const others = files.filter((f) => !langForPath(f.relPath));
   const hits: CodeHit[] = [];
   for (const cwe of RULES_SUPPORTED_CWES) {

@@ -1,0 +1,2363 @@
+{
+ "schema": "zeroday.guard-bench.cases/v1",
+ "seed": 20261224,
+ "perCwe": 12,
+ "source": "OSV bulk export, GitHub-reviewed advisories",
+ "cases": [
+  {
+   "id": "GHSA-gj8w-ffq9-6828",
+   "cwe": "CWE-89",
+   "ecosystem": "Maven",
+   "repo": "https://github.com/jeecgboot/JeecgBoot",
+   "fixCommit": "ddf0f61ae59d217b59884921a98a0bc69b143f41",
+   "published": "2025-08-22",
+   "summary": "JeecgBoot SQL Injection Vulnerability",
+   "vulnerableCommit": "4042579167ed2760b43fabc0fc03dc4e9b9ce767",
+   "groundTruth": [
+    "jeecg-boot/jeecg-boot-base-core/src/main/java/org/jeecg/common/util/SqlInjectionUtil.java",
+    "jeecg-boot/jeecg-boot-base-core/src/main/java/org/jeecg/common/util/security/AbstractQueryBlackListHandler.java"
+   ],
+   "treeFiles": 3287
+  },
+  {
+   "id": "GHSA-f2m2-4q6r-cwc4",
+   "cwe": "CWE-89",
+   "ecosystem": "Go",
+   "repo": "https://github.com/suyuan32/simple-admin-core",
+   "fixCommit": "f1e2c4f3c55cd5953ad7f7b0706df48adaaeb18a",
+   "published": "2025-08-27",
+   "summary": "simple-admin-core SQL Injection vulnerability",
+   "vulnerableCommit": "1d69aa23ac66c0a4cc19b145ee452ec62cb711af",
+   "groundTruth": [
+    "api/internal/handler/routes.go",
+    "api/internal/types/types.go"
+   ],
+   "treeFiles": 516
+  },
+  {
+   "id": "GHSA-xgjr-7j9q-2h4r",
+   "cwe": "CWE-89",
+   "ecosystem": "Go",
+   "repo": "https://github.com/knadh/listmonk",
+   "fixCommit": "c0a6525009a65265230185f16e8674dcc83aa024",
+   "published": "2026-11-06",
+   "summary": "listmonk: SQL Injection in `/api/subscribers/export` bypasses table access control, leaking admin password hashes and SMTP credentials",
+   "vulnerableCommit": "e3499cf722155a11b8ca1a2baec3c09a61b9e1ed",
+   "groundTruth": [
+    "internal/core/subscribers.go"
+   ],
+   "treeFiles": 502
+  },
+  {
+   "id": "GHSA-pwh4-6r3m-j2rf",
+   "cwe": "CWE-89",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/pyload/pyload",
+   "fixCommit": "134edcdf6e2a10c393743c254da3d9d90b74258f",
+   "published": "2025-08-12",
+   "summary": "PyLoad vulnerable to SQL Injection via API /json/add_package in add_links parameter",
+   "vulnerableCommit": "a123accec0618798db77f9f5bc66838b741d9f58",
+   "groundTruth": [
+    "src/pyload/core/database/file_database.py"
+   ],
+   "treeFiles": 828
+  },
+  {
+   "id": "GHSA-cgfv-jrfp-2r7v",
+   "cwe": "CWE-89",
+   "ecosystem": "Maven",
+   "repo": "https://github.com/openremote/openremote",
+   "fixCommit": "02ac83074b81617add814b2a72d459abdf374147",
+   "published": "2026-07-06",
+   "summary": "OpenRemote has Authenticated SQL Injection via Datapoint Crosstab Export",
+   "vulnerableCommit": "a2838215eccd33ef17b0180b5dd3d4253394f490",
+   "groundTruth": [
+    "manager/src/main/java/org/openremote/manager/datapoint/AssetDatapointService.java"
+   ],
+   "treeFiles": 2319
+  },
+  {
+   "id": "GHSA-r5ph-4jxm-6j9p",
+   "cwe": "CWE-89",
+   "ecosystem": "Go",
+   "repo": "https://github.com/lf-edge/ekuiper",
+   "fixCommit": "1a9c745649438feaac357d282959687012b65503",
+   "published": "2024-08-20",
+   "summary": "LF Edge eKuiper has a SQL Injection in sqlKvStore",
+   "vulnerableCommit": "55d756ce894b7c05c81003871ab73518304469d6",
+   "groundTruth": [
+    "internal/pkg/store/sql/sqlKv.go",
+    "internal/pkg/store/sql/sqlTs.go"
+   ],
+   "treeFiles": 1614
+  },
+  {
+   "id": "GHSA-4jv9-3563-23j3",
+   "cwe": "CWE-89",
+   "ecosystem": "npm",
+   "repo": "https://github.com/knex/knex",
+   "fixCommit": "e145322da92749be7749f9ade5b5f5a66d6586a4",
+   "published": "2022-12-19",
+   "summary": "Knex.js has a limited SQL injection vulnerability",
+   "vulnerableCommit": "962bb0a635ed40a240021379521814b5bd36d438",
+   "groundTruth": [
+    "lib/dialects/mysql/query/mysql-querycompiler.js",
+    "lib/query/querybuilder.js"
+   ],
+   "treeFiles": 474
+  },
+  {
+   "id": "GHSA-p46v-f2x8-qp98",
+   "cwe": "CWE-89",
+   "ecosystem": "Go",
+   "repo": "https://github.com/prest/prest",
+   "fixCommit": "47d02b87842900f77d76fc694d9aa7e983b0711c",
+   "published": "2025-09-08",
+   "summary": "pREST has a Systemic SQL Injection Vulnerability",
+   "vulnerableCommit": "66acb0f009e94c091b97a428154db706e25a1463",
+   "groundTruth": [
+    "adapters/postgres/postgres.go",
+    "adapters/postgres/queries.go",
+    "template/funcregistry.go"
+   ],
+   "treeFiles": 146
+  },
+  {
+   "id": "GHSA-7587-9684-52r6",
+   "cwe": "CWE-89",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/mem0ai/mem0",
+   "fixCommit": "a2ffca32660537b7b304305f36774ae2a13452cb",
+   "published": "2026-10-22",
+   "summary": "mem0ai Databricks vector store vulnerable to SQL injection",
+   "vulnerableCommit": "3a9fcdbec25febac83cdad423cce619a10ca0e69",
+   "groundTruth": [
+    "mem0/vector_stores/databricks.py"
+   ],
+   "treeFiles": 1780
+  },
+  {
+   "id": "GHSA-wqm3-w3p6-xjgm",
+   "cwe": "CWE-89",
+   "ecosystem": "Maven",
+   "repo": "https://github.com/apache/flink-cdc",
+   "fixCommit": "d5766187a9a4b191820e10238d4594ae665cdb89",
+   "published": "2025-10-09",
+   "summary": "Apache Flink CDC is vulnerable to SQL Injection through maliciously crafted identifiers",
+   "vulnerableCommit": "85a79aae2676d571fa952377055edcfafabd973e",
+   "groundTruth": [
+    "flink-cdc-connect/flink-cdc-pipeline-connectors/flink-cdc-pipeline-connector-oceanbase/src/main/java/org/apache/flink/cdc/connectors/oceanbase/catalog/OceanBaseCatalog.java",
+    "flink-cdc-connect/flink-cdc-pipeline-connectors/flink-cdc-pipeline-connector-oceanbase/src/main/java/org/apache/flink/cdc/connectors/oceanbase/catalog/OceanBaseMySQLCatalog.java"
+   ],
+   "treeFiles": 1891
+  },
+  {
+   "id": "GHSA-x783-xp3g-mqhp",
+   "cwe": "CWE-89",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/MervinPraison/PraisonAI",
+   "fixCommit": "0accebb2e3c3ec2fca66bbea0444fb7a35f0b4ef",
+   "published": "2026-04-10",
+   "summary": "PraisonAI: SQLiteConversationStore didn't validate table_prefix when constructing SQL queries",
+   "vulnerableCommit": "757559f67f1c37388288605f8d893ff9e10fb6ed",
+   "groundTruth": [
+    "src/praisonai/praisonai/gateway/server.py",
+    "src/praisonai/praisonai/persistence/conversation/sqlite.py"
+   ],
+   "treeFiles": 3950
+  },
+  {
+   "id": "GHSA-2vpq-fh52-j3wv",
+   "cwe": "CWE-89",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/snowflakedb/snowflake-connector-python",
+   "fixCommit": "f3f9b666518d29c31a49384bbaa9a65889e72056",
+   "published": "2025-01-29",
+   "summary": "snowflake-connector-python vulnerable to SQL Injection in write_pandas",
+   "vulnerableCommit": "3769b43822357c3874c40f5e74068458c2dc79af",
+   "groundTruth": [
+    "src/snowflake/connector/cursor.py",
+    "src/snowflake/connector/pandas_tools.py"
+   ],
+   "treeFiles": 466
+  },
+  {
+   "id": "GHSA-9h7x-9pmh-7gg8",
+   "cwe": "CWE-79",
+   "ecosystem": "Go",
+   "repo": "https://github.com/usememos/memos",
+   "fixCommit": "46c13a4b7f675b92d297df6dabb4441f13c7cd9c",
+   "published": "2023-01-07",
+   "summary": "usememos/memos vulnerable to stored Cross-site Scripting",
+   "vulnerableCommit": "96798e10b488439c9dae38815844f8e253045b8c",
+   "groundTruth": [
+    "server/common.go",
+    "server/resource.go",
+    "server/server.go",
+    "server/version/version.go",
+    "web/src/components/EmbedMemoDialog.tsx"
+   ],
+   "treeFiles": 318
+  },
+  {
+   "id": "GHSA-v8jm-5vwx-cfxm",
+   "cwe": "CWE-79",
+   "ecosystem": "npm",
+   "repo": "https://github.com/cure53/DOMPurify",
+   "fixCommit": "c861f5a83fb8d90800f1680f855fee551161ac2b",
+   "published": "2026-03-03",
+   "summary": "DOMPurify contains a Cross-site Scripting vulnerability",
+   "vulnerableCommit": "c361baa18dbdcb3344a41110f4c48ad85bf48f80",
+   "groundTruth": [
+    "dist/purify.cjs.js",
+    "dist/purify.es.mjs",
+    "dist/purify.js",
+    "dist/purify.min.js",
+    "src/purify.ts"
+   ],
+   "treeFiles": 89
+  },
+  {
+   "id": "GHSA-mxxr-jv3v-6pgc",
+   "cwe": "CWE-79",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/jlowin/fastmcp",
+   "fixCommit": "2a20f54617a37213ed83894a8c2f0ac38a2e83a3",
+   "published": "2025-10-29",
+   "summary": "FastMCP vulnerable to reflected XSS in client's callback page",
+   "vulnerableCommit": "541822f07ff28b196bde09d3818fea0579becd86",
+   "groundTruth": [
+    "src/fastmcp/client/oauth_callback.py",
+    "src/fastmcp/utilities/ui.py"
+   ],
+   "treeFiles": 633
+  },
+  {
+   "id": "GHSA-8jqm-8qm3-qgqm",
+   "cwe": "CWE-79",
+   "ecosystem": "Go",
+   "repo": "https://github.com/xyproto/algernon",
+   "fixCommit": "cd8832014a624a9aeab60566434c3344135e23f8",
+   "published": "2025-12-10",
+   "summary": "Algernon Cross-Site Scripting vulnerability",
+   "vulnerableCommit": "ae7772017187d65ddb026c562853013d47de3acc",
+   "groundTruth": [
+    "themes/html.go"
+   ],
+   "treeFiles": 3518
+  },
+  {
+   "id": "GHSA-58cw-g322-p94v",
+   "cwe": "CWE-79",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/lepture/mistune",
+   "fixCommit": "a3cb6e5655308797e8be021d6c7b5bab13cbace2",
+   "published": "2026-05-08",
+   "summary": "Mistune has XSS via unescaped figclass/figwidth in Figure directive",
+   "vulnerableCommit": "aa4a81449dd397e384e9b39d1e60ba9be9bf5182",
+   "groundTruth": [
+    "src/mistune/directives/admonition.py",
+    "src/mistune/directives/image.py",
+    "src/mistune/renderers/html.py"
+   ],
+   "treeFiles": 128
+  },
+  {
+   "id": "GHSA-xjgw-ghrx-wfff",
+   "cwe": "CWE-79",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/roundup-tracker/roundup",
+   "fixCommit": "860e3c8d07b05b77c6cdf5d0b6e7dbfe51b11631",
+   "published": "2024-07-17",
+   "summary": "Roundup Cross-site Scripting Vulnerability",
+   "vulnerableCommit": "77888a1a8a78582a249f3678646ef4fb1931a308",
+   "groundTruth": [
+    "roundup/cgi/client.py"
+   ],
+   "treeFiles": 715
+  },
+  {
+   "id": "GHSA-45q4-x4r9-8fqj",
+   "cwe": "CWE-79",
+   "ecosystem": "Go",
+   "repo": "https://github.com/go-vikunja/vikunja",
+   "fixCommit": "0f3730d045f20e261e3cdfc6d93c325653395b64",
+   "published": "2026-04-10",
+   "summary": "Vikunja has HTML Injection via Task Titles in Overdue Email Notifications",
+   "vulnerableCommit": "aa2b8c43f1bd9ed6ec8367ac03015069ff4e91e6",
+   "groundTruth": [
+    "pkg/models/api_tokens_expiry_notification.go",
+    "pkg/models/notifications.go",
+    "pkg/modules/migration/handler/notifications.go"
+   ],
+   "treeFiles": 1469
+  },
+  {
+   "id": "GHSA-75mw-h36v-2jv7",
+   "cwe": "CWE-79",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/webcomics/dosage",
+   "fixCommit": "b91fd5cc3889aed3d9cc81b98834648197b2859a",
+   "published": "2026-06-26",
+   "summary": "Dosage Vulnerable to Stored Cross-Site Scripting (XSS) in HTML/RSS Output Handlers",
+   "vulnerableCommit": "f2817cca7ff5511d9be56750b2d2165d4c3b2f14",
+   "groundTruth": [
+    "dosagelib/events.py"
+   ],
+   "treeFiles": 186
+  },
+  {
+   "id": "GHSA-f962-v9hr-pfg5",
+   "cwe": "CWE-79",
+   "ecosystem": "npm",
+   "repo": "https://github.com/jupyterlab/jupyterlab-git",
+   "fixCommit": "c6d37b88f36aa59aee317930b95e427fb9d6b09b",
+   "published": "2026-06-19",
+   "summary": "jupyterlab-git extension: Stored XSS leading to RCE",
+   "vulnerableCommit": "af267598e7437993c02a14101db41c75809a7f88",
+   "groundTruth": [
+    "jest.config.js",
+    "src/components/diff/NotebookDiff.ts",
+    "src/components/diff/PlainTextDiff.ts"
+   ],
+   "treeFiles": 251
+  },
+  {
+   "id": "GHSA-gm68-572p-q28r",
+   "cwe": "CWE-79",
+   "ecosystem": "npm",
+   "repo": "https://github.com/vendure-ecommerce/vendure",
+   "fixCommit": "0cdc92b241e6fd4017ddfc9fbdca189fc7c1ada0",
+   "published": "2023-07-06",
+   "summary": "@vendure/admin-ui-plugin authenticated Cross-site Scripting vulnerability",
+   "vulnerableCommit": "fbc4dff921f1a9bee38dd0e425cfd7b699ef9cf1",
+   "groundTruth": [
+    "packages/admin-ui/src/lib/core/src/shared/components/rich-text-editor/prosemirror/custom-nodes.ts",
+    "packages/admin-ui/src/lib/core/src/shared/components/rich-text-editor/prosemirror/prosemirror.service.ts"
+   ],
+   "treeFiles": 3173
+  },
+  {
+   "id": "GHSA-v4v2-8h88-65qj",
+   "cwe": "CWE-79",
+   "ecosystem": "npm",
+   "repo": "https://github.com/louislam/uptime-kuma",
+   "fixCommit": "f28dccf4e11f041564293e4f407e69ab9ee2277f",
+   "published": "2023-11-24",
+   "summary": "Attribute Injection leading to XSS(Cross-Site-Scripting)",
+   "vulnerableCommit": "121d1a11af7ff73bba12fbb5c73dc419a4fff7d8",
+   "groundTruth": [
+    "server/google-analytics.js"
+   ],
+   "treeFiles": 482
+  },
+  {
+   "id": "GHSA-mmpx-jh39-wrv6",
+   "cwe": "CWE-79",
+   "ecosystem": "Go",
+   "repo": "https://github.com/gtsteffaniak/filebrowser",
+   "fixCommit": "6bfc3974192e954f71cc5d1cd04baaaec3b76383",
+   "published": "2026-05-07",
+   "summary": "FileBrowser Vulnerable to Stored XSS via SVG File in Public Share (Missing CSP Header)",
+   "vulnerableCommit": "112740bdd41de7d5eb01e13ba49d406bfc463f69",
+   "groundTruth": [
+    "backend/http/download.go"
+   ],
+   "treeFiles": 548
+  },
+  {
+   "id": "GHSA-m4q3-457p-hh2x",
+   "cwe": "CWE-22",
+   "ecosystem": "Go",
+   "repo": "https://github.com/dagu-org/dagu",
+   "fixCommit": "12c2e5395bd9331d49ca103593edfd0db39c4f38",
+   "published": "2026-03-13",
+   "summary": "Dagu: Path Traversal via `dagRunId` in Inline DAG Execution",
+   "vulnerableCommit": "064616c9b80c04824c1c7c357308f77f3f24d775",
+   "groundTruth": [
+    "internal/service/frontend/server.go"
+   ],
+   "treeFiles": 1455
+  },
+  {
+   "id": "GHSA-2wxc-x7rj-hg8f",
+   "cwe": "CWE-22",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/ronf/asyncssh",
+   "fixCommit": "d730803b8e4e94c20c7580d90f94d1e05f9f58de",
+   "published": "2026-08-26",
+   "summary": "asyncssh has SCP Path Traversal to Arbitrary File Write",
+   "vulnerableCommit": "3d515ba9ba0cd9990d248bdf62bcf05d51261a88",
+   "groundTruth": [
+    "asyncssh/scp.py"
+   ],
+   "treeFiles": 171
+  },
+  {
+   "id": "GHSA-gh82-f9x8-5frx",
+   "cwe": "CWE-22",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/keras-team/keras",
+   "fixCommit": "d8caeb58cc9e61ea092445dc7a20908ca8d693e2",
+   "published": "2026-06-22",
+   "summary": "Keras: DiskIOStore permits path traversal through crafted layer names",
+   "vulnerableCommit": "04e6f792b208c4b1f742c99b6d14c4e9d7af9897",
+   "groundTruth": [
+    "keras/src/saving/saving_lib.py"
+   ],
+   "treeFiles": 1015
+  },
+  {
+   "id": "GHSA-cw2g-2vwq-88w6",
+   "cwe": "CWE-22",
+   "ecosystem": "npm",
+   "repo": "https://github.com/isomorphic-git/isomorphic-git",
+   "fixCommit": "823843d1cd19182df79bc907c767f5bcecb39a0b",
+   "published": "2026-11-09",
+   "summary": "isomorphic-git: Path traversal via a \"..\" tree-entry name writes files outside the working directory on clone/checkout",
+   "vulnerableCommit": "1395431bc1ee8770e6936eeb26da3ec34ca0ae7b",
+   "groundTruth": [
+    "src/commands/checkout.js",
+    "src/internal-apis.js",
+    "src/managers/GitRefManager.js",
+    "src/models/GitTree.js",
+    "src/utils/applyDelta.js"
+   ],
+   "treeFiles": 2569
+  },
+  {
+   "id": "GHSA-cv3r-c5h8-f4g5",
+   "cwe": "CWE-22",
+   "ecosystem": "npm",
+   "repo": "https://github.com/zereight/gitlab-mcp",
+   "fixCommit": "e436ee4ad067b64584ec9312c9e9c9a2641c1976",
+   "published": "2026-09-16",
+   "summary": "@zereight/mcp-gitlab: Unauthenticated arbitrary file read via `upload_markdown` enables PAT exfiltration and full account takeover",
+   "vulnerableCommit": "404a993ef5f86e99db693e8075fdb3a63625f1bd",
+   "groundTruth": [
+    "index.ts"
+   ],
+   "treeFiles": 269
+  },
+  {
+   "id": "GHSA-r887-gfxh-m9rr",
+   "cwe": "CWE-22",
+   "ecosystem": "Go",
+   "repo": "https://github.com/nothub/mrpack-install",
+   "fixCommit": "a1f424b6a616d2de95228781eef3b92b9769f23c",
+   "published": "2023-02-08",
+   "summary": "mrpack-install vulnerable to path traversal with dependency",
+   "vulnerableCommit": "2b4e675a5e71f925cf42e416e9075af0e90129af",
+   "groundTruth": [
+    "cmd/root.go",
+    "cmd/update.go",
+    "util/file.go"
+   ],
+   "treeFiles": 42
+  },
+  {
+   "id": "GHSA-p6jq-8vc4-79f6",
+   "cwe": "CWE-22",
+   "ecosystem": "npm",
+   "repo": "https://github.com/nuxt/nuxt",
+   "fixCommit": "2566d2046bccb158d98fb13e42ce4b2c33fb2595",
+   "published": "2025-09-17",
+   "summary": "Nuxt has Client-Side Path Traversal in Nuxt Island Payload Revival",
+   "vulnerableCommit": "35c5f9f0a768db26c3bb34d5a96b620b3f1f7e96",
+   "groundTruth": [
+    "packages/nuxt/src/app/plugins/revive-payload.server.ts"
+   ],
+   "treeFiles": 1259
+  },
+  {
+   "id": "GHSA-mq8m-42gh-wq7r",
+   "cwe": "CWE-22",
+   "ecosystem": "Go",
+   "repo": "https://github.com/gogs/gogs",
+   "fixCommit": "553707f3fd5f68f47f531cfcff56aa3ec294c6f6",
+   "published": "2025-12-10",
+   "summary": "Gogs vulnerable to a bypass of CVE-2024-55947",
+   "vulnerableCommit": "b6030ba713e8d8ec9025bae02257bcd3cae37b71",
+   "groundTruth": [
+    "internal/database/repo_editor.go",
+    "internal/osutil/osutil.go"
+   ],
+   "treeFiles": 2399
+  },
+  {
+   "id": "GHSA-g72f-jw3w-mgh7",
+   "cwe": "CWE-22",
+   "ecosystem": "npm",
+   "repo": "https://github.com/naorsabag/openhop",
+   "fixCommit": "c8190fbefa3a50e7b0c16c001d2e05b0e920cfb4",
+   "published": "2026-09-09",
+   "summary": "@openhop/server: Path Traversal in Flow ID File Operations",
+   "vulnerableCommit": "6bde78bf88aafa09a39dfaf45978c73d1c5fedc3",
+   "groundTruth": [
+    "packages/server/src/index.ts",
+    "packages/server/src/routes.ts",
+    "packages/server/src/store.ts"
+   ],
+   "treeFiles": 168
+  },
+  {
+   "id": "GHSA-c57w-9q2x-54pc",
+   "cwe": "CWE-22",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/python-morgan/morgan",
+   "fixCommit": "d10c6a433df45d903f40069fe87dcadd9734f82e",
+   "published": "2026-12-07",
+   "summary": "Morgan: Path traversal via attacker-controlled filenames and URLs from a package index",
+   "vulnerableCommit": "1346b38ad1317aa67851defb0af297de2eb8a90d",
+   "groundTruth": [
+    "morgan/__init__.py"
+   ],
+   "treeFiles": 23
+  },
+  {
+   "id": "GHSA-j36p-7w88-g82j",
+   "cwe": "CWE-22",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/gradio-app/gradio",
+   "fixCommit": "97d541f3d5fd05b2587a69ecc94b68fe5d2d7004",
+   "published": "2026-07-01",
+   "summary": " Gradio FileExplorer preprocess path traversal allows files outside root_dir to reach callbacks",
+   "vulnerableCommit": "0d670adf41a0b510f7fd745495dce1664d38f0e5",
+   "groundTruth": [
+    "gradio/components/file_explorer.py"
+   ],
+   "treeFiles": 2990
+  },
+  {
+   "id": "GHSA-wfmg-598x-58c5",
+   "cwe": "CWE-22",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/oaslananka/kicad-mcp-pro",
+   "fixCommit": "1ddb8ce1d3a8a67d4670f947a582d07c9ba29130",
+   "published": "2026-12-03",
+   "summary": "KiCad MCP Pro: Variant export tools write outside KICAD_MCP_WORKSPACE_ROOT via unvalidated variant and output_name arguments",
+   "vulnerableCommit": "227cdb736d3c1272b61599379d4378bcfc0eea62",
+   "groundTruth": [
+    "src/kicad_mcp/tools/variants.py"
+   ],
+   "treeFiles": 2818
+  },
+  {
+   "id": "GHSA-9fpx-fr6j-2vh6",
+   "cwe": "CWE-78",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/GeoNode/geonode",
+   "fixCommit": "1408290c0bb54872924a9b334a516db9758a2180",
+   "published": "2026-11-06",
+   "summary": "GeoNode has OS command injection via uploaded file layer name",
+   "vulnerableCommit": "a595f66fd68b09dd138417d0d63db4c399b0508f",
+   "groundTruth": [
+    "geonode/upload/handlers/common/vector.py"
+   ],
+   "treeFiles": 1808
+  },
+  {
+   "id": "GHSA-5xpp-75jx-m839",
+   "cwe": "CWE-78",
+   "ecosystem": "npm",
+   "repo": "https://github.com/sebhildebrandt/systeminformation",
+   "fixCommit": "bbfddde48672d0ee124fefdb3cb4442fd9dd4f03",
+   "published": "2026-07-15",
+   "summary": "systeminformation: OS command injection in networkInterfaces() via interfaces(5) source-directive path on Linux",
+   "vulnerableCommit": "da1cbf5eb09907cf5c3431f4c9ea441b7a227617",
+   "groundTruth": [
+    "lib/network.js"
+   ],
+   "treeFiles": 147
+  },
+  {
+   "id": "GHSA-69qj-pvh9-c5wg",
+   "cwe": "CWE-78",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/yt-dlp/yt-dlp",
+   "fixCommit": "5faffa999fd33b373d47773e8ee639d072accec2",
+   "published": "2026-06-16",
+   "summary": "yt-dlp: Arbitrary command injection possible if --exec option used with yt-dlp",
+   "vulnerableCommit": "7aac95eae663be82cffeaf2a8c1193a5e349e401",
+   "groundTruth": [
+    "yt_dlp/YoutubeDL.py",
+    "yt_dlp/__init__.py",
+    "yt_dlp/options.py",
+    "yt_dlp/postprocessor/exec.py",
+    "yt_dlp/utils/_utils.py"
+   ],
+   "treeFiles": 1320
+  },
+  {
+   "id": "GHSA-8g8j-r87h-p36x",
+   "cwe": "CWE-78",
+   "ecosystem": "Go",
+   "repo": "https://github.com/vitessio/vitess",
+   "fixCommit": "4c0173293907af9cb942a6683c465c3f1e9fdb5c",
+   "published": "2026-02-26",
+   "summary": "Vitess users with backup storage access can gain unauthorized access to production deployment environments",
+   "vulnerableCommit": "d548290ac728d7ec2437f0c7da6d131e35f7668f",
+   "groundTruth": [
+    "go/vt/mysqlctl/builtinbackupengine.go",
+    "go/vt/mysqlctl/compression.go",
+    "go/vt/mysqlctl/xtrabackupengine.go"
+   ],
+   "treeFiles": 4966
+  },
+  {
+   "id": "GHSA-vqqr-rmpc-hhg2",
+   "cwe": "CWE-78",
+   "ecosystem": "Go",
+   "repo": "https://github.com/chainguard-dev/melange",
+   "fixCommit": "e51ca30cfb63178f5a86997d23d3fff0359fa6c8",
+   "published": "2026-02-03",
+   "summary": "melange pipeline working-directory could allow command injection",
+   "vulnerableCommit": "ea77be2fc517208d187edb1432c616defa919780",
+   "groundTruth": [
+    "pkg/build/build.go",
+    "pkg/build/pipeline.go"
+   ],
+   "treeFiles": 402
+  },
+  {
+   "id": "GHSA-w5wx-6g2r-r78q",
+   "cwe": "CWE-78",
+   "ecosystem": "Go",
+   "repo": "https://github.com/projectdiscovery/nuclei",
+   "fixCommit": "e86f38299765b82ad724fdb701557e0eaff3884d",
+   "published": "2024-03-15",
+   "summary": "Nuclei allows unsigned code template execution through workflows",
+   "vulnerableCommit": "4c7a0f424e500447c94730d64620099bb44a80ff",
+   "groundTruth": [
+    "pkg/templates/workflows.go"
+   ],
+   "treeFiles": 775
+  },
+  {
+   "id": "GHSA-q69g-4hcv-6jg4",
+   "cwe": "CWE-78",
+   "ecosystem": "npm",
+   "repo": "https://github.com/CycloneDX/cyclonedx-node-npm",
+   "fixCommit": "15d3beb5bcd2b0b6eccfdf31192f5103b3f12c0f",
+   "published": "2026-09-17",
+   "summary": "@cyclonedx/cyclonedx-npm: Shell Injection via Unsanitized --workspace Argument on Windows",
+   "vulnerableCommit": "ee61a4416b45410dae2e5e65a97aebff6cac24f5",
+   "groundTruth": [
+    "src/npmRunner.ts"
+   ],
+   "treeFiles": 1059
+  },
+  {
+   "id": "GHSA-ffw3-6378-cqgp",
+   "cwe": "CWE-78",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/mlflow/mlflow",
+   "fixCommit": "6dde93758d42455cb90ef324407919ed67668b9b",
+   "published": "2023-08-01",
+   "summary": "mlflow vulnerable to OS Command Injection",
+   "vulnerableCommit": "330bf0b38b07d4adf3fae99af1b44c8e857f514a",
+   "groundTruth": [
+    "mlflow/pyfunc/backend.py",
+    "mlflow/pyfunc/scoring_server/__init__.py"
+   ],
+   "treeFiles": 3064
+  },
+  {
+   "id": "GHSA-36p8-mvp6-cv38",
+   "cwe": "CWE-78",
+   "ecosystem": "npm",
+   "repo": "https://github.com/cloudflare/workers-sdk",
+   "fixCommit": "99b1f328a9afe181b49f1114ed47f15f6d25f0be",
+   "published": "2026-01-21",
+   "summary": "Wrangler affected by OS Command Injection in `wrangler pages deploy`",
+   "vulnerableCommit": "e98c95aa22938f5ab6c3c1befe91350b9dc2ba0c",
+   "groundTruth": [
+    "packages/wrangler/src/pages/deploy.ts"
+   ],
+   "treeFiles": 4280
+  },
+  {
+   "id": "GHSA-27m7-ffhq-jqrm",
+   "cwe": "CWE-78",
+   "ecosystem": "npm",
+   "repo": "https://github.com/kapilduraphe/mcp-watch",
+   "fixCommit": "e7da78c5b4b960f8b66c254059ad9ebc544a91a6",
+   "published": "2025-12-02",
+   "summary": "MCP Watch has a Critical Command Injection in cloneRepo allows Remote Code Execution (RCE) via malicious URL",
+   "vulnerableCommit": "0fca7228bd313ae5aa938d61311377e88ce6e682",
+   "groundTruth": [
+    "src/scanner/McpScanner.ts"
+   ],
+   "treeFiles": 36
+  },
+  {
+   "id": "GHSA-gjqq-6r35-w3r8",
+   "cwe": "CWE-78",
+   "ecosystem": "Go",
+   "repo": "https://github.com/getarcaneapp/arcane",
+   "fixCommit": "5a9c2f92e11f86f8997da8c672844468f930b7e4",
+   "published": "2026-01-15",
+   "summary": "Arcane Has a Command Injection in Arcane Updater Lifecycle Labels That Enables RCE",
+   "vulnerableCommit": "f86c1cfa0561581a1c2206cfc993f689cf296cc9",
+   "groundTruth": [
+    "backend/internal/services/updater_service.go",
+    "backend/internal/utils/arcaneupdater/labels.go"
+   ],
+   "treeFiles": 1154
+  },
+  {
+   "id": "GHSA-73wf-9vmv-5pv9",
+   "cwe": "CWE-78",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/nicolargo/glances",
+   "fixCommit": "ea4cf2f54f0d961e24aa0b24fff9584bab39db93",
+   "published": "2026-08-17",
+   "summary": "Glances: Incomplete fix of CVE-2026-32608: action-template sanitizer is bypassed by nested stat values (process 'cmdline') \u2192 OS command inje",
+   "vulnerableCommit": "92156d069425fbe57326e3bdc268c5bfdf994f62",
+   "groundTruth": [
+    "glances/actions.py"
+   ],
+   "treeFiles": 549
+  },
+  {
+   "id": "GHSA-4936-9hrh-qqpw",
+   "cwe": "CWE-94",
+   "ecosystem": "npm",
+   "repo": "https://github.com/tinacms/tinacms",
+   "fixCommit": "77665ae73dd4f9563d339535e76fa811a8abdfbb",
+   "published": "2026-06-19",
+   "summary": "@tinacms/cli: Remote Code Execution in @tinacms/cli via Forestry migration \u2014 unsanitised __TINA_INTERNAL__ marker in user-controlled YAML la",
+   "vulnerableCommit": "b9d561fcea56185f0f146d2bdb1b510caab180d3",
+   "groundTruth": [
+    "packages/@tinacms/cli/src/cmds/forestry-migrate/index.ts",
+    "packages/@tinacms/cli/src/cmds/forestry-migrate/util/codeTransformer.ts",
+    "packages/@tinacms/cli/src/cmds/forestry-migrate/util/index.ts"
+   ],
+   "treeFiles": 2252
+  },
+  {
+   "id": "GHSA-9wf9-qvvp-2929",
+   "cwe": "CWE-94",
+   "ecosystem": "npm",
+   "repo": "https://github.com/builderio/qwik",
+   "fixCommit": "4d9ba6e098ae6e537aa55abb6b8369bb670ffe66",
+   "published": "2023-03-09",
+   "summary": "builderio/qwik is vulnerable to code injection",
+   "vulnerableCommit": "1cd2bd634f48bf528356ecac3acb74ce5d60c67c",
+   "groundTruth": [
+    "packages/qwik/src/core/container/serializers.ts"
+   ],
+   "treeFiles": 1393
+  },
+  {
+   "id": "GHSA-m4x6-gwgp-4pm7",
+   "cwe": "CWE-94",
+   "ecosystem": "npm",
+   "repo": "https://github.com/aws/agentcore-cli",
+   "fixCommit": "ae1b932ec91bacdbb7a3521f9f1fc24479a3d504",
+   "published": "2026-07-29",
+   "summary": "AgentCore CLI Bedrock Agent Import Vulnerable to Code Injection via Improper Triple-Quote Escaping",
+   "vulnerableCommit": "a6872ca560a2e02e86a3a7a0be92ae0cb126ef3f",
+   "groundTruth": [
+    "src/cli/operations/agent/import/base-translator.ts"
+   ],
+   "treeFiles": 1238
+  },
+  {
+   "id": "GHSA-m34r-v34r-rf9q",
+   "cwe": "CWE-94",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/koxudaxi/datamodel-code-generator",
+   "fixCommit": "2c93c9b712f43391dcfa975a1e4aa0b7c93ccbba",
+   "published": "2026-07-28",
+   "summary": "`datamodel-code-generator` vulnerable to code execution on import via `x-python-type` JSON-Schema extension in datamodel-code-generator",
+   "vulnerableCommit": "17fc235e234cbcfaaadef8c74cb72c9687db0d1d",
+   "groundTruth": [
+    "src/datamodel_code_generator/parser/jsonschema.py",
+    "src/datamodel_code_generator/types.py"
+   ],
+   "treeFiles": 3465
+  },
+  {
+   "id": "GHSA-vmv7-4m6c-3cg5",
+   "cwe": "CWE-94",
+   "ecosystem": "npm",
+   "repo": "https://github.com/FlowiseAI/Flowise",
+   "fixCommit": "f4e2794f6a576b94578f2fdafbf49c2fb304626c",
+   "published": "2026-08-04",
+   "summary": "Flowise: CSV Agent Remote Code Execution via Pyodide Code Injection \u2014 Root Shell Verified",
+   "vulnerableCommit": "42d593f8ca854471059051a7fdd89bf8d8ab7c12",
+   "groundTruth": [
+    "packages/components/src/index.ts"
+   ],
+   "treeFiles": 2448
+  },
+  {
+   "id": "GHSA-4rch-2fh8-94vw",
+   "cwe": "CWE-94",
+   "ecosystem": "npm",
+   "repo": "https://github.com/sidorares/node-mysql2",
+   "fixCommit": "7d4b098c7e29d5a6cb9eac2633bfcc2f0f1db713",
+   "published": "2024-04-23",
+   "summary": "MySQL2 for Node Arbitrary Code Injection",
+   "vulnerableCommit": "2efd6ab397a1af0ae2b198c6761473ccfbcd8da5",
+   "groundTruth": [
+    "lib/parsers/binary_parser.js",
+    "lib/parsers/text_parser.js"
+   ],
+   "treeFiles": 520
+  },
+  {
+   "id": "GHSA-hcpf-qv9m-vfgp",
+   "cwe": "CWE-94",
+   "ecosystem": "Go",
+   "repo": "https://github.com/esm-dev/esm.sh",
+   "fixCommit": "87d2f6497574bf4448641a5527a3ac2beba5fd6c",
+   "published": "2025-11-19",
+   "summary": "esm.sh CDN service has JS Template Literal Injection in CSS-to-JavaScript",
+   "vulnerableCommit": "9d77b88c320733ff6689d938d85d246a3af9af16",
+   "groundTruth": [
+    "server/router.go"
+   ],
+   "treeFiles": 526
+  },
+  {
+   "id": "GHSA-22c2-9gwg-mj59",
+   "cwe": "CWE-94",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/langroid/langroid",
+   "fixCommit": "0d9e4a7bb3ae2eef8d38f2e970ff916599a2b2a6",
+   "published": "2025-05-20",
+   "summary": "Langroid has a Code Injection vulnerability in LanceDocChatAgent through vector_store",
+   "vulnerableCommit": "e63280330459e447f3a3e04f7229019b53a93d03",
+   "groundTruth": [
+    "langroid/agent/special/table_chat_agent.py",
+    "langroid/utils/pandas_utils.py",
+    "langroid/vector_store/base.py"
+   ],
+   "treeFiles": 591
+  },
+  {
+   "id": "GHSA-jrvm-mcxc-mf6m",
+   "cwe": "CWE-94",
+   "ecosystem": "npm",
+   "repo": "https://github.com/matthewmueller/dom-iterator",
+   "fixCommit": "9e0e0fad5a251de5b42feb326c4204eb04080805",
+   "published": "2024-11-13",
+   "summary": "dom-iterator code execution vulnerability",
+   "vulnerableCommit": "91121a41d04a09d28bcd4d0e8cd535b8582d2c08",
+   "groundTruth": [
+    "index.js"
+   ],
+   "treeFiles": 10
+  },
+  {
+   "id": "GHSA-353m-jh2m-72v4",
+   "cwe": "CWE-94",
+   "ecosystem": "Maven",
+   "repo": "https://github.com/stanfordnlp/CoreNLP",
+   "fixCommit": "897231bed0efb24574c80c875c0b5f2225c145bc",
+   "published": "2023-07-28",
+   "summary": "Code injection in stanford-parser",
+   "vulnerableCommit": "cb900f1fe10ea06f1a75aa3b0ff531e0d98cee53",
+   "groundTruth": [
+    "src/edu/stanford/nlp/ie/crf/CRFFeatureExporter.java",
+    "src/edu/stanford/nlp/io/IOUtils.java"
+   ],
+   "treeFiles": 2994
+  },
+  {
+   "id": "GHSA-jcrr-rr6w-8c83",
+   "cwe": "CWE-94",
+   "ecosystem": "Go",
+   "repo": "https://github.com/free5gc/amf",
+   "fixCommit": "6fc612c35997cf4e8be1e5c86ae2242f04b576a9",
+   "published": "2023-12-22",
+   "summary": "free5GC AMF denial of service vulnerability",
+   "vulnerableCommit": "aebc9fca0b87c9e25cdc9d48d863e94c69a05903",
+   "groundTruth": [
+    "internal/context/context.go",
+    "internal/context/ran_ue.go",
+    "internal/ngap/dispatcher.go"
+   ],
+   "treeFiles": 206
+  },
+  {
+   "id": "GHSA-vg7j-7cwx-8wgw",
+   "cwe": "CWE-94",
+   "ecosystem": "npm",
+   "repo": "https://github.com/Automattic/mongoose",
+   "fixCommit": "64a9f9706f2428c49e0cfb8e223065acc645f7bc",
+   "published": "2025-01-15",
+   "summary": "Mongoose search injection vulnerability",
+   "vulnerableCommit": "15bdccf78ca96c85038346c2ceccb934b1c54f40",
+   "groundTruth": [
+    "lib/helpers/populate/getModelsMapForPopulate.js"
+   ],
+   "treeFiles": 694
+  },
+  {
+   "id": "GHSA-wwqv-p2pp-99h5",
+   "cwe": "CWE-502",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/langchain-ai/langgraph",
+   "fixCommit": "c5744f583b11745cd406f3059903e17bbcdcc8ac",
+   "published": "2025-11-05",
+   "summary": "LangGraph Checkpoint affected by RCE in \"json\" mode of JsonPlusSerializer ",
+   "vulnerableCommit": "d298b489b477b6b6d479faf80b20aeba89a96ba5",
+   "groundTruth": [
+    "libs/checkpoint-sqlite/langgraph/checkpoint/sqlite/__init__.py",
+    "libs/checkpoint-sqlite/langgraph/checkpoint/sqlite/aio.py",
+    "libs/checkpoint/langgraph/checkpoint/serde/base.py",
+    "libs/checkpoint/langgraph/checkpoint/serde/encrypted.py",
+    "libs/checkpoint/langgraph/checkpoint/serde/jsonplus.py"
+   ],
+   "treeFiles": 1066
+  },
+  {
+   "id": "GHSA-v5f6-hjmf-9mc5",
+   "cwe": "CWE-502",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/iterative/PyDrive2",
+   "fixCommit": "c57355dc2033ad90b7050d681b2c3ba548ff0004",
+   "published": "2023-12-05",
+   "summary": "PyDrive2's unsafe YAML deserialization in LoadSettingsFile allows arbitrary code execution",
+   "vulnerableCommit": "4d83d04948f16804026eaf4449ac02c75ba907a4",
+   "groundTruth": [
+    "pydrive2/settings.py"
+   ],
+   "treeFiles": 70
+  },
+  {
+   "id": "GHSA-wjvx-jhpj-r54r",
+   "cwe": "CWE-502",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/aws/sagemaker-python-sdk",
+   "fixCommit": "72e0c9712aec6fbb82fb40fda091dfc2a42c70a0",
+   "published": "2024-05-03",
+   "summary": "sagemaker-python-sdk vulnerable to Deserialization of Untrusted Data",
+   "vulnerableCommit": "2a52478e7fd185f197e944568173c58bd2495d78",
+   "groundTruth": [
+    "src/sagemaker/base_deserializers.py"
+   ],
+   "treeFiles": 1611
+  },
+  {
+   "id": "GHSA-9m3x-qqw2-h32h",
+   "cwe": "CWE-502",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/mmaitre314/picklescan",
+   "fixCommit": "173c8f2a869ea9b69b543477525ec70611c3c6f4",
+   "published": "2026-02-02",
+   "summary": "picklescan missing detection by simple obfuscation of a `builtins.eval` call",
+   "vulnerableCommit": "87629cb05c4521d14766eea174de0e1172d8acde",
+   "groundTruth": [
+    "src/picklescan/scanner.py"
+   ],
+   "treeFiles": 131
+  },
+  {
+   "id": "GHSA-m964-fjrh-xxq2",
+   "cwe": "CWE-502",
+   "ecosystem": "Maven",
+   "repo": "https://github.com/apache/incubator-seata",
+   "fixCommit": "20cd9625d23f99b71fefc83b8db96c14092a9950",
+   "published": "2025-06-28",
+   "summary": "Apache Seata Vulnerable to Deserialization of Untrusted Data",
+   "vulnerableCommit": "b34cfff77424072cf2b71778787c4eb3027db8c3",
+   "groundTruth": [
+    "common/src/main/java/org/apache/seata/common/exception/ErrorCode.java",
+    "server/src/main/java/org/apache/seata/server/cluster/raft/sync/RaftSyncMessageSerializer.java"
+   ],
+   "treeFiles": 2777
+  },
+  {
+   "id": "GHSA-5h8j-6crg-7rmw",
+   "cwe": "CWE-502",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/InternLM/lmdeploy",
+   "fixCommit": "d86046a0e6b02ecaaf7cdb74346d0477130221c2",
+   "published": "2026-09-16",
+   "summary": "LMdeploy has Remote Code Execution by Pickle Deserialization via zmq_rpc.call_and_response() in InterLM/lmdeploy",
+   "vulnerableCommit": "1984a5d4bd447b9206f9e0f9d2110f45eecf827d",
+   "groundTruth": [
+    "lmdeploy/pytorch/engine/mp_engine/zmq_rpc.py"
+   ],
+   "treeFiles": 1109
+  },
+  {
+   "id": "GHSA-q63x-9pfm-mjx4",
+   "cwe": "CWE-502",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/feast-dev/feast",
+   "fixCommit": "835cda8e2c1359f1f496ad72701dbd6a73bdb25a",
+   "published": "2026-06-24",
+   "summary": "Feast vulnerable to unsafe deserialization RCE in registry server via UDF proto",
+   "vulnerableCommit": "8fc01a489709abc66b150b1a58b4d1ad2f8e4804",
+   "groundTruth": [
+    "sdk/python/feast/feature_view.py",
+    "sdk/python/feast/on_demand_feature_view.py",
+    "sdk/python/feast/registry_server.py",
+    "sdk/python/feast/stream_feature_view.py"
+   ],
+   "treeFiles": 2707
+  },
+  {
+   "id": "GHSA-f2f7-gj54-6vpv",
+   "cwe": "CWE-502",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/hiyouga/LLaMA-Factory",
+   "fixCommit": "2989d39239d2f46e584c1e1180ba46b9768afb2a",
+   "published": "2025-04-23",
+   "summary": "LLaMA-Factory Allows Arbitrary Code Execution via Unsafe Deserialization in Ilamafy_baichuan2.py",
+   "vulnerableCommit": "1344416378ba3bbc19006bd849bcfdbb508e86fd",
+   "groundTruth": [
+    "scripts/convert_ckpt/llamafy_baichuan2.py"
+   ],
+   "treeFiles": 290
+  },
+  {
+   "id": "GHSA-j7jm-8gf5-frcm",
+   "cwe": "CWE-502",
+   "ecosystem": "Maven",
+   "repo": "https://github.com/naver/ngrinder",
+   "fixCommit": "85efa4a075354e077a700262ef78e2e9119881bf",
+   "published": "2024-03-07",
+   "summary": "nGrinder vulnerable to unsafe Java objects deserialization",
+   "vulnerableCommit": "1c6ba7ca5d9d2976cca7829f69c7d2b3e8ab3d51",
+   "groundTruth": [
+    "ngrinder-core/src/main/java/net/grinder/communication/Connector.java",
+    "ngrinder-runtime/src/main/java/org/ngrinder/dns/LocalManagedDnsImpl.java"
+   ],
+   "treeFiles": 963
+  },
+  {
+   "id": "GHSA-crqg-jrpj-fc84",
+   "cwe": "CWE-502",
+   "ecosystem": "Maven",
+   "repo": "https://github.com/apache/johnzon",
+   "fixCommit": "34ad9a6b296ae7b4667c3cf0037998e451499ea4",
+   "published": "2023-07-07",
+   "summary": "Apache Johnzon Deserialization of Untrusted Data vulnerability",
+   "vulnerableCommit": "8e2b28157314b2b264be039371be24f1ca372cbb",
+   "groundTruth": [
+    "johnzon-mapper/src/main/java/org/apache/johnzon/mapper/MapperBuilder.java"
+   ],
+   "treeFiles": 566
+  },
+  {
+   "id": "GHSA-jg22-mg44-37j8",
+   "cwe": "CWE-502",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/aio-libs/aiohttp",
+   "fixCommit": "dcf40f30637e8752c76781cf6703b5a236749a00",
+   "published": "2026-06-03",
+   "summary": "AIOHTTP is Vulnerable to Deserialization of Untrusted Data",
+   "vulnerableCommit": "4f12a6641e3db60aa35c60c9db61b45c89176c00",
+   "groundTruth": [
+    "aiohttp/cookiejar.py"
+   ],
+   "treeFiles": 333
+  },
+  {
+   "id": "GHSA-v68g-wm8c-6x7j",
+   "cwe": "CWE-502",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/huggingface/transformers",
+   "fixCommit": "1d63b0ec361e7a38f1339385e8a5a855085532ce",
+   "published": "2023-12-20",
+   "summary": "transformers has a Deserialization of Untrusted Data vulnerability",
+   "vulnerableCommit": "e0d2e695827594c6a95a68612f32c65b2686985e",
+   "groundTruth": [
+    "src/transformers/models/deprecated/transfo_xl/tokenization_transfo_xl.py",
+    "src/transformers/models/rag/retrieval_rag.py"
+   ],
+   "treeFiles": 3872
+  },
+  {
+   "id": "GHSA-8882-frvv-92w4",
+   "cwe": "CWE-918",
+   "ecosystem": "npm",
+   "repo": "https://github.com/asymmetric-effort/specifyjs",
+   "fixCommit": "25d1fb491d99479efdf501f5f75e0bb80c908f0a",
+   "published": "2026-07-02",
+   "summary": "@asymmetric-effort/specifyjs: URL parse failure silently allows request",
+   "vulnerableCommit": "a84103e7dc3e3283279058d8f7e5a3c01a79fa3d",
+   "groundTruth": [
+    "core/src/client/graphql.ts",
+    "core/src/server/render-to-string.ts",
+    "core/src/shared/secure-fetch.ts"
+   ],
+   "treeFiles": 1738
+  },
+  {
+   "id": "GHSA-pf3h-qjgv-vcpr",
+   "cwe": "CWE-918",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/vllm-project/vllm",
+   "fixCommit": "57861ae48d3493fa48b4d7d830b7ec9f995783e7",
+   "published": "2026-04-03",
+   "summary": "vLLM: Server-Side Request Forgery (SSRF) in `download_bytes_from_url `",
+   "vulnerableCommit": "ac30a8311ec286f85ddd1b8f8773ccfbfcf8ba08",
+   "groundTruth": [
+    "vllm/entrypoints/openai/run_batch.py"
+   ],
+   "treeFiles": 4407
+  },
+  {
+   "id": "GHSA-p4hc-9pjh-55c8",
+   "cwe": "CWE-918",
+   "ecosystem": "npm",
+   "repo": "https://github.com/felippe-regazio/ssrfcheck",
+   "fixCommit": "9507b49fd764f2a1a1d1e3b9ee577b7545e6950e",
+   "published": "2026-05-05",
+   "summary": "ssrfcheck: SSRF Bypass Caused by Failure to Classify Reserved IP Address Space as Invalid",
+   "vulnerableCommit": "4a68a16969cac5c77e8fd61013cca1f0175abea5",
+   "groundTruth": [
+    "src/is-private-ip.js"
+   ],
+   "treeFiles": 15
+  },
+  {
+   "id": "GHSA-5g86-85rp-f9hx",
+   "cwe": "CWE-918",
+   "ecosystem": "npm",
+   "repo": "https://github.com/papra-hq/papra",
+   "fixCommit": "086dccbfda18c850bee50b94c48f5f110be6935c",
+   "published": "2026-06-10",
+   "summary": "Papra HTTP redirect bypass can lead to SSRF via webhook delivery system",
+   "vulnerableCommit": "2d9ebe1d7e9c691374475168ad27829edfaf7358",
+   "groundTruth": [
+    "apps/papra-server/src/modules/webhooks/webhooks.trigger.services.ts",
+    "apps/papra-server/src/modules/webhooks/webhooks.usecases.ts",
+    "packages/webhooks/src/index.ts",
+    "packages/webhooks/src/webhooks.services.ts"
+   ],
+   "treeFiles": 1423
+  },
+  {
+   "id": "GHSA-7jvc-9xq8-frff",
+   "cwe": "CWE-918",
+   "ecosystem": "npm",
+   "repo": "https://github.com/avitorio/outstatic",
+   "fixCommit": "03b9147a04336986174ef0be1c300b3abbbec3e1",
+   "published": "2026-11-18",
+   "summary": "Outstatic: Authenticated GitHub REST proxy can send OAuth token to non-GitHub origins",
+   "vulnerableCommit": "65df36bc0464784d45f776d1de6b9fc9d9d9c15d",
+   "groundTruth": [
+    "packages/outstatic/src/utils/constants.ts"
+   ],
+   "treeFiles": 979
+  },
+  {
+   "id": "GHSA-xpmj-wjcp-6pww",
+   "cwe": "CWE-918",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/Netflix/lemur",
+   "fixCommit": "6dcb19b6d6004e97796d6a0344b130b2ba57f050",
+   "published": "2026-08-18",
+   "summary": "Lemur: Server-Side Request Forgery via the ACME client following server-controlled URLs",
+   "vulnerableCommit": "08e7db67faeb403f4d26b5936b9b2da6371103f1",
+   "groundTruth": [
+    "lemur/authorities/service.py",
+    "lemur/plugins/lemur_acme/acme_handlers.py",
+    "lemur/plugins/lemur_acme/plugin.py"
+   ],
+   "treeFiles": 575
+  },
+  {
+   "id": "GHSA-55v6-g8pm-pw4c",
+   "cwe": "CWE-918",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/danielgatis/rembg",
+   "fixCommit": "07ad0d493057bddf821dcc3e2410eb7e065257c0",
+   "published": "2026-04-10",
+   "summary": "rembg server is vulnerable to Server-Side Request Forgery (SSRF) and a weak default CORS configuration",
+   "vulnerableCommit": "7c76d3cdc5757ffbda6a76664b24cfbecdb80273",
+   "groundTruth": [
+    "rembg/commands/s_command.py"
+   ],
+   "treeFiles": 114
+  },
+  {
+   "id": "GHSA-fgx4-p8xf-qhp9",
+   "cwe": "CWE-918",
+   "ecosystem": "npm",
+   "repo": "https://github.com/lobehub/lobe-chat",
+   "fixCommit": "8d59583dca16f218b99213d641733d8ba77f182c",
+   "published": "2025-10-17",
+   "summary": "Lobe Chat vulnerable to Server-Side Request Forgery with native web fetch module",
+   "vulnerableCommit": "c609c77f246aa10efe54e2b96516d5a27fd220be",
+   "groundTruth": [
+    "packages/web-crawler/src/crawImpl/naive.ts"
+   ],
+   "treeFiles": 4950
+  },
+  {
+   "id": "GHSA-xqq2-4j46-vwp7",
+   "cwe": "CWE-918",
+   "ecosystem": "Go",
+   "repo": "https://github.com/pinchtab/pinchtab",
+   "fixCommit": "c824574c3a05073dec2f5e9c219e22ffff8de445",
+   "published": "2026-03-24",
+   "summary": "PinchTab has Unauthenticated Blind SSRF in Task Scheduler via Unvalidated callbackUrl",
+   "vulnerableCommit": "e0c3e5748c1c3a1a0cab7790872bf0b3ec648bb4",
+   "groundTruth": [
+    "cmd/pinchtab/cmd_config.go"
+   ],
+   "treeFiles": 690
+  },
+  {
+   "id": "GHSA-45gf-fjxp-cjpq",
+   "cwe": "CWE-918",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/pipeboard-co/meta-ads-mcp",
+   "fixCommit": "7d9926336bbdac6285a988d043c4ccfe126c94c5",
+   "published": "2026-07-17",
+   "summary": "meta-ads-mcp: Server-Side Request Forgery (SSRF) in `upload_ad_image` via Unrestricted `image_url` Fetch",
+   "vulnerableCommit": "95e852793b7ff8604a8132e85d5facd08c91a36e",
+   "groundTruth": [
+    "meta_ads_mcp/__init__.py",
+    "meta_ads_mcp/core/utils.py"
+   ],
+   "treeFiles": 108
+  },
+  {
+   "id": "GHSA-687h-xw6f-q2qw",
+   "cwe": "CWE-918",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/Lookyloo/PlaywrightCapture",
+   "fixCommit": "49e289eba756e4fbac1322c33cfd111411562405",
+   "published": "2026-05-06",
+   "summary": "Playwright Capture permits access to local files and internal network resources during page capture",
+   "vulnerableCommit": "796845642e15d4583721431a250249430fead2c5",
+   "groundTruth": [
+    "playwrightcapture/capture.py"
+   ],
+   "treeFiles": 19
+  },
+  {
+   "id": "GHSA-m435-9v6r-v5f6",
+   "cwe": "CWE-918",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/MobSF/Mobile-Security-Framework-MobSF",
+   "fixCommit": "f22c584aa7d43527970c9da61eb678953cfc0a8e",
+   "published": "2025-06-27",
+   "summary": "MobSF vulnerability allows SSRF due to the allow_redirects=True parameter",
+   "vulnerableCommit": "7645cee99e29af0dcedddcfba73b8d2c048a63a0",
+   "groundTruth": [
+    "mobsf/StaticAnalyzer/views/android/manifest_analysis.py"
+   ],
+   "treeFiles": 531
+  },
+  {
+   "id": "GHSA-5vvx-3h34-f3gj",
+   "cwe": "CWE-611",
+   "ecosystem": "Maven",
+   "repo": "https://github.com/joniles/mpxj",
+   "fixCommit": "6e8288bc4d1cd62842af298004dc74fe66fb0805",
+   "published": "2026-09-22",
+   "summary": "MPXJ: XXE Vulnerability in MerlinReader",
+   "vulnerableCommit": "c68a658b148020017afce76de1923350fd712267",
+   "groundTruth": [
+    "src/main/java/org/mpxj/common/UnmarshalHelper.java",
+    "src/main/java/org/mpxj/merlin/MerlinReader.java"
+   ],
+   "treeFiles": 4904
+  },
+  {
+   "id": "GHSA-2mpf-m756-hxjm",
+   "cwe": "CWE-611",
+   "ecosystem": "Maven",
+   "repo": "https://github.com/spring-projects/spring-ws",
+   "fixCommit": "eb8d66c0995d1e1dd5bfcfb657c8c9de21266d97",
+   "published": "2026-06-11",
+   "summary": "Spring Web Services: Jaxp13 XPath XXE via StreamSource and SAXSource",
+   "vulnerableCommit": "5051fae1a836c4d7fa12dedebdca23494764e421",
+   "groundTruth": [
+    "spring-xml/src/main/java/org/springframework/xml/xpath/Jaxp13XPathTemplate.java"
+   ],
+   "treeFiles": 1122
+  },
+  {
+   "id": "GHSA-g6wm-2v64-wq36",
+   "cwe": "CWE-611",
+   "ecosystem": "Maven",
+   "repo": "https://github.com/Robothy/local-s3",
+   "fixCommit": "d6ed756ceb30c1eb9d4263321ac683d734f8836f",
+   "published": "2025-03-10",
+   "summary": "LocalS3 CreateBucketConfiguration Endpoint XML External Entity (XXE) Injection",
+   "vulnerableCommit": "009901882be8b543e85b67c5ec2e9f30d83d62ef",
+   "groundTruth": [
+    "local-s3-rest/src/main/java/com/robothy/s3/rest/LocalS3.java",
+    "local-s3-rest/src/main/java/com/robothy/s3/rest/utils/XmlUtils.java"
+   ],
+   "treeFiles": 347
+  },
+  {
+   "id": "GHSA-x3vf-39hj-gxr4",
+   "cwe": "CWE-611",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/biopython/biopython",
+   "fixCommit": "736c96f37b190732ecca9da80ad0cb9d4967214d",
+   "published": "2025-12-18",
+   "summary": "Biopython is vulnerable to doctype XML external entity (XXE) injection through Bio.Entrez",
+   "vulnerableCommit": "ead54d7b2cca66226681ee37e355f7aa783881f2",
+   "groundTruth": [
+    "Bio/Entrez/Parser.py"
+   ],
+   "treeFiles": 2413
+  },
+  {
+   "id": "GHSA-ghjw-fcf6-rpr9",
+   "cwe": "CWE-611",
+   "ecosystem": "Maven",
+   "repo": "https://github.com/jenkinsci/job-config-history-plugin",
+   "fixCommit": "3039470161ada86f4091c75fc779ebfdb69f3210",
+   "published": "2023-09-06",
+   "summary": "Job Configuration History Plugin's path traversal allows exploiting XXE vulnerability",
+   "vulnerableCommit": "f5d8780804fdb4adeeb42d6c9c7533b5b262f544",
+   "groundTruth": [
+    "src/main/java/hudson/plugins/jobConfigHistory/FileHistoryDao.java",
+    "src/main/java/hudson/plugins/jobConfigHistory/JobConfigHistoryBaseAction.java"
+   ],
+   "treeFiles": 215
+  },
+  {
+   "id": "GHSA-8c3x-hq82-gjcm",
+   "cwe": "CWE-611",
+   "ecosystem": "Maven",
+   "repo": "https://github.com/HL7/fhir-ig-publisher",
+   "fixCommit": "3560de2f486d688a3ddcf4aa54d8bdacea380c3d",
+   "published": "2025-01-24",
+   "summary": "XXE vulnerability in XSLT parsing in `org.hl7.fhir.publisher`",
+   "vulnerableCommit": "ba0b48d4ddb4dbffb45e0d45c43069e99a038385",
+   "groundTruth": [
+    "org.hl7.fhir.publisher.core/src/main/java/org/hl7/fhir/igtools/publisher/Publisher.java",
+    "org.hl7.fhir.publisher.core/src/main/java/org/hl7/fhir/igtools/publisher/utils/PackageReleaser.java",
+    "org.hl7.fhir.publisher.core/src/main/java/org/hl7/fhir/igtools/publisher/utils/TemplateReleaser.java"
+   ],
+   "treeFiles": 208
+  },
+  {
+   "id": "GHSA-jqfv-jrvq-95jm",
+   "cwe": "CWE-611",
+   "ecosystem": "Maven",
+   "repo": "https://github.com/apache/xmlgraphics-fop",
+   "fixCommit": "d96ba9a11710d02716b6f4f6107ebfa9ccec7134",
+   "published": "2024-10-09",
+   "summary": "Apache XML Graphics FOP XML External Entity Reference ('XXE') vulnerability",
+   "vulnerableCommit": "cb26fed42b675c576d8f4b69827a32a25e36c5bb",
+   "groundTruth": [
+    "fop-core/src/main/java/org/apache/fop/cli/InputHandler.java"
+   ],
+   "treeFiles": 4215
+  },
+  {
+   "id": "GHSA-h7qf-qmf3-85qg",
+   "cwe": "CWE-611",
+   "ecosystem": "Maven",
+   "repo": "https://github.com/allure-framework/allure2",
+   "fixCommit": "cbcb33719851ff70adce85d38e15d20fc58d4eb7",
+   "published": "2025-06-25",
+   "summary": "Allure Report allows Improper XXE Restriction via DocumentBuilderFactory",
+   "vulnerableCommit": "eaa87ff7d93e79074f7a1d785740bd3fed2f89fd",
+   "groundTruth": [
+    "plugins/junit-xml-plugin/src/main/java/io/qameta/allure/junitxml/JunitXmlPlugin.java",
+    "plugins/trx-plugin/src/main/java/io/qameta/allure/trx/TrxPlugin.java",
+    "plugins/xunit-xml-plugin/src/main/java/io/qameta/allure/xunitxml/XunitXmlPlugin.java"
+   ],
+   "treeFiles": 939
+  },
+  {
+   "id": "GHSA-68j8-fp38-p48q",
+   "cwe": "CWE-611",
+   "ecosystem": "Maven",
+   "repo": "https://github.com/gematik/app-referencevalidator",
+   "fixCommit": "d6d27613fab7a8dd08534946f29e0c51f319cad6",
+   "published": "2024-09-19",
+   "summary": "Gematik Referenzvalidator has an XXE vulnerability that can lead to a Server Side Request Forgery attack",
+   "vulnerableCommit": "d276b02be9c836b3ccc6979df799e7dca06474ac",
+   "groundTruth": [
+    "cli/src/main/java/de/gematik/refv/cli/ReferenceValidator.java",
+    "commons/src/main/java/de/gematik/refv/commons/validation/ReferencedProfileLocator.java"
+   ],
+   "treeFiles": 2584
+  },
+  {
+   "id": "GHSA-38gf-rh2w-gmj7",
+   "cwe": "CWE-611",
+   "ecosystem": "npm",
+   "repo": "https://github.com/CycloneDX/cyclonedx-javascript-library",
+   "fixCommit": "5e5e1e0b9422f47d2de81c7c4064b803a01e7203",
+   "published": "2024-05-08",
+   "summary": "@cyclonedx/cyclonedx-library Improper Restriction of XML External Entity Reference vulnerability",
+   "vulnerableCommit": "974c5585dac0428f2863459b215a3dc2951421a6",
+   "groundTruth": [
+    "src/validation/xmlValidator.node.ts"
+   ],
+   "treeFiles": 864
+  },
+  {
+   "id": "GHSA-32r8-54hf-c9p3",
+   "cwe": "CWE-611",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/Unstructured-IO/unstructured",
+   "fixCommit": "171b5df09fc3346aba8ce91c04de5b3e094a86bd",
+   "published": "2024-12-09",
+   "summary": "unstructured XML External Entity (XXE)",
+   "vulnerableCommit": "9b83330b5ad39a7e9cfcbab596a54ed1eb636d3a",
+   "groundTruth": [
+    "unstructured/__version__.py",
+    "unstructured/partition/xml.py"
+   ],
+   "treeFiles": 1345
+  },
+  {
+   "id": "GHSA-5gwh-r76w-934h",
+   "cwe": "CWE-611",
+   "ecosystem": "Maven",
+   "repo": "https://github.com/jenkinsci/qualys-was-plugin",
+   "fixCommit": "b4eeb34747fa1b934abbdf686102f6495fdb02ee",
+   "published": "2024-01-09",
+   "summary": "Qualys Jenkins Plugin for WAS XML External Entity vulnerability",
+   "vulnerableCommit": "7bc24a7ad95c71e0d4240f80fea7c852c16d143b",
+   "groundTruth": [
+    "src/main/java/com/qualys/plugins/wasPlugin/util/Helper.java"
+   ],
+   "treeFiles": 61
+  },
+  {
+   "id": "GHSA-vjhf-8vqx-vqpq",
+   "cwe": "CWE-798",
+   "ecosystem": "Go",
+   "repo": "https://github.com/KubeOperator/KubePi",
+   "fixCommit": "3be58b8df5bc05d2343c30371dd5fcf6a9fbbf8b",
+   "published": "2023-01-06",
+   "summary": "KubePi allows malicious actor to login with a forged JWT token via Hardcoded Jwtsigkeys",
+   "vulnerableCommit": "2fb4f6961217204561abb34952e9f05d9ca02476",
+   "groundTruth": [
+    "internal/api/v1/session/session.go",
+    "internal/api/v1/v1.go",
+    "internal/config/config.go",
+    "internal/model/v1/config/config.go",
+    "internal/server/server.go"
+   ],
+   "treeFiles": 755
+  },
+  {
+   "id": "GHSA-fp2w-g92g-fgq4",
+   "cwe": "CWE-798",
+   "ecosystem": "npm",
+   "repo": "https://github.com/nuxtlabs/github-module",
+   "fixCommit": "5490c43f729eee60f07920bf88c0aabdc1398b6e",
+   "published": "2023-04-18",
+   "summary": "@nuxtlabs/github-module made Use of Hard-coded Credentials",
+   "vulnerableCommit": "140314ff47a72ee5a7c73d0c2d4573ef1cdb06f1",
+   "groundTruth": [
+    "src/module.ts"
+   ],
+   "treeFiles": 85
+  },
+  {
+   "id": "GHSA-mqq6-462x-jxmm",
+   "cwe": "CWE-798",
+   "ecosystem": "Go",
+   "repo": "https://github.com/dhax/go-base",
+   "fixCommit": "cc82b9740fa6b08e0fad409cd4b418e240dd0e00",
+   "published": "2026-06-10",
+   "summary": "Go Restful API Boilerplate: Hardcoded JWT Secret \"random\" Allows Token Forgery",
+   "vulnerableCommit": "b726356599e17917d41f1e4f2b2fd9276b2037c2",
+   "groundTruth": [
+    "auth/jwt/errors.go",
+    "auth/jwt/tokenauth.go",
+    "cmd/serve.go"
+   ],
+   "treeFiles": 69
+  },
+  {
+   "id": "GHSA-wqv2-4wpg-8hc9",
+   "cwe": "CWE-601",
+   "ecosystem": "Go",
+   "repo": "https://github.com/miniflux/v2",
+   "fixCommit": "76df99f3a3db234cf6b312be5e771485213d03c7",
+   "published": "2025-12-10",
+   "summary": "Miniflux has an Open Redirect via protocol-relative redirect_url",
+   "vulnerableCommit": "57e3eaecd9bd2d9e70c7bda8fe20b2cc90badd9d",
+   "groundTruth": [
+    "internal/ui/login_check.go",
+    "internal/urllib/url.go"
+   ],
+   "treeFiles": 617
+  },
+  {
+   "id": "GHSA-pq67-6m6q-mj2v",
+   "cwe": "CWE-601",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/urllib3/urllib3",
+   "fixCommit": "f05b1329126d5be6de501f9d1e3e36738bc08857",
+   "published": "2025-06-18",
+   "summary": "urllib3 redirects are not disabled when retries are disabled on PoolManager instantiation",
+   "vulnerableCommit": "d03fe327a71d09728512217149f269763671f296",
+   "groundTruth": [
+    "dummyserver/app.py",
+    "src/urllib3/poolmanager.py"
+   ],
+   "treeFiles": 159
+  },
+  {
+   "id": "GHSA-564j-v29w-rqr6",
+   "cwe": "CWE-601",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/khoj-ai/khoj",
+   "fixCommit": "4daf16e5f916641304e11d56a6071ad365c21a18",
+   "published": "2024-07-08",
+   "summary": "Khoj Open Redirect Vulnerability in Login Page",
+   "vulnerableCommit": "86a3505d894553d1ef7f8af1fe52ec3ba3f646d7",
+   "groundTruth": [
+    "src/khoj/routers/auth.py",
+    "src/khoj/routers/helpers.py",
+    "src/khoj/routers/web_client.py"
+   ],
+   "treeFiles": 437
+  },
+  {
+   "id": "GHSA-6gf2-ffq8-gcww",
+   "cwe": "CWE-601",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/SickChill/sickchill",
+   "fixCommit": "c7128a8946c3701df95c285810eb75b2de18bf82",
+   "published": "2025-01-08",
+   "summary": "GHSL-2024-288: SickChill open redirect in login",
+   "vulnerableCommit": "fc3c53afc05a5e806ee757bfcf534cf01983f8ff",
+   "groundTruth": [
+    "sickchill/views/authentication.py"
+   ],
+   "treeFiles": 2538
+  },
+  {
+   "id": "GHSA-8jhw-6pjj-8723",
+   "cwe": "CWE-601",
+   "ecosystem": "npm",
+   "repo": "https://github.com/better-auth/better-auth",
+   "fixCommit": "deb3d73aea90d0468d92723f4511542b593e522f",
+   "published": "2024-12-30",
+   "summary": "Better Auth has an Open Redirect Vulnerability in Verify Email Endpoint",
+   "vulnerableCommit": "dd8f34d08161231fd60d10ca14a3489ade5bedff",
+   "groundTruth": [
+    "packages/better-auth/src/api/middlewares/origin-check.ts"
+   ],
+   "treeFiles": 1497
+  },
+  {
+   "id": "GHSA-vrw8-fxc6-2r93",
+   "cwe": "CWE-601",
+   "ecosystem": "Go",
+   "repo": "https://github.com/go-chi/chi",
+   "fixCommit": "1be7ad938cc9c5b39a9dea01a5c518848928ab65",
+   "published": "2025-06-20",
+   "summary": "chi Allows Host Header Injection which Leads to Open Redirect in RedirectSlashes",
+   "vulnerableCommit": "d7034fdfdaefd10f1bc1a7b813bc979f2eda3a36",
+   "groundTruth": [
+    "middleware/strip.go"
+   ],
+   "treeFiles": 94
+  },
+  {
+   "id": "GHSA-5923-r76v-mprm",
+   "cwe": "CWE-601",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/remram44/taguette",
+   "fixCommit": "67de2d2612e7e2572c61cd9627f89c2bfd0f2a36",
+   "published": "2025-12-09",
+   "summary": "Open Redirect Vulnerability in Taguette",
+   "vulnerableCommit": "b34e2156a49a313c8af13885d9b0ae6fe3b1b93e",
+   "groundTruth": [
+    "taguette/web/base.py",
+    "taguette/web/views.py",
+    "tests.py"
+   ],
+   "treeFiles": 155
+  },
+  {
+   "id": "GHSA-hfj7-542q-8fvv",
+   "cwe": "CWE-601",
+   "ecosystem": "npm",
+   "repo": "https://github.com/DIRACGrid/diracx-web",
+   "fixCommit": "eba3b7bc4f9d394074215986e6d3c15b546b25d5",
+   "published": "2025-07-17",
+   "summary": "DiracX-Web is vulnerable to attack through an Open Redirect on its login page",
+   "vulnerableCommit": "4ad7f828b200188e7ea9252e4f556bc2159b01eb",
+   "groundTruth": [
+    "packages/diracx-web-components/src/components/Login/LoginForm.tsx",
+    "packages/diracx-web-components/src/components/OIDC/OIDCSecure.tsx"
+   ],
+   "treeFiles": 201
+  },
+  {
+   "id": "GHSA-pfhg-q3qv-9q6r",
+   "cwe": "CWE-601",
+   "ecosystem": "npm",
+   "repo": "https://github.com/sveltejs/kit",
+   "fixCommit": "91aae3547c6cd2935d79c09a53e27c740100000a",
+   "published": "2026-10-23",
+   "summary": "SvelteKit: URL redirection to untrusted site via enhanced form submission",
+   "vulnerableCommit": "1c1d19c028aca0424d70551d6aacfa1fc189d426",
+   "groundTruth": [
+    "packages/kit/src/runtime/app/forms/client.js",
+    "packages/kit/src/runtime/client/client.js",
+    "packages/kit/src/runtime/server/page/actions.js"
+   ],
+   "treeFiles": 3568
+  },
+  {
+   "id": "GHSA-fp4x-ggrf-wmc6",
+   "cwe": "CWE-601",
+   "ecosystem": "npm",
+   "repo": "https://github.com/h3js/h3",
+   "fixCommit": "459a1c6593365b0810e9c502df7c3e82837321d7",
+   "published": "2026-03-23",
+   "summary": "H3 has an Open Redirect via Protocol-Relative Path in redirectBack() Referer Validation",
+   "vulnerableCommit": "388b8f06e060a219d11bbc6be7f70f38d8bbea01",
+   "groundTruth": [
+    "src/utils/response.ts"
+   ],
+   "treeFiles": 209
+  },
+  {
+   "id": "GHSA-qmqf-6vxq-c7f4",
+   "cwe": "CWE-601",
+   "ecosystem": "npm",
+   "repo": "https://github.com/LaWebcapsule/d9",
+   "fixCommit": "fbaca91348958934721cb67936c92ac26b97a2dc",
+   "published": "2026-12-08",
+   "summary": "d9: Unauthenticated open redirect via unvalidated SAML `RelayState` in the ACS endpoint",
+   "vulnerableCommit": "abb0f48d0ffa96119f1849fc6620e8c724fdf5e4",
+   "groundTruth": [
+    "api/src/auth/drivers/saml.ts"
+   ],
+   "treeFiles": 2392
+  },
+  {
+   "id": "GHSA-w832-gg5g-x44m",
+   "cwe": "CWE-601",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/simonw/datasette",
+   "fixCommit": "f257ca6edb64848c3b04b54d41e347c54fe57c05",
+   "published": "2025-11-06",
+   "summary": "Open redirect endpoint in Datasette",
+   "vulnerableCommit": "295e4a2e87464fc1838d6278308bf151bc14ba73",
+   "groundTruth": [
+    "datasette/app.py"
+   ],
+   "treeFiles": 255
+  },
+  {
+   "id": "GHSA-f637-w7p2-m7fx",
+   "cwe": "CWE-862",
+   "ecosystem": "Go",
+   "repo": "https://github.com/OliveTin/OliveTin",
+   "fixCommit": "a3865704c854061452a4ab5f6d95de3312698ccd",
+   "published": "2026-06-24",
+   "summary": "OliveTin: ValidateArgumentType API Endpoint's Missing Authentication Allows Action and Argument Enumeration",
+   "vulnerableCommit": "61593a8aaf1fa1f6019e13871572d39cf2c226c6",
+   "groundTruth": [
+    "service/internal/api/api.go"
+   ],
+   "treeFiles": 574
+  },
+  {
+   "id": "GHSA-qmqw-r4x6-3w2q",
+   "cwe": "CWE-862",
+   "ecosystem": "Go",
+   "repo": "https://github.com/answerdev/answer",
+   "fixCommit": "51ac1e6b76ae9ab3ca2008ca4819c0cc3bd2fcd3",
+   "published": "2023-05-09",
+   "summary": "Answer Missing Authorization vulnerability",
+   "vulnerableCommit": "a93668d455145d8c573b087fec75a1a76be8a377",
+   "groundTruth": [
+    "internal/migrations/init.go",
+    "internal/migrations/migrations.go",
+    "internal/migrations/v3.go"
+   ],
+   "treeFiles": 674
+  },
+  {
+   "id": "GHSA-9v77-j4xv-34gq",
+   "cwe": "CWE-862",
+   "ecosystem": "Maven",
+   "repo": "https://github.com/jenkinsci/ec2-fleet-plugin",
+   "fixCommit": "a6eedb7bc112de92bbba179c03840d845b845c82",
+   "published": "2026-06-24",
+   "summary": "Jenkins EC2 Fleet Plugin has a missing permission check",
+   "vulnerableCommit": "8fedff2a81c3f91c14e7a1f5ea5191063f3d43b3",
+   "groundTruth": [
+    "src/main/java/com/amazon/jenkins/ec2fleet/EC2FleetCloud.java",
+    "src/main/java/com/amazon/jenkins/ec2fleet/EC2FleetLabelCloud.java",
+    "src/main/java/com/amazon/jenkins/ec2fleet/EC2FleetNodeComputer.java",
+    "src/main/java/com/amazon/jenkins/ec2fleet/aws/EC2Api.java"
+   ],
+   "treeFiles": 123
+  },
+  {
+   "id": "GHSA-354v-3q48-cv69",
+   "cwe": "CWE-862",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/jupyter-server/jupyter_server",
+   "fixCommit": "35ffe5d435682128da16dc144a8e9e9f8fa85dd8",
+   "published": "2026-10-22",
+   "summary": "Jupyter Server: Gateway WebSocket handler bypasses kernel execute authorization",
+   "vulnerableCommit": "54d72923949a506375c522193b41b3cff3aaa79f",
+   "groundTruth": [
+    "jupyter_server/gateway/handlers.py",
+    "jupyter_server/kernelspecs/handlers.py",
+    "jupyter_server/serverapp.py"
+   ],
+   "treeFiles": 334
+  },
+  {
+   "id": "GHSA-67gq-6q8c-qqh6",
+   "cwe": "CWE-862",
+   "ecosystem": "npm",
+   "repo": "https://github.com/steipete/summarize",
+   "fixCommit": "e64fe3ecd1bb4fdc181dcfa88c96b9e1914ced0e",
+   "published": "2026-05-18",
+   "summary": "Summarize contains a missing authorization vulnerability",
+   "vulnerableCommit": "357544063af535bd574752622f9eb94be33ee5fd",
+   "groundTruth": [
+    "apps/chrome-extension/src/entrypoints/sidepanel/chat-agent-loop.ts",
+    "apps/chrome-extension/src/entrypoints/sidepanel/main.ts"
+   ],
+   "treeFiles": 948
+  },
+  {
+   "id": "GHSA-27c6-wp53-387x",
+   "cwe": "CWE-862",
+   "ecosystem": "Go",
+   "repo": "https://github.com/ccfos/nightingale",
+   "fixCommit": "762819fbaa2350b73bce45bfaf6f8cf74b4abef8",
+   "published": "2026-06-30",
+   "summary": "Nightingale exposes datasource credentials to low-privilege users",
+   "vulnerableCommit": "4d4124b863e200009b7eedae0b1c2a583c2ae8d8",
+   "groundTruth": [
+    "center/router/router_datasource.go",
+    "models/datasource.go"
+   ],
+   "treeFiles": 1170
+  },
+  {
+   "id": "GHSA-7j9p-67mm-5g87",
+   "cwe": "CWE-862",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/openedx/xblock-lti-consumer",
+   "fixCommit": "252f94bd182cd0962af9251015930cb55ec515d7",
+   "published": "2024-08-30",
+   "summary": "LTI 1.3 Grade Pass Back Implementation has Missing Authorization Vulnerability",
+   "vulnerableCommit": "8da48aa3fc3614e61d2e2ded26234cc475a4805b",
+   "groundTruth": [
+    "lti_consumer/__init__.py",
+    "lti_consumer/signals/signals.py"
+   ],
+   "treeFiles": 199
+  },
+  {
+   "id": "GHSA-65w6-pf7x-5g85",
+   "cwe": "CWE-862",
+   "ecosystem": "npm",
+   "repo": "https://github.com/delmaredigital/payload-puck",
+   "fixCommit": "9148201c6bbfa140d44546438027a2f8a70f79a4",
+   "published": "2026-04-08",
+   "summary": "@delmaredigital/payload-puc is missing authorization on /api/puck/* CRUD endpoints allows unauthenticated access to Puck-registered collecti",
+   "vulnerableCommit": "7abe44499cf11c4d007e686a4c8cc7ed35cbf0e4",
+   "groundTruth": [
+    "src/api/createPuckApiRoutesVersions.ts",
+    "src/editor/PuckEditorImpl.client.tsx",
+    "src/editor/plugins/VersionHistoryPanel.tsx",
+    "src/endpoints/index.ts",
+    "src/utils/locale.ts"
+   ],
+   "treeFiles": 249
+  },
+  {
+   "id": "GHSA-hjfh-p8f5-24wr",
+   "cwe": "CWE-862",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/ethyca/fides",
+   "fixCommit": "2ffd125e1089a09b84c27fb5279a05960cbf2452",
+   "published": "2025-09-08",
+   "summary": "Fides Webserver API is Vulnerable to OAuth Client Privilege Escalation",
+   "vulnerableCommit": "59903c195e2f9f8915a1db94950aefd557033a5c",
+   "groundTruth": [
+    "src/fides/api/api/v1/endpoints/oauth_endpoints.py",
+    "src/fides/api/oauth/utils.py"
+   ],
+   "treeFiles": 4605
+  },
+  {
+   "id": "GHSA-6p4f-j8j6-463q",
+   "cwe": "CWE-862",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/indico/indico",
+   "fixCommit": "524e8e93eadcd8484905b1147020a35f5dce6038",
+   "published": "2026-10-08",
+   "summary": "Indico: Missing access check in legacy session export API",
+   "vulnerableCommit": "982be1f5be9343d30f689eef6f61858409fe4598",
+   "groundTruth": [
+    "indico/modules/events/api.py"
+   ],
+   "treeFiles": 3655
+  },
+  {
+   "id": "GHSA-p7gf-g6r8-g65h",
+   "cwe": "CWE-862",
+   "ecosystem": "Go",
+   "repo": "https://github.com/mysteriumnetwork/node",
+   "fixCommit": "bc099fcaff59fee9c8a8f8e07ffff5b3c5df2bb9",
+   "published": "2026-07-09",
+   "summary": "Mysterium Node: Improper authorization in the /tequilapi/config/user endpoint",
+   "vulnerableCommit": "ebef5c645dfb0c8dbcb328933882a975b415c586",
+   "groundTruth": [
+    "tequilapi/tequil/routes.go"
+   ],
+   "treeFiles": 1019
+  },
+  {
+   "id": "GHSA-m69w-p7m4-585j",
+   "cwe": "CWE-862",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/open-webui/open-webui",
+   "fixCommit": "e5035ea31e179977e805a7032c979ff59a71860a",
+   "published": "2026-05-14",
+   "summary": "Open WebUI: Unauthenticated endpoint can trigger embedding generation (cost/DoS)",
+   "vulnerableCommit": "c8cbdc8f7f6fbbef216c8711a9891bdcf679ca64",
+   "groundTruth": [
+    "backend/open_webui/routers/memories.py",
+    "backend/open_webui/utils/middleware.py",
+    "backend/open_webui/utils/tools.py"
+   ],
+   "treeFiles": 4876
+  },
+  {
+   "id": "GHSA-765j-9r45-w2q2",
+   "cwe": "CWE-287",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/dpgaspar/Flask-AppBuilder",
+   "fixCommit": "a942a9cc5775752f9a02f97fd8198dd288fa93ee",
+   "published": "2025-09-11",
+   "summary": "Flask App Builder has an Authentication Bypass vulnerability when using non AUTH_DB methods",
+   "vulnerableCommit": "5d43c96689cbca38364124e29227d90457c9200f",
+   "groundTruth": [
+    "flask_appbuilder/security/manager.py"
+   ],
+   "treeFiles": 893
+  },
+  {
+   "id": "GHSA-9r75-g2cr-3h76",
+   "cwe": "CWE-287",
+   "ecosystem": "npm",
+   "repo": "https://github.com/vercel/workflow",
+   "fixCommit": "30e24d441e735635ffa4522198e6905d0e51e175",
+   "published": "2026-03-06",
+   "summary": "Vercel Workflow Allows Webhook Creation with Predictable User-Specified Tokens",
+   "vulnerableCommit": "b68ed630ec2fadd9d6ed9935cafeead64aed5071",
+   "groundTruth": [
+    "packages/core/src/create-hook.ts",
+    "packages/core/src/workflow/create-hook.ts"
+   ],
+   "treeFiles": 2019
+  },
+  {
+   "id": "GHSA-3fcr-jvgp-7f58",
+   "cwe": "CWE-287",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/nessshon/tonapi",
+   "fixCommit": "854222b7ee68d3fb7b4d6d899d200f388483bd86",
+   "published": "2026-07-28",
+   "summary": "pytonapi has a Webhook Custom Path Authentication Bypass",
+   "vulnerableCommit": "e46c4a4b907cbb1f290ef73af299b5020ec9de71",
+   "groundTruth": [
+    "pytonapi/webhook/dispatcher.py"
+   ],
+   "treeFiles": 299
+  },
+  {
+   "id": "GHSA-r277-6w6q-xmqw",
+   "cwe": "CWE-287",
+   "ecosystem": "Go",
+   "repo": "https://github.com/getkin/kin-openapi",
+   "fixCommit": "f0407d53b0730280266f454b755010e7eeb985da",
+   "published": "2026-07-24",
+   "summary": "kin-openapi: ValidationHandler.Load() Fail-Open Authentication Bypass via NoopAuthenticationFunc Default",
+   "vulnerableCommit": "c9476701743509b5c9ed05858554eacf30672398",
+   "groundTruth": [
+    "openapi3filter/validation_handler.go"
+   ],
+   "treeFiles": 1678
+  },
+  {
+   "id": "GHSA-xp2m-98x8-rpj6",
+   "cwe": "CWE-287",
+   "ecosystem": "Go",
+   "repo": "https://github.com/siyuan-note/siyuan",
+   "fixCommit": "1e370e37359778c0932673e825182ff555b504a3",
+   "published": "2026-03-16",
+   "summary": "SiYuan Vulnerable to Cross-Origin WebSocket Hijacking via Authentication Bypass \u2014 Unauthenticated Information Disclosure",
+   "vulnerableCommit": "214a7544468699eed5b2f85f8c204834972dc492",
+   "groundTruth": [
+    "kernel/util/websocket.go"
+   ],
+   "treeFiles": 2129
+  },
+  {
+   "id": "GHSA-hcxc-wf8j-23hv",
+   "cwe": "CWE-287",
+   "ecosystem": "Go",
+   "repo": "https://github.com/openfga/openfga",
+   "fixCommit": "44596773b2e62738720ef215bf7fa04352954271",
+   "published": "2026-06-19",
+   "summary": "OpenFGA: OIDC audience validation skipped when --authn-oidc-audience is unset",
+   "vulnerableCommit": "a2e0dbefc3e01a95c785f81a3563bc6571b08b11",
+   "groundTruth": [
+    "internal/authn/oidc/oidc.go",
+    "pkg/server/config/config.go"
+   ],
+   "treeFiles": 564
+  },
+  {
+   "id": "GHSA-mrx3-gxjx-hjqj",
+   "cwe": "CWE-287",
+   "ecosystem": "Go",
+   "repo": "https://github.com/goauthentik/authentik",
+   "fixCommit": "38e04ae12720e5d81b4f7ac77997eb8d1275d31a",
+   "published": "2024-01-29",
+   "summary": "Authentik vulnerable to PKCE downgrade attack",
+   "vulnerableCommit": "dca8c837f59de539a424d868d50ea05c5459d385",
+   "groundTruth": [
+    "authentik/providers/oauth2/views/token.py"
+   ],
+   "treeFiles": 2650
+  },
+  {
+   "id": "GHSA-8m3c-c723-h4p4",
+   "cwe": "CWE-287",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/pennersr/django-allauth",
+   "fixCommit": "8feef46e0e07b25fc5594c8f268afa247ebc3412",
+   "published": "2025-12-15",
+   "summary": "django-allauth's Okta and NetIQ implementations used a mutable identifier for authorization decisions",
+   "vulnerableCommit": "8942c09561219d0bae9323425b3962f15d66ac57",
+   "groundTruth": [
+    "allauth/socialaccount/providers/netiq/provider.py",
+    "allauth/socialaccount/providers/okta/provider.py"
+   ],
+   "treeFiles": 1854
+  },
+  {
+   "id": "GHSA-vx5f-vmr6-32wf",
+   "cwe": "CWE-287",
+   "ecosystem": "npm",
+   "repo": "https://github.com/Cap-go/capacitor-native-biometric",
+   "fixCommit": "1254602e942f8216e6258f646f0866d8e69c48a5",
+   "published": "2026-02-10",
+   "summary": "cap-go/capacitor-native-biometric Authentication Bypass",
+   "vulnerableCommit": "b55f0795b16bd88a827b0a3aefc8c3f80ac7e1b3",
+   "groundTruth": [
+    "android/src/main/java/ee/forgr/biometric/AuthActivity.java"
+   ],
+   "treeFiles": 174
+  },
+  {
+   "id": "GHSA-6765-c87h-8mrf",
+   "cwe": "CWE-287",
+   "ecosystem": "Go",
+   "repo": "https://github.com/traefik/traefik",
+   "fixCommit": "b5ace8eb5d6779980567f5e75efd2d9e08b7e350",
+   "published": "2026-08-06",
+   "summary": "Traefik: BasicAuth singleflight key collision allows authenticated identity spoofing",
+   "vulnerableCommit": "c25bed34075eaa8a23dfbefcf1ebbb1c032aaf4b",
+   "groundTruth": [
+    "pkg/middlewares/auth/basic_auth.go"
+   ],
+   "treeFiles": 2042
+  },
+  {
+   "id": "GHSA-mfj5-cf8g-g2fv",
+   "cwe": "CWE-287",
+   "ecosystem": "Maven",
+   "repo": "https://github.com/AsyncHttpClient/async-http-client",
+   "fixCommit": "d5a83362f7aed81b93ebca559746ac9be0f95425",
+   "published": "2024-12-02",
+   "summary": "AsyncHttpClient (AHC) library's `CookieStore` replaces explicitly defined `Cookie`s",
+   "vulnerableCommit": "2af27154ba181c49b762c7a4a68c12b6831de093",
+   "groundTruth": [
+    "client/src/main/java/org/asynchttpclient/DefaultAsyncHttpClient.java",
+    "client/src/main/java/org/asynchttpclient/RequestBuilderBase.java",
+    "client/src/main/java/org/asynchttpclient/netty/handler/intercept/Redirect30xInterceptor.java"
+   ],
+   "treeFiles": 370
+  },
+  {
+   "id": "GHSA-hq9p-pm7w-8p54",
+   "cwe": "CWE-287",
+   "ecosystem": "Maven",
+   "repo": "https://github.com/pgjdbc/pgjdbc",
+   "fixCommit": "9217ed16cb2918ab1b6b9258ae97e6ede244d8a0",
+   "published": "2025-06-11",
+   "summary": "pgjdbc Client Allows Fallback to Insecure Authentication Despite channelBinding=require Configuration",
+   "vulnerableCommit": "cb10dce086845b300f67125a7f33d59cc824c3d8",
+   "groundTruth": [
+    "pgjdbc/src/main/java/org/postgresql/core/v3/ConnectionFactoryImpl.java"
+   ],
+   "treeFiles": 994
+  },
+  {
+   "id": "GHSA-x8rm-f576-gq67",
+   "cwe": "CWE-1333",
+   "ecosystem": "npm",
+   "repo": "https://github.com/graphql-hive/graphql-scalars",
+   "fixCommit": "210fd2485641afa2452800c00144245c74361701",
+   "published": "2026-10-28",
+   "summary": "graphql-scalars PhoneNumber scalar is vulnerable to regular expression denial of service",
+   "vulnerableCommit": "de81517050ccb350f78bc125a5293185043de513",
+   "groundTruth": [
+    "src/scalars/PhoneNumber.ts"
+   ],
+   "treeFiles": 286
+  },
+  {
+   "id": "GHSA-5662-2rj7-f2v6",
+   "cwe": "CWE-1333",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/9001/copyparty",
+   "fixCommit": "09910ba80784c3980947d92f45db696398c0fd83",
+   "published": "2025-08-04",
+   "summary": "copyparty allows Regex Denial of Service (ReDoS) in the upload listing",
+   "vulnerableCommit": "3c6f0b17d00bb52676d1a0b1d972a1e3e6cb6857",
+   "groundTruth": [
+    "copyparty/httpcli.py",
+    "copyparty/util.py"
+   ],
+   "treeFiles": 409
+  },
+  {
+   "id": "GHSA-3xq5-wjfh-ppjc",
+   "cwe": "CWE-1333",
+   "ecosystem": "npm",
+   "repo": "https://github.com/moment/luxon",
+   "fixCommit": "5ab3bf64a10da929a437629cdb2f059bb83212bf",
+   "published": "2023-01-09",
+   "summary": "Luxon Inefficient Regular Expression Complexity vulnerability",
+   "vulnerableCommit": "806467adac60b7194c00d6957a76927c47129a4e",
+   "groundTruth": [
+    "src/impl/regexParser.js"
+   ],
+   "treeFiles": 149
+  },
+  {
+   "id": "GHSA-rxp7-6hxx-x8q5",
+   "cwe": "CWE-1333",
+   "ecosystem": "npm",
+   "repo": "https://github.com/beaugunderson/ip-address",
+   "fixCommit": "ec80fcd5d7b97defecfd39717d782a9f9f8b89dd",
+   "published": "2026-10-22",
+   "summary": "ip-address: Address6 matches a zone identifier in quadratic time ahead of its length limit, allowing a single long string to stall the proce",
+   "vulnerableCommit": "e22eb4a14575fae3d773c5c3a24962cbfc4f3a31",
+   "groundTruth": [
+    "src/ipv6.ts",
+    "src/v6/constants.ts"
+   ],
+   "treeFiles": 50
+  },
+  {
+   "id": "GHSA-p5wf-cmr4-xrwr",
+   "cwe": "CWE-1333",
+   "ecosystem": "Go",
+   "repo": "https://github.com/facebookincubator/tacquito",
+   "fixCommit": "07b49d1358e6ec0b5aa482fcd284f509191119e2",
+   "published": "2024-10-18",
+   "summary": "Permissive Regular Expression in tacquito",
+   "vulnerableCommit": "1a8d7e6d5c8347d52ef873e963f60de65d63aee2",
+   "groundTruth": [
+    "authorize_fields.go",
+    "cmds/server/config/authorizers/stringy/command.go"
+   ],
+   "treeFiles": 93
+  },
+  {
+   "id": "GHSA-xffm-g5w8-qvg7",
+   "cwe": "CWE-1333",
+   "ecosystem": "npm",
+   "repo": "https://github.com/eslint/rewrite",
+   "fixCommit": "b283f64099ad6c6b5043387c091691d21b387805",
+   "published": "2025-07-18",
+   "summary": "@eslint/plugin-kit is vulnerable to Regular Expression Denial of Service attacks through ConfigCommentParser",
+   "vulnerableCommit": "bd4bf23c59f0e4886df671cdebd5abaeb1e0d916",
+   "groundTruth": [
+    "packages/plugin-kit/src/config-comment-parser.js"
+   ],
+   "treeFiles": 223
+  },
+  {
+   "id": "GHSA-q5f6-qxm2-mcqm",
+   "cwe": "CWE-1333",
+   "ecosystem": "npm",
+   "repo": "https://github.com/AmauriC/tarteaucitron.js",
+   "fixCommit": "f0bbdac2fdf3cd24a325fc0928c0d34abf1b7b52",
+   "published": "2026-01-13",
+   "summary": "tarteaucitron.js has Regular Expression Denial of Service (ReDoS) vulnerability",
+   "vulnerableCommit": "55f2e62e4245951bfde1e71d7798b5da927dfc19",
+   "groundTruth": [
+    "tarteaucitron.services.js",
+    "tarteaucitron.services.min.js"
+   ],
+   "treeFiles": 88
+  },
+  {
+   "id": "GHSA-fmwg-qcqh-m992",
+   "cwe": "CWE-1333",
+   "ecosystem": "Go",
+   "repo": "https://github.com/gotenberg/gotenberg",
+   "fixCommit": "cfb48d9af48cb236244eabe5c67fe1d30fb3fe25",
+   "published": "2026-04-07",
+   "summary": "Gotenberg Vulnerable to ReDoS via extraHttpHeaders scope feature",
+   "vulnerableCommit": "8b65315a09e8b86b094eab47b81649cdfbfc099f",
+   "groundTruth": [
+    "pkg/modules/chromium/routes.go"
+   ],
+   "treeFiles": 315
+  },
+  {
+   "id": "GHSA-fp33-4hh4-xjj5",
+   "cwe": "CWE-1333",
+   "ecosystem": "npm",
+   "repo": "https://github.com/mwilliamson/mammoth.js",
+   "fixCommit": "dc49225425c2c07de0a6dc3529f2386c82a032b4",
+   "published": "2026-10-04",
+   "summary": "Mammoth.js: style-map tokenizer regular expression denial of service",
+   "vulnerableCommit": "870603494b464c737b0a2200742370332142d516",
+   "groundTruth": [
+    "lib/styles/parser/tokeniser.js"
+   ],
+   "treeFiles": 122
+  },
+  {
+   "id": "GHSA-6cv4-p8m7-4r25",
+   "cwe": "CWE-1333",
+   "ecosystem": "npm",
+   "repo": "https://github.com/digitalbazaar/forge",
+   "fixCommit": "326a4d0903ee46358bc849a5c3fd96d9c21489bd",
+   "published": "2026-11-10",
+   "summary": "Forge: ReDoS in forge.http response header and cookie trimming",
+   "vulnerableCommit": "2cfaeb516cb3d4aff1c0569d39394df41c5cb17c",
+   "groundTruth": [
+    "lib/http.js"
+   ],
+   "treeFiles": 167
+  },
+  {
+   "id": "GHSA-7589-6fvf-x4pw",
+   "cwe": "CWE-1333",
+   "ecosystem": "npm",
+   "repo": "https://github.com/Effect-TS/effect",
+   "fixCommit": "3cc3c6e1a64cbdc360e9d28e44f3ec3ce0ece6e3",
+   "published": "2026-11-19",
+   "summary": "Effect: ReDoS in Schema.TemplateLiteral compiled regex",
+   "vulnerableCommit": "ff54da3cb7272f3224f28308021e9e125df0b7ec",
+   "groundTruth": [
+    "packages/effect/src/ParseResult.ts"
+   ],
+   "treeFiles": 2226
+  },
+  {
+   "id": "GHSA-6x26-6r6f-m537",
+   "cwe": "CWE-1333",
+   "ecosystem": "PyPI",
+   "repo": "https://github.com/thumbor/thumbor",
+   "fixCommit": "68876715350c6c8f49c324e5515e64908830aed7",
+   "published": "2026-07-31",
+   "summary": "Thumbor treats ALLOWED_SOURCES string patterns as unescaped regex, allowing hostname bypass via wildcard dot",
+   "vulnerableCommit": "8b6250998baaf807d7a912e2e23dc25248d64f16",
+   "groundTruth": [
+    "thumbor/config.py",
+    "thumbor/loaders/__init__.py",
+    "thumbor/loaders/http_loader.py",
+    "thumbor/server.py"
+   ],
+   "treeFiles": 597
+  },
+  {
+   "id": "GHSA-5gmw-xhrv-c9v3",
+   "cwe": "CWE-1321",
+   "ecosystem": "npm",
+   "repo": "https://github.com/tinylibs/tinypool",
+   "fixCommit": "24df4e730e7d0857a6d226c9b58f8924227404fd",
+   "published": "2026-10-05",
+   "summary": "Tinypool: Prototype Pollution gadget in worker options leads to Remote Code Execution",
+   "vulnerableCommit": "abc247f85cba0309e3f1e5655db1837a2a1c2483",
+   "groundTruth": [
+    "src/index.ts"
+   ],
+   "treeFiles": 70
+  },
+  {
+   "id": "GHSA-2cp6-34r9-54xx",
+   "cwe": "CWE-1321",
+   "ecosystem": "npm",
+   "repo": "https://github.com/microsoft/maker.js",
+   "fixCommit": "85e0f12bd868974b891601a141974f929dec36b8",
+   "published": "2026-01-29",
+   "summary": "Maker.js has Unsafe Property Copying in makerjs.extendObject",
+   "vulnerableCommit": "98cffa82a372ff942194c925a12a311253587167",
+   "groundTruth": [
+    "packages/maker.js/src/core/maker.ts"
+   ],
+   "treeFiles": 575
+  },
+  {
+   "id": "GHSA-28xv-ph75-77wh",
+   "cwe": "CWE-1321",
+   "ecosystem": "npm",
+   "repo": "https://github.com/feathersjs/feathers",
+   "fixCommit": "28b3c03c63bdbff53115fdaa46c56980e7942acc",
+   "published": "2026-07-14",
+   "summary": "Prototype pollution in @feathersjs/commons _.merge via JSON-parsed __proto__",
+   "vulnerableCommit": "3c3da6d688e62a1f832f549d3271c80ce3a47b01",
+   "groundTruth": [
+    "packages/commons/src/index.ts"
+   ],
+   "treeFiles": 628
+  },
+  {
+   "id": "GHSA-89qm-hm2x-mxm3",
+   "cwe": "CWE-1321",
+   "ecosystem": "npm",
+   "repo": "https://github.com/kimmobrunfeldt/progressbar.js",
+   "fixCommit": "97fe68ef4beccfe84b7cba08ea1fc695e38cc04b",
+   "published": "2023-06-12",
+   "summary": "progressbar.js vulnerable to Prototype Pollution",
+   "vulnerableCommit": "74536b9eeeaaf51144706d918ed5a0a679631d96",
+   "groundTruth": [
+    "Gruntfile.js",
+    "src/utils.js"
+   ],
+   "treeFiles": 48
+  },
+  {
+   "id": "GHSA-4mph-v827-f877",
+   "cwe": "CWE-1321",
+   "ecosystem": "npm",
+   "repo": "https://github.com/locutusjs/locutus",
+   "fixCommit": "345a6211e1e6f939f96a7090bfeff642c9fcf9e4",
+   "published": "2026-03-27",
+   "summary": "Locutus has Prototype Pollution via __proto__ Key Injection in unserialize()",
+   "vulnerableCommit": "9922b776adc2923bfa2157257161d87e45f8e668",
+   "groundTruth": [
+    "src/php/strings/parse_str.ts",
+    "src/php/var/unserialize.ts"
+   ],
+   "treeFiles": 2747
+  },
+  {
+   "id": "GHSA-vmg4-6gfg-83qx",
+   "cwe": "CWE-1321",
+   "ecosystem": "npm",
+   "repo": "https://github.com/apostrophecms/apostrophe",
+   "fixCommit": "5a3746aaed49761e171c2cbfe793267c959829fd",
+   "published": "2026-09-02",
+   "summary": "ApostropheCMS: 2nd-order prototype pollution via PATCH leading to single-request persistent DoS",
+   "vulnerableCommit": "1135516a1a4a8f9638641c460488a43d8af20081",
+   "groundTruth": [
+    "packages/apostrophe/modules/@apostrophecms/util/index.js"
+   ],
+   "treeFiles": 2212
+  },
+  {
+   "id": "GHSA-f737-3fh6-jf6w",
+   "cwe": "CWE-1321",
+   "ecosystem": "npm",
+   "repo": "https://github.com/Tencent/vConsole",
+   "fixCommit": "b91591703490e032451f7734212f6458bde9be6a",
+   "published": "2023-04-26",
+   "summary": "Prototype Pollution in vConsole",
+   "vulnerableCommit": "05d80398bae35e793774f74e3c052b4e530e293a",
+   "groundTruth": [
+    "src/core/core.ts"
+   ],
+   "treeFiles": 138
+  },
+  {
+   "id": "GHSA-ww7g-4gwx-m7wj",
+   "cwe": "CWE-1321",
+   "ecosystem": "npm",
+   "repo": "https://github.com/nyariv/SandboxJS",
+   "fixCommit": "f369f8db26649f212a6a9a2e7a1624cb2f705b53",
+   "published": "2026-02-10",
+   "summary": "@nyariv/sandboxjs has host prototype pollution from sandbox via array intermediary (sandbox escape)",
+   "vulnerableCommit": "c6152410b6d95cbde70dcd53bb1734a5fe24ae34",
+   "groundTruth": [
+    "eslint.config.js",
+    "src/SandboxExec.ts",
+    "src/eval.ts",
+    "src/executor.ts",
+    "src/utils.ts"
+   ],
+   "treeFiles": 83
+  },
+  {
+   "id": "GHSA-vj54-72f3-p5jv",
+   "cwe": "CWE-1321",
+   "ecosystem": "npm",
+   "repo": "https://github.com/sveltejs/devalue",
+   "fixCommit": "0623a47c9555b639c03ff1baea82951b2d9d1132",
+   "published": "2025-08-26",
+   "summary": "devalue prototype pollution vulnerability",
+   "vulnerableCommit": "02d20e8a792e5daa387b23816aba0170fec7437e",
+   "groundTruth": [
+    "src/parse.js"
+   ],
+   "treeFiles": 19
+  },
+  {
+   "id": "GHSA-9m6g-wc8r-q59c",
+   "cwe": "CWE-1321",
+   "ecosystem": "npm",
+   "repo": "https://github.com/thomaspoignant/scim-patch",
+   "fixCommit": "260f9cd2ac5ceac3976978850bb47dcb391720f6",
+   "published": "2026-06-22",
+   "summary": "scimPatch vulnerable to prototype pollution via unfiltered keys in patch",
+   "vulnerableCommit": "871b1e202b0f6fb393409e8962cfdc958fb0f1c1",
+   "groundTruth": [
+    "src/scimPatch.ts"
+   ],
+   "treeFiles": 30
+  },
+  {
+   "id": "GHSA-5957-5c94-3v7w",
+   "cwe": "CWE-1321",
+   "ecosystem": "npm",
+   "repo": "https://github.com/xdan/jodit",
+   "fixCommit": "d298397bc993793b17145806c15f7dae53f90104",
+   "published": "2026-07-31",
+   "summary": "Jodit has prototype pollution via Jodit.configure() / ConfigMerge",
+   "vulnerableCommit": "3b75c6661940424b6693c1640edbd8ca0ce8da2d",
+   "groundTruth": [
+    "src/core/helpers/utils/config-proto.ts"
+   ],
+   "treeFiles": 1234
+  },
+  {
+   "id": "GHSA-f5x2-vj4h-vg4c",
+   "cwe": "CWE-1321",
+   "ecosystem": "npm",
+   "repo": "https://github.com/adonisjs/bodyparser",
+   "fixCommit": "40e1c71f958cffb74f6b91bed6630dca979062ed",
+   "published": "2026-02-06",
+   "summary": "AdonisJS multipart body parsing has Prototype Pollution issue",
+   "vulnerableCommit": "3017053886993908d181fd721ea1b7f66e91f470",
+   "groundTruth": [
+    "src/form_fields.ts"
+   ],
+   "treeFiles": 51
+  }
+ ]
+}

@@ -3,6 +3,53 @@
 All notable changes to ZERODAY. The stable surface is defined in
 [`docs/stability.md`](./docs/stability.md).
 
+## Unreleased
+
+### Added
+- **`zeroday guard --antares`**: Antares-1B as a second reviewer of a change. It
+  reads the changed files and what they are linked to, and suggests what to
+  review for weaknesses the rules have no model of: missing authorization, broken
+  authentication, ReDoS and prototype pollution. It never blocks, and the result
+  says so when it did not run. `--antares-cwe` picks other weaknesses. On 47 real
+  vulnerabilities where the rules and Semgrep CE found none, it named the right
+  weakness and file in 22 (47%); it also suggested something on 34% of ordinary changes.
+- **`guard` measured on real changes**, next to Semgrep CE:
+  [`docs/guard-benchmark.md`](./docs/guard-benchmark.md). On 150 projects the rules
+  were not tuned on, it catches 12% of real vulnerabilities (Semgrep CE: 8%, within
+  the noise) with about half as many alerts on ordinary commits (7.9 against 14.3
+  per 100).
+- Request input of Django class views, FastAPI and Flask handler parameters,
+  Tornado, Hono, h3, Next.js route handlers, chi and Go 1.22 path values, and
+  redirect or request URLs passed by keyword in Python.
+
+### Changed
+- **`guard` lists fewer weak findings.** Medium-confidence findings in test and
+  vendored files are counted in the summary; `--strict` lists them.
+- **`guard` and `scan` need far less time and memory on large repositories.**
+  Hugging Face Transformers (2,700 files): 4.7 GB before, 0.7 GB now. Vitess
+  (3,600 files): did not finish in five minutes before.
+
+### Fixed
+- **`scan` with Antares says when its review broke off for some weaknesses.** The
+  Antares CLI reports that per weakness, where ZERODAY did not look, so it read as
+  nothing found.
+- **False high-confidence findings**, which blocked harmless commits: request
+  input in the path or query of a URL whose host the application chose (now a
+  warning, or nothing when escaped), `.Get()` of a Go store or cache read as an
+  HTTP request, a function passed to `setTimeout` read as a string of code, a
+  value just compared equal to an allowed one, made-up requests in tests, and
+  text that mentions a private key marker without a key, masked tokens
+  (`ghp_xxxx…`), and English sentences read as SQL in PHP, Ruby and C#.
+- **`antares up` works again.** Runpod switched off the API it used (v1) in late
+  2026, so every earlier version fails with `fetch failed`. It now uses v2.
+- **The GPU stops at `--max-minutes` even if your computer is asleep or offline.**
+  Runpod's own timer does it. Before, only a process on your computer did.
+- **`antares up`: a connection lost while the GPU was being created could leave it
+  running with nothing to delete it.** It now looks for that pod and deletes it, or
+  names it for you to check, and says why the connection failed.
+- `LICENSE` holds the plain Apache-2.0 text, so tools recognize it. The copyright
+  line moved to `NOTICE`.
+
 ## 1.1.2
 
 Security release for the Desk web UI. **Upgrade if you run the Docker image**, in

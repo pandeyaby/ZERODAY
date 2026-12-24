@@ -5,8 +5,9 @@
  */
 
 import path from "node:path";
-import type { Node, Parser, Tree } from "web-tree-sitter";
+import { isTestPath } from "../test-paths";
 import { parserFor, type LangId } from "./grammar";
+import { copyTree, type Node } from "./tree";
 import {
   FORMATTERS,
   JAVA_TAINTED_PARAM_ANNOTATIONS,
@@ -47,7 +48,15 @@ interface Val {
   num?: number;
   /** Literal text before the first dynamic part (constants: the whole literal). */
   prefix?: string;
+  /**
+   * Request input is in there, but only after a host it did not choose:
+   * `${API}/users/${req.params.id}`. It cannot pick the server.
+   */
+  hostFixed?: boolean;
 }
+
+/** `clean` marker: escaped as one URL component, so it cannot add path segments or parameters. */
+const URL_PART = "url-part";
 
 const CONST = (literal = ""): Val => ({ tainted: false, dynamic: false, literal, prefix: literal });
 const UNKNOWN: Val = { tainted: false, dynamic: true, literal: "" };
@@ -88,9 +97,27 @@ function join(vals: Val[]): Val {
   };
 }
 
+/** String concatenation, in order: also tells whether the host of a URL is settled before request input. */
+function concat(vals: Val[]): Val {
+  let base = false;
+  let settled = false;
+  let hostFixed = false;
+  for (const v of vals) {
+    if (v.tainted) {
+      hostFixed = settled || v.hostFixed === true;
+      break;
+    }
+    if (v.dynamic) base = true;
+    if (base && /[/?#]/.test(v.literal.replace(/^(?:[a-z][a-z0-9+.-]*:)?\/\//i, ""))) settled = true;
+  }
+  return { ...join(vals), ...(hostFixed ? { hostFixed } : {}) };
+}
+
 /** Control-flow merge (either branch may have run). */
 function merge(a: Val, b: Val): Val {
   const j = join([a, b]);
+  const tainted = [a, b].filter((v) => v.tainted);
+  const hostFixed = tainted.length > 0 && tainted.every((v) => v.hostFixed);
   const num = a.num !== undefined && a.num === b.num ? a.num : undefined;
   const pa = a.prefix ?? "";
   const pb = b.prefix ?? "";
@@ -101,6 +128,7 @@ function merge(a: Val, b: Val): Val {
     prefix: pa.slice(0, common),
     literal: a.literal.length >= b.literal.length ? a.literal : b.literal,
     ...(num !== undefined ? { num } : {}),
+    ...(hostFixed ? { hostFixed } : {}),
   };
 }
 
@@ -115,6 +143,14 @@ function simpleJavaType(t: string): string {
 }
 
 type Env = Map<string, Val>;
+
+/** What the summary of one function call depended on. */
+interface Frame {
+  /** Functions called on the way. */
+  calls: Set<string>;
+  /** The recursion guard cut it short: holds only for the call chain it was made in. */
+  chainOnly: boolean;
+}
 
 interface CallShape {
   callee: string;
@@ -348,6 +384,37 @@ function callOf(n: Node, fam: Family, javaTypes?: Map<string, string>): CallShap
   return null;
 }
 
+/** CWEs decided by who chooses the host of a URL. */
+const HOST_CWES = new Set(["CWE-918", "CWE-601"]);
+
+/** `new URL(url)`, `url.toString()`, `str(url)`, `url.trim()`: still the same URL. */
+function sameUrl(call: CallShape, vals: Val[]): boolean {
+  const tainted = vals.filter((v) => v.tainted);
+  return tainted.length === 1 && tainted[0]!.hostFixed === true && /^(?:URL|String|str|URI|URI\.create)$|\.(?:toString|trim|strip|String|toASCIIString)$/.test(call.callee);
+}
+
+/** Python: a function registered for a URL (`@app.get("/x")`, `@bp.route("/x")`). */
+function isRouteHandler(def: Node): boolean {
+  if (def.parent?.type !== "decorated_definition") return false;
+  return def.parent.namedChildren.some(
+    (c) => c?.type === "decorator" && /^@\s*[\w.]+\.(?:route|get|post|put|patch|delete|api_route|websocket)\s*\(/.test(c.text),
+  );
+}
+
+/**
+ * Python: a route handler's parameters come from the URL, query or body, except
+ * what the framework injects and what it has converted to a number or an id.
+ */
+function isRequestParam(p: Node): boolean {
+  if (p.type === "identifier") return !/^(?:self|cls|request|req|response|websocket|ws|db|session)$/.test(p.text);
+  if (!/^(?:typed_parameter|default_parameter|typed_default_parameter)$/.test(p.type)) return false;
+  const type = p.childForFieldName("type")?.text ?? "";
+  const value = p.childForFieldName("value")?.text ?? "";
+  if (/\b(?:Depends|Security)\s*\(/.test(type + value)) return false;
+  const text = type.replace(/\b(?:Annotated|Optional|Union|None|List|list)\b/g, "");
+  return !type || /\b(?:str|bytes|dict|Dict|Any|AnyUrl|HttpUrl)\b/.test(text);
+}
+
 // ─── Analyzer ──────────────────────────────────────────────────────────────
 
 class FileAnalyzer {
@@ -380,7 +447,8 @@ class FileAnalyzer {
   /** Return values collected for the function currently being summarized. */
   private readonly returns: Val[][] = [];
   private readonly inlining: string[] = [];
-  private readonly summaries = new Map<string, Val>();
+  private readonly summaries = new Map<string, Frame & { result: Val }>();
+  private readonly frames: Frame[] = [];
   /** `url = urlparse(bar)` → aliases.get("url") = {"bar"}: a guard on url also validates bar. */
   private readonly aliases = new Map<string, Set<string>>();
 
@@ -564,18 +632,33 @@ class FileAnalyzer {
   summarize(defs: Node[], argVals: Val[], callerSuppressed: boolean): Val | undefined {
     const stack = this.project?.inlining ?? this.inlining;
     if (stack.length >= (this.project ? 3 : 2)) return undefined;
+    const frames = this.project?.frames ?? this.frames;
     const def = defs.find((d) => this.paramNodes(d).length === argVals.length) ?? defs[0]!;
     const key = `${this.relPath}:${def.startIndex}`;
-    if (stack.includes(key)) return undefined;
-    const sig = `${key}|${argVals.map((v) => `${+v.tainted}${+v.dynamic}${(v.clean ?? []).join("+")}${v.num ?? ""}`).join(",")}`;
+    for (const f of frames) f.calls.add(key);
+    const at = stack.indexOf(key);
+    if (at >= 0) {
+      // Everything above that call got a shortened answer, valid for this call chain only.
+      for (const f of frames.slice(at + 1)) f.chainOnly = true;
+      return undefined;
+    }
+    const sig = `${key}|${argVals.map((v) => `${+v.tainted}${+v.dynamic}${(v.clean ?? []).join("+")}${v.num ?? ""}${v.hostFixed ? "h" : ""}`).join(",")}`;
     // Request input flowing in: analyze the callee for real so its sinks are reported.
     const reporting = !callerSuppressed && this.suppress === 0 && argVals.some((v) => v.tainted);
     // The result depends on the call chain (depth limit, recursion guard), and a
     // silent run reports nothing: reuse only what was computed in the same situation,
     // or findings would depend on the order files are analyzed in.
-    const memo = `${reporting ? "report" : "silent"}|${stack.join(">")}|${sig}`;
-    const cached = this.summaries.get(memo);
-    if (cached) return cached;
+    const mode = `${reporting ? "report" : "silent"}|${sig}`;
+    const memo = `${stack.join(">")}|${mode}`;
+    // From another call chain of the same length, the answer is the same unless a
+    // function of this chain is called again on the way (recursion guard).
+    const shared = this.summaries.get(`${stack.length}|${mode}`);
+    const cached = shared && !stack.some((k) => shared.calls.has(k)) ? shared : this.summaries.get(memo);
+    if (cached) {
+      for (const f of frames) for (const k of cached.calls) f.calls.add(k);
+      if (cached.chainOnly) for (const f of frames.slice(1)) f.chainOnly = true;
+      return cached.result;
+    }
 
     const env: Env = new Map();
     this.paramNodes(def).forEach((p, i) => {
@@ -586,6 +669,8 @@ class FileAnalyzer {
     let result: Val;
     if (!reporting) this.suppress++;
     stack.push(key);
+    const frame: Frame = { calls: new Set(), chainOnly: false };
+    frames.push(frame);
     this.returns.push([]);
     try {
       if (body && body.type !== "statement_block" && body.type !== "block" && body.type !== "constructor_body") {
@@ -597,10 +682,11 @@ class FileAnalyzer {
       }
     } finally {
       this.returns.pop();
+      frames.pop();
       stack.pop();
       if (!reporting) this.suppress--;
     }
-    this.summaries.set(memo, result);
+    this.summaries.set(frame.chainOnly ? memo : `${stack.length}|${mode}`, { ...frame, result });
     return result;
   }
 
@@ -917,7 +1003,7 @@ class FileAnalyzer {
           parts.push(CONST(c.text));
         }
       }
-      return join(parts);
+      return concat(parts);
     }
     const num = this.constNum(n, env);
     if (num !== undefined) return { ...SAFE, num };
@@ -942,7 +1028,7 @@ class FileAnalyzer {
     if (n.type === "binary_expression" || n.type === "binary_operator") {
       const op = n.childForFieldName("operator")?.text;
       if (op === "+" || op === "%") {
-        return join([
+        return concat([
           this.evaluate(n.childForFieldName("left"), env),
           this.evaluate(n.childForFieldName("right"), env),
         ]);
@@ -978,6 +1064,7 @@ class FileAnalyzer {
         literal: "",
         ...(all.src ? { src: all.src } : {}),
         ...(all.clean ? { clean: all.clean } : {}),
+        ...(sameUrl(call, [recv, ...argVals]) ? { hostFixed: true } : {}),
       };
     }
 
@@ -988,14 +1075,20 @@ class FileAnalyzer {
       return this.evaluate(kids[0]!, env);
     }
     const v = join(kids.map((c) => this.evaluate(c, env)));
-    return { ...v, dynamic: true, literal: MEMBER_TYPES.has(n.type) ? "" : v.literal };
+    const hostFixed = MEMBER_TYPES.has(n.type) && /\.href$/.test(n.text) && this.evaluate(kids[0]!, env).hostFixed;
+    return { ...v, dynamic: true, literal: MEMBER_TYPES.has(n.type) ? "" : v.literal, ...(hostFixed ? { hostFixed } : {}) };
   }
 
   private report(spec: SinkSpec, at: Node, val: Val | null, extraNote?: string): void {
+    // A test calling the code with made-up requests is not request input.
+    if (val?.src?.file && isTestPath(val.src.file) && !isTestPath(this.relPath)) return;
     const line = at.startPosition.row + 1;
     let score: number;
     let note: string;
-    if (val?.tainted) {
+    if (val?.tainted && val.hostFixed && HOST_CWES.has(spec.cwe)) {
+      score = 72;
+      note = `Request input${val.src ? ` from line ${val.src.line} (\`${val.src.text}\`)` : ""} is part of this URL, after a host it does not choose — check that it cannot change the path.`;
+    } else if (val?.tainted) {
       score = 92;
       note = val.src
         ? `Request input from ${val.src.file && val.src.file !== this.relPath ? `${val.src.file} ` : ""}line ${val.src.line} (\`${val.src.text}\`) reaches this call.`
@@ -1025,6 +1118,7 @@ class FileAnalyzer {
   /** Does `val` satisfy the sink's trigger condition? */
   private triggers(spec: SinkSpec, val: Val): boolean {
     if (val.clean?.includes(spec.cwe)) return false;
+    if (val.hostFixed && val.clean?.includes(URL_PART) && HOST_CWES.has(spec.cwe)) return false;
     if (spec.safePrefix && val.prefix && spec.safePrefix.test(val.prefix)) return false;
     if (val.tainted) return true;
     if (spec.when === "tainted") return false;
@@ -1062,12 +1156,16 @@ class FileAnalyzer {
         } else {
           picked = call.args;
         }
+        // Python: `RedirectResponse(url=…)`, `requests.get(url=…)`.
+        const named = spec.keyword && picked.length === 0 ? call.options.get(spec.keyword) : undefined;
+        if (named) picked = [named];
 
         if (spec.when === "always" && picked.length === 0) {
           this.report(spec, n, null);
           continue;
         }
-        const vals = picked.map((a) => this.evaluate(a, env));
+        // A callback's body is not the value passed: `setTimeout(() => send(req.path), 10)`.
+        const vals = picked.filter((a) => !SCOPES[this.fam].has(a.type)).map((a) => this.evaluate(a, env));
         const best =
           vals.find((v) => v.tainted && this.triggers(spec, v)) ?? vals.find((v) => this.triggers(spec, v));
         if (best && this.triggers(spec, best)) {
@@ -1114,6 +1212,7 @@ class FileAnalyzer {
         if (spec.kind !== "return") continue;
         const expr = n.namedChildren[0] ?? null;
         if (expr && (/^(?:dictionary|list|dictionary_comprehension|list_comprehension)$/.test(expr.type) || /^(?:jsonify|json\.dumps|JSONResponse|Response\.json)\s*\(/.test(expr.text))) continue;
+        if (this.returnsJson(n)) continue;
         const val = this.evaluate(expr, env);
         if (!val.tainted || val.clean?.includes(spec.cwe)) continue;
         if (!spec.literalRe || spec.literalRe.test(val.literal) || this.inRouteHandler(n)) this.report(spec, n, val);
@@ -1121,12 +1220,20 @@ class FileAnalyzer {
     }
   }
 
+  /** FastAPI sends what a handler returns as JSON, unless the route says otherwise. */
+  private returnsJson(n: Node): boolean {
+    if (this.fam !== "py" || !/^\s*(?:from|import)\s+fastapi\b/m.test(this.source) || !this.inRouteHandler(n)) return false;
+    for (let p = n.parent; p; p = p.parent) {
+      if (p.type === "function_definition") return !/HTMLResponse/.test(p.parent!.text.slice(0, p.startIndex - p.parent!.startIndex));
+    }
+    return false;
+  }
+
   /** Inside a web route handler (`@app.route`, `@bp.get`, `@router.post`, …)? */
   private inRouteHandler(n: Node): boolean {
     for (let p = n.parent; p; p = p.parent) {
       if (p.type === "function_definition") {
-        const deco = p.parent?.type === "decorated_definition" ? p.parent : null;
-        return !!deco && /@\s*[\w.]+\.(?:route|get|post|put|patch|delete|api_route)\s*\(/.test(deco.text.slice(0, 400));
+        return isRouteHandler(p);
       }
     }
     return false;
@@ -1195,6 +1302,8 @@ class FileAnalyzer {
     this.lines.forEach((text, i) => {
       for (const f of SECRET_FORMATS) {
         if (!f.re.test(text)) continue;
+        // The marker alone is a parser, a check or an error message. A key has a body.
+        if (f.id === "private-key" && !/[A-Za-z0-9+/=]{30,}/.test(this.lines.slice(i, i + 4).join("\n").split(f.re)[1] ?? "")) continue;
         this.addHit({
           cwe: "CWE-798",
           ruleId: `cwe-798/${f.id}`,
@@ -1214,9 +1323,10 @@ class FileAnalyzer {
       scope.childForFieldName("parameters") ?? scope.childForFieldName("parameter") ?? null;
     if (!params) return;
     const list = params.namedChildren.filter((p): p is Node => !!p && p.type !== "comment");
+    const route = this.fam === "py" && isRouteHandler(scope);
     for (const [i, p] of list.entries()) {
-      const tainted = this.fam === "java" && JAVA_TAINTED_PARAM_ANNOTATIONS.test(p.text);
-      const nameNode = p.childForFieldName("name") ?? p.childForFieldName("pattern") ?? p;
+      const tainted = this.fam === "java" ? JAVA_TAINTED_PARAM_ANNOTATIONS.test(p.text) : route && isRequestParam(p);
+      const nameNode = p.childForFieldName("name") ?? p.childForFieldName("pattern") ?? (this.fam === "py" && p.type === "typed_parameter" ? p.namedChildren[0] : null) ?? p;
       // Express-style `({ query, params, body }, res) => …`: destructured request fields.
       if (this.fam === "js" && i === 0 && list.length >= 2 && nameNode.type === "object_pattern") {
         for (const name of patternNames(nameNode)) {
@@ -1293,7 +1403,9 @@ class FileAnalyzer {
     const written = join(call.args.map((a) => this.evaluate(a, env)));
     if (!written.dynamic && !written.tainted) return;
     const cur = env.get(key) ?? SAFE;
-    env.set(key, { ...join([cur, written]), literal: cur.literal + written.literal });
+    // Text inside an appended record is not text of the list: `messages.append({"content": "<b>"})`.
+    const text = call.args.some((a) => /^(?:dictionary|object)$/.test(a.type)) ? "" : written.literal;
+    env.set(key, { ...join([cur, written]), literal: cur.literal + text });
   }
 
   private visitIf(n: Node, env: Env): void {
@@ -1314,6 +1426,7 @@ class FileAnalyzer {
     }
     const e1: Env = new Map(env);
     const e2: Env = new Map(env);
+    this.applyEquality(cond, e1);
     if (cons) this.visit(cons, e1);
     for (const a of alts) this.visit(a, e2);
 
@@ -1344,6 +1457,33 @@ class FileAnalyzer {
     }
     if (/block|statement_block/.test(last.type)) return this.alwaysExits(last);
     return false;
+  }
+
+  /** Inside `if (next === allowed)`, `next` is a value the application already had. */
+  private applyEquality(cond: Node | null, env: Env): void {
+    if (!cond) return;
+    if (cond.type === "parenthesized_expression") return this.applyEquality(cond.namedChildren[0] ?? null, env);
+    let sides: Array<Node | null>;
+    let op: string | undefined;
+    if (cond.type === "comparison_operator") {
+      if (cond.namedChildren.length !== 2) return;
+      op = cond.child(1)?.text;
+      sides = [cond.namedChildren[0] ?? null, cond.namedChildren[1] ?? null];
+    } else if (cond.type === "binary_expression" || cond.type === "boolean_operator") {
+      op = cond.childForFieldName("operator")?.text;
+      sides = [cond.childForFieldName("left"), cond.childForFieldName("right")];
+    } else return;
+    if (op === "&&" || op === "and") {
+      for (const s of sides) this.applyEquality(s, env);
+      return;
+    }
+    if (op !== "==" && op !== "===") return;
+    for (const [x, y] of [sides, [...sides].reverse()]) {
+      const name = x && identifierName(x);
+      if (!name || !env.get(name)?.tainted) continue;
+      const other = this.evaluate(y ?? null, env);
+      if (!other.tainted) env.set(name, other);
+    }
   }
 
   /** Mark variables checked by a validating guard as clean for the CWEs the check covers. */
@@ -1421,7 +1561,7 @@ class FileAnalyzer {
         const val = this.evaluate(valueNode, env);
         if (valueNode) this.checkSqlConstruct(valueNode, val);
         for (const name of patternNames(t)) {
-          env.set(name, b.augmented ? join([env.get(name) ?? UNKNOWN, val]) : val);
+          env.set(name, b.augmented ? concat([env.get(name) ?? UNKNOWN, val]) : val);
           if (valueNode && (val.tainted || val.dynamic)) {
             const ids = new Set<string>();
             const collect = (x: Node) => {
@@ -1477,7 +1617,10 @@ export class Project {
   readonly analyzers = new Map<string, FileAnalyzer>();
   /** Shared recursion guard for cross-file summaries. */
   readonly inlining: string[] = [];
+  readonly frames: Frame[] = [];
   private readonly javaClasses = new Map<string, FileAnalyzer>();
+  /** Go: the files of each package folder, without tests. */
+  private readonly goPackages = new Map<string, FileAnalyzer[]>();
   private goModule = "";
 
   constructor(private readonly cwes: Set<string>) {}
@@ -1491,6 +1634,12 @@ export class Project {
     a.indexImports(root);
     a.indexFunctions(root);
     this.analyzers.set(relPath, a);
+    if (a.family === "go" && !relPath.endsWith("_test.go")) {
+      const dir = path.posix.dirname(relPath);
+      const files = this.goPackages.get(dir);
+      if (files) files.push(a);
+      else this.goPackages.set(dir, [a]);
+    }
     for (const c of a.classes) if (!this.javaClasses.has(c)) this.javaClasses.set(c, a);
     return a;
   }
@@ -1534,8 +1683,7 @@ export class Project {
   }
 
   private goPackageFns(dir: string, name: string): { target: FileAnalyzer; defs: Node[] } | undefined {
-    for (const [rel, a] of this.analyzers) {
-      if (a.family !== "go" || path.posix.dirname(rel) !== dir || rel.endsWith("_test.go")) continue;
+    for (const a of this.goPackages.get(dir) ?? []) {
       const defs = a.functionsNamed(name);
       if (defs?.length) return { target: a, defs };
     }
@@ -1589,55 +1737,59 @@ export class Project {
   }
 }
 
+/** Syntax trees by language and source, to analyze two versions of a project without parsing equal files twice. */
+export type TreeCache = Map<string, Node>;
+
 /** Parse + analyze many files together (cross-file summaries). Returns hits by relPath. */
 export async function analyzeProject(
   files: Array<{ relPath: string; lang: LangId; source: string }>,
   cwes: Set<string>,
-  opts: { goModule?: string } = {},
+  opts: { goModule?: string; trees?: TreeCache } = {},
 ): Promise<{ hits: Map<string, EngineHit[]>; failed: string[] }> {
   const project = new Project(cwes);
   if (opts.goModule) project.setGoModule(opts.goModule);
-  const trees: Array<{ tree: Tree; parser: Parser }> = [];
   const roots = new Map<string, Node>();
   const failed: string[] = [];
-  try {
-    for (const f of files) {
-      try {
+  for (const f of files) {
+    try {
+      const key = `${f.lang}\0${f.source}`;
+      let root = opts.trees?.get(key);
+      if (!root) {
         const parser = await parserFor(f.lang);
         const tree = parser.parse(f.source);
-        if (!tree) {
+        try {
+          if (tree) root = copyTree(tree, f.source);
+        } finally {
+          tree?.delete();
           parser.delete();
+        }
+        if (!root) {
           failed.push(f.relPath);
           continue;
         }
-        trees.push({ tree, parser });
-        roots.set(f.relPath, tree.rootNode);
-        project.add(f.relPath, f.lang, f.source, tree.rootNode);
-      } catch {
-        failed.push(f.relPath);
+        opts.trees?.set(key, root);
       }
-    }
-    for (const [rel, a] of project.analyzers) {
-      try {
-        a.visit(roots.get(rel)!, new Map());
-        a.scanSecretFormats();
-        a.scanXxeFlags();
-      } catch {
-        failed.push(rel);
-      }
-    }
-    const hits = new Map<string, EngineHit[]>();
-    for (const [rel, a] of project.analyzers) {
-      const h = dedupe(a.hits);
-      if (h.length) hits.set(rel, h);
-    }
-    return { hits, failed };
-  } finally {
-    for (const { tree, parser } of trees) {
-      tree.delete();
-      parser.delete();
+      roots.set(f.relPath, root);
+      project.add(f.relPath, f.lang, f.source, root);
+    } catch {
+      failed.push(f.relPath);
     }
   }
+  for (const [rel, a] of project.analyzers) {
+    try {
+      a.visit(roots.get(rel)!, new Map());
+      a.scanSecretFormats();
+      a.scanXxeFlags();
+    } catch {
+      failed.push(rel);
+    }
+  }
+  const hits = new Map<string, EngineHit[]>();
+  for (const [rel, a] of project.analyzers) {
+    const h = dedupe(a.hits);
+    if (h.length) hits.set(rel, h);
+  }
+  return { hits, failed };
 }
 
 /** Analyze one source file on its own (no cross-file context). */

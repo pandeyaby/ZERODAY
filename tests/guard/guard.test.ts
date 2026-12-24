@@ -114,8 +114,25 @@ describe("guard: only what the change introduces", () => {
     const r = await guard({ repo: dir });
     assert.equal(r.ok, true);
     assert.equal(r.findings.length, 2);
+    assert.equal(r.inTests, 0);
     const strict = await guard({ repo: dir, strict: true });
     assert.deepEqual(strict.findings.filter((f) => f.blocking).map((f) => f.file), ["lib/q.js"]);
+  });
+});
+
+describe("guard: weaker findings in tests", () => {
+  const files = {
+    "tests/db.test.js": `function q(id) { return db.query("SELECT * FROM t WHERE id = " + id); }\n`,
+    "tests/aws.test.js": `const id = "AKIA${"ABCDEFGH23456789"}";\n`,
+  };
+  it("are counted, not listed; a real key is listed; --strict lists all and blocks on neither", async () => {
+    const dir = repo({ "a.js": "module.exports = 1;\n" });
+    write(dir, files);
+    const r = await guard({ repo: dir });
+    assert.deepEqual([r.ok, r.inTests, r.findings.map((f) => f.file)], [true, 1, ["tests/aws.test.js"]]);
+    assert.match(toText(r), /1 weaker finding in tests or vendored code not listed \(--strict\)/);
+    const strict = await guard({ repo: dir, strict: true });
+    assert.deepEqual([strict.ok, strict.inTests, strict.findings.length], [true, 0, 2]);
   });
 });
 

@@ -28,10 +28,17 @@ are never changed; it prints what to add instead. Commit the CI file, then
 - **Existing findings never block.** There is no baseline file to keep.
 - **Linked files are read too**, so a change that sends request input to an
   unchanged file is found. Files the change cannot affect are left out, which
-  keeps the hook fast: about a second for a one-file change in a 5,000-file tree.
+  keeps the hook fast: about a second for a one-file change in most repositories.
+  Where thousands of files import each other it takes longer (Hugging Face
+  Transformers, 2,700 files: 45 seconds, 0.7 GB).
 - **Blocking:** request input traced to a dangerous call (the *high confidence*
   point in [`benchmark.md`](./benchmark.md)). Weaker findings, and findings in
-  tests, are warnings. `--strict` blocks on the weaker ones too.
+  tests, are warnings. Weaker ones in test and vendored files are only counted.
+  `--strict` lists those too, and blocks on every weaker one outside them.
+- **What to expect:** on 150 real projects it caught about one in eight known
+  vulnerabilities and blocked about one ordinary commit in a hundred
+  ([measured](./guard-benchmark.md)). Start with the check not required if a
+  wrong stop would hurt.
 - **Not checked is said out loud.** Changed files in languages without rules,
   oversized files and files that failed to parse are listed, and the result says
   `PARTIAL`. `--fail-on-partial` turns that into a failure.
@@ -48,6 +55,47 @@ pull request summary lists it:
 ```js
 // zeroday-ignore CWE-89: table name comes from a fixed list
 ```
+
+## Add Antares as a second reviewer
+
+The rules follow request input to dangerous calls. They cannot see what is
+*missing*, such as a permission check. `--antares` also asks
+[Antares-1B](https://cisco-foundation-ai.github.io/antares/) about that:
+
+```bash
+zeroday antares up                  # Antares on your own GPU account; deletes itself
+zeroday guard --antares             # your uncommitted changes
+zeroday antares down
+```
+
+- It reads the changed files and the files linked to them, not the whole repository.
+- It is asked about missing authorization (CWE-862), broken authentication
+  (CWE-287), ReDoS (CWE-1333) and prototype pollution (CWE-1321), where it finds
+  more than rules do ([measured](./antares-benchmark.md)). `--antares-cwe` changes that.
+- **What to expect:** it pointed to the right weakness and file in 22 of 47 real
+  vulnerabilities, and suggested something on one in three ordinary changes
+  ([measured](./guard-benchmark.md#what-antares-1b-adds)).
+- **It suggests and never blocks.** A suggestion may be wrong, and may concern
+  code that was there before the change.
+- If it cannot run, the result says `PARTIAL`. The rules' answer still counts.
+
+In CI, run Antares where your runners can reach it and give the job three
+settings. Pull requests from forks get no secrets, so they are checked by the
+rules alone:
+
+```yaml
+      - name: Check the change, with Antares
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          ANTARES_ENDPOINT: ${{ vars.ANTARES_ENDPOINT }}              # https://antares.example.com/v1
+          ZERODAY_ENDPOINT_API_KEY: ${{ secrets.ANTARES_API_KEY }}
+        run: |
+          pipx install cisco-antares-cli
+          cd / && npx --yes zeroday-cli@<version> guard --since "$BASE" --repo "$GITHUB_WORKSPACE" \
+            ${ANTARES_ENDPOINT:+--antares --remote-inference}
+```
+
+`--remote-inference` confirms that the code Antares reads is sent to that endpoint.
 
 ## Any other CI
 
@@ -89,7 +137,7 @@ the current folder, so a change could otherwise replace the scanner.
   [`benchmark.md`](./benchmark.md).
 - It does not check dependencies for published CVEs. Use Dependabot or
   OSV-Scanner for that, and `zeroday locate --cve …` to see where one matters.
-- Antares is not used here: it needs a GPU endpoint. Run `zeroday scan`
-  on a schedule for model-assisted review.
+- Antares is off unless you ask for it: it needs a GPU endpoint. Run
+  `zeroday scan` on a schedule for a review of the whole repository.
 - A developer can skip the local hook (`--no-verify`). The required CI check is
   the control.

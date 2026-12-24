@@ -51,7 +51,7 @@ documented in [`github-action.md`](./github-action.md) follow the same rules.
 it did not help in the [benchmark](./antares-benchmark.md)), `antares doctor`,
 and every other command can change or be removed in any minor release. In
 `zeroday --help`, `plan`, `export`, `upload-sarif`, `draft-fix` and `play` are
-listed under **More commands (experimental)**, with the new `guard` and `connect`; the specialist commands
+listed under **More commands (experimental)**, with the new `guard` (including `--antares`) and `connect`; the specialist commands
 (`factory`, `inventory`, `paired-probe`, `prove-doors`, `gpu-evidence`,
 `sweep`, …) are listed by `zeroday labs`. The Desk web UI and its HTTP API are
 experimental too.

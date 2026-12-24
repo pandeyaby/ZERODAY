@@ -6,6 +6,7 @@
 | [connect.md](./connect.md) | Check every commit and pull request — git hook, GitHub, GitLab, VS Code, any CI |
 | [github-action.md](./github-action.md) | Use the Action from any repository — PR gate, baseline, advisory workflow |
 | [benchmark.md](./benchmark.md) | Measured accuracy (OWASP Benchmark Java / Python, corpus) and how to reproduce |
+| [guard-benchmark.md](./guard-benchmark.md) | `guard` on 150 real vulnerabilities and 1,130 ordinary commits, next to Semgrep CE |
 | [stability.md](./stability.md) | Stable commands, output files and exit codes |
 | [desk-security.md](./desk-security.md) | Desk web UI security model, remote-access token, 1.0 review findings |
 | [trust.md](./trust.md) | Trust & reproducibility (Prove doors, DIPTYCH, live Antares in depth) — moved out of the README |

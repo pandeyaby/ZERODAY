@@ -18,11 +18,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { createSnapshot, destroySnapshot } from "./snapshot";
 import { runRulesLocalization, RULES_SUPPORTED_CWES, type RulesShared } from "./rules/index";
-import { discoverLiveEndpoint } from "./discover";
-import { assertLiveEndpointHealthy, resolveLocateMode } from "./live-guard";
-import { normalizeCompletionsEndpoint } from "./completions";
-import { antaresCliEnv } from "./endpoint-auth";
-import { adaptAntaresReport, detectAntaresCli } from "./live";
+import { connectAntares, sweepAntares } from "./antares-sweep";
 import { toSarif } from "./sarif";
 import { EvidenceVault } from "../evidence/vault";
 import { isLowPriorityPath } from "./test-paths";
@@ -172,24 +168,8 @@ export async function scanRepo(opts: ScanOptions): Promise<ScanArtifacts> {
     let skipped: string | undefined;
     if (mode !== "off") {
       try {
-        const cli = detectAntaresCli();
-        if (!cli.binary) throw new Error(`Antares CLI not installed. ${cli.sourceHint}`);
-        let endpoint = opts.endpoint;
-        let model = opts.model;
-        let remoteInference = opts.remoteInference === true;
-        let source = "--endpoint";
-        if (!endpoint) {
-          const d = await discoverLiveEndpoint({ ...(opts.model ? { model: opts.model } : {}) });
-          endpoint = d.endpoint;
-          model = model ?? d.model;
-          remoteInference = remoteInference || d.remoteInference === true;
-          source = d.detail;
-        }
-        model = model ?? "fdtn-ai/antares-1b";
-        resolveLocateMode({ live: true, endpoint, remoteInference });
-        await assertLiveEndpointHealthy({ endpoint: normalizeCompletionsEndpoint(endpoint) });
-
-        antaresCwes = opts.cwes?.length ? opts.cwes : antaresPlan(cli.binary, snap.snapshotPath, opts.maxCwes ?? 8);
+        const antares = await connectAntares(opts);
+        antaresCwes = opts.cwes?.length ? opts.cwes : antaresPlan(antares.binary, snap.snapshotPath, opts.maxCwes ?? 8);
         if (!antaresCwes.length) throw new Error("antares plan selected no CWEs for this repository");
         const query = opts.context === true ? scanContext(rulesByCwe, antaresCwes) : "";
         // One sweep by default: over 3 passes on the real-advisory benchmark,
@@ -202,52 +182,22 @@ export async function scanRepo(opts: ScanOptions): Promise<ScanArtifacts> {
         let incomplete: string | null = null;
         for (let i = 1; i <= samples; i++) {
           const rawDir = samples === 1 ? path.join(outputDir, "antares-raw") : path.join(outputDir, "antares-raw", `run-${i}`);
-          const args = [
-            "sweep",
-            snap.snapshotPath,
-            "--cwe",
-            antaresCwes.join(","),
-            "--endpoint",
-            normalizeCompletionsEndpoint(endpoint),
-            "--model",
-            model,
-            "--output",
-            rawDir,
-            "--report-format",
-            "json",
-            "--no-tui",
-            "--workers",
-            String(opts.workers ?? 8),
-            ...(opts.toolBudget ? ["--tool-budget", String(opts.toolBudget)] : []),
-            ...(query ? ["--query", query] : []),
-          ];
-          const run = spawnSync(cli.binary, args, {
-            encoding: "utf8",
-            env: antaresCliEnv(endpoint, { ANTARES_MODEL: model }),
-            timeout: 60 * 60 * 1000,
-            maxBuffer: 64 * 1024 * 1024,
-          });
-          const reportPath = path.join(rawDir, "report.json");
-          if (!fs.existsSync(reportPath)) {
-            throw new Error(`antares sweep produced no report.json (exit ${run.status}): ${`${run.stderr}\n${run.stdout}`.trim().slice(0, 1200)}`);
-          }
-          const raw = JSON.parse(fs.readFileSync(reportPath, "utf8")) as Record<string, unknown>;
-          const adapted = adaptAntaresReport(raw, {
-            advisory: { kind: "cwe", id: antaresCwes[0]!, cweId: antaresCwes[0]! },
+          const r = sweepAntares(antares, {
+            tree: snap.snapshotPath,
             repo,
-            snapshotPath: snap.snapshotPath,
             outputDir: rawDir,
-            endpoint,
-            model,
+            cwes: antaresCwes,
+            workers: opts.workers,
+            toolBudget: opts.toolBudget,
+            query,
           });
-          perRun.push(adapted.rankedFiles);
-          const s = (raw.summary ?? {}) as Record<string, unknown>;
-          if (typeof s.tool_call_count === "number") {
-            toolCalls += s.tool_call_count;
+          perRun.push(r.files);
+          if (r.toolCalls !== null) {
+            toolCalls += r.toolCalls;
             anyCounts = true;
           }
-          if (typeof s.failed_tool_calls === "number") failed += s.failed_tool_calls;
-          if (typeof s.incomplete_reason === "string") incomplete = s.incomplete_reason;
+          failed += r.failedToolCalls ?? 0;
+          if (r.incomplete) incomplete = r.incomplete;
         }
         // One entry per file: CWEs from every run, votes = runs that flagged it.
         const byFile = new Map<string, { file: RankedFile; votes: number; cwes: Set<string> }>();
@@ -265,9 +215,9 @@ export async function scanRepo(opts: ScanOptions): Promise<ScanArtifacts> {
         antaresVotes = new Map([...byFile].map(([p, e]) => [p, e.votes]));
         antaresFiles = [...byFile.values()].map((e) => ({ ...e.file, cweIds: [...e.cwes].sort() }));
         antaresInfo = {
-          endpoint: endpoint.replace(/\/completions$/, ""),
-          model,
-          source,
+          endpoint: antares.endpoint.replace(/\/completions$/, ""),
+          model: antares.model,
+          source: antares.source,
           seconds: Math.round((Date.now() - t0) / 1000),
           toolCalls: anyCounts ? toolCalls : null,
           failedToolCalls: anyCounts ? failed : null,

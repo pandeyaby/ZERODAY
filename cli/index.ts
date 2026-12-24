@@ -975,10 +975,15 @@ program
   .option("--staged", "Check what is staged for commit (pre-commit hook)")
   .option("--since <ref>", "Check everything since the merge base with this ref (CI: the target branch)")
   .option("--strict", "Also fail on medium-confidence findings", false)
+  .option("--antares", "Also ask Antares to review the change for weaknesses the rules cannot see (needs an endpoint, see `antares up`). Suggests, never blocks", false)
+  .option("--antares-cwe <ids>", "With --antares: CWEs to ask about (comma-separated)")
+  .option("--endpoint <url>", "With --antares: completions endpoint (default: discovered)")
+  .option("--model <id>", "With --antares: served model id")
+  .option("--remote-inference", "ACK: a non-loopback endpoint receives the changed files and the files linked to them", false)
   .option("--fail-on-partial", "Exit 2 when some changed code could not be checked", false)
   .option("--output <dir>", "Also write guard.json, guard.sarif, guard.md and gl-code-quality-report.json")
   .option("--json", "Print the result JSON", false)
-  .action(async (opts: { repo: string; staged?: boolean; since?: string; strict: boolean; failOnPartial: boolean; output?: string; json: boolean }) => {
+  .action(async (opts: { repo: string; staged?: boolean; since?: string; strict: boolean; antares: boolean; antaresCwe?: string; endpoint?: string; model?: string; remoteInference: boolean; failOnPartial: boolean; output?: string; json: boolean }) => {
     try {
       const { guard } = await import("../src/guard/index");
       const out = await import("../src/guard/output");
@@ -987,6 +992,16 @@ program
         ...(opts.staged ? { staged: true } : {}),
         ...(opts.since !== undefined ? { since: opts.since } : {}),
         strict: opts.strict,
+        ...(opts.antares
+          ? {
+              antares: {
+                ...(opts.antaresCwe ? { cwes: opts.antaresCwe.split(",").map((c) => c.trim().toUpperCase()).filter(Boolean) } : {}),
+                ...(opts.endpoint ? { endpoint: opts.endpoint } : {}),
+                ...(opts.model ? { model: opts.model } : {}),
+                remoteInference: opts.remoteInference,
+              },
+            }
+          : {}),
       });
       if (opts.output) {
         const dir = path.resolve(opts.output);
@@ -999,7 +1014,8 @@ program
       if (opts.json) console.log(JSON.stringify(r, null, 2));
       else console.log(out.toText(r));
       if (process.env.GITHUB_ACTIONS === "true") {
-        if (!opts.json && r.findings.length > 0) console.log(out.toAnnotations(r));
+        const notes = opts.json ? "" : out.toAnnotations(r);
+        if (notes) console.log(notes);
         if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, out.toMarkdown(r));
       }
       if (!r.ok) process.exitCode = 1;
@@ -1085,7 +1101,11 @@ antares
     }
     try {
       const existing = readPodState();
-      if (existing && !existing.deletedAt && (await getRunpodPod(existing.podId)).exists) {
+      const old = existing && !existing.deletedAt ? await getRunpodPod(existing.podId) : null;
+      if (existing && old?.exists && (old.status === "EXITED" || old.status === "ERROR")) {
+        // Stopped at its deadline while this computer was away: nothing to use, only to clean up.
+        await deleteRunpodPod(existing.podId);
+      } else if (existing && old?.exists) {
         console.log(`Antares is already up: ${existing.endpoint} (pod ${existing.podId}, deleted automatically at ${new Date(existing.deadline).toLocaleTimeString()}).`);
         console.log("Stop it with: zeroday antares down");
         return;
@@ -1097,7 +1117,7 @@ antares
       console.log("ZERODAY antares up");
       console.log("──────────────────");
       console.log(`Creates a RunPod Secure Cloud pod on YOUR account: ${gpus[0]}${gpus.length > 1 ? ` (or ${gpus.slice(1).join(" / ")})` : ""}, vLLM serving ${opts.model}.`);
-      console.log(`Typical rate ~$0.50/hr. The pod is deleted automatically after ${maxMinutes} minutes, or now with: zeroday antares down`);
+      console.log(`Usually $0.50/hr (A40) to $1.10/hr (L40S), whichever is free. The pod is deleted automatically after ${maxMinutes} minutes, or now with: zeroday antares down`);
       console.log("Repository content you scan is sent to this pod for inference. Your keys are read from the environment and never saved.");
       if (!opts.yes && !(await confirm("Create it? [y/N] "))) {
         console.log("Cancelled — nothing created.");
@@ -1184,8 +1204,8 @@ antares
       console.log(state ? `Last pod ${state.podId} was deleted at ${state.deletedAt} (${podMinutesAlive(state).toFixed(0)} min, ≈ ${fmtUsd(podCostSoFar(state))}).` : "No pod from `zeroday antares up`.");
       return;
     }
-    const info = await getRunpodPod(state.podId).catch(() => ({ exists: true as boolean, desiredStatus: "unknown" }));
-    console.log(`Pod      : ${state.podId} (${info.exists ? (info as { desiredStatus?: string }).desiredStatus ?? "running" : "gone"})`);
+    const info = await getRunpodPod(state.podId).catch(() => ({ exists: true as boolean, status: "unknown" }));
+    console.log(`Pod      : ${state.podId} (${info.exists ? (info as { status?: string }).status ?? "running" : "gone"})`);
     console.log(`Endpoint : ${state.endpoint}`);
     console.log(`Running  : ${podMinutesAlive(state).toFixed(0)} min · ≈ ${fmtUsd(podCostSoFar(state))} so far`);
     console.log(`Deletes  : ${new Date(state.deadline).toLocaleString()} (watchdog pid ${state.watchdogPid ?? "—"})`);
