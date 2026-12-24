@@ -5,6 +5,12 @@ All notable changes to ZERODAY. The stable surface is defined in
 
 ## Unreleased
 
+### Fixed
+- **Request input is recognized under any parameter name** in JavaScript,
+  TypeScript and Go handlers: `app.get("/", (q, r) => …)` and
+  `func h(w http.ResponseWriter, rq *http.Request)`. Before, only the usual names
+  (`req`, `request`, `ctx`, `r`, `c`) were, and anything else was a warning at most.
+
 ## 1.2.0
 
 **Upgrade if you use `antares up`.** Runpod switched off the API it relied on, so it

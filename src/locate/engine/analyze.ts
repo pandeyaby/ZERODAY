@@ -393,6 +393,15 @@ function sameUrl(call: CallShape, vals: Val[]): boolean {
   return tainted.length === 1 && tainted[0]!.hostFixed === true && /^(?:URL|String|str|URI|URI\.create)$|\.(?:toString|trim|strip|String|toASCIIString)$/.test(call.callee);
 }
 
+/** JavaScript: a function passed to `app.get("/x", …)`, `router.use(…)` or `http.createServer(…)`. */
+function isExpressHandler(fn: Node): boolean {
+  const args = fn.parent;
+  const callee = args?.type === "arguments" ? (args.parent?.childForFieldName("function")?.text ?? "") : "";
+  if (/(?:^|\.)createServer$/.test(callee)) return true;
+  if (!/\.(?:get|post|put|patch|delete|all|use|head|options)$/.test(callee)) return false;
+  return /^["'`][/*]/.test(args!.namedChildren[0]?.text ?? "") || /^(?:app|router|server|api)\.\w+$/i.test(callee);
+}
+
 /** Python: a function registered for a URL (`@app.get("/x")`, `@bp.route("/x")`). */
 function isRouteHandler(def: Node): boolean {
   if (def.parent?.type !== "decorated_definition") return false;
@@ -947,6 +956,28 @@ class FileAnalyzer {
     }
   }
 
+  /** `app.get("/", (q, r) => q.query.id)`: the request under a name of the author's choosing. */
+  private isRenamedRequest(n: Node, text: string): boolean {
+    if (this.fam !== "js" && this.fam !== "go") return false;
+    const m = /^([A-Za-z_$][\w$]*)(\.[^]*)$/.exec(text);
+    if (!m) return false;
+    const [, name, rest] = m as unknown as [string, string, string];
+    const kinds = (this.fam === "js" ? ["req"] : ["r", "c"]).filter((usual) => SOURCES[this.fam].test(usual + rest));
+    if (kinds.length === 0) return false;
+    // The nearest function with a parameter of that name decides.
+    for (let fn = n.parent; fn; fn = fn.parent) {
+      if (!SCOPES[this.fam].has(fn.type)) continue;
+      const list = fn.childForFieldName("parameters")?.namedChildren.filter((p) => p.type !== "comment") ?? [];
+      const at = list.findIndex((p) => patternNames(this.fam === "go" ? p : (p.childForFieldName("pattern") ?? p)).includes(name));
+      if (at < 0) continue;
+      const type = list[at]!.childForFieldName("type")?.text ?? "";
+      if (this.fam === "go") return kinds.some((k) => (k === "r" ? /^\*http\.Request$/ : /^(?:\*gin\.Context|echo\.Context|\*fiber\.Ctx)$/).test(type));
+      if (/\b(?:Request|IncomingMessage|NextApiRequest|NextRequest|FastifyRequest)\b/.test(type)) return true;
+      return at === (list.length === 4 ? 1 : 0) && list.length >= 2 && isExpressHandler(fn);
+    }
+    return false;
+  }
+
   isSource(n: Node): { line: number; text: string } | null {
     let text: string | null = null;
     if (MEMBER_TYPES.has(n.type)) text = n.text;
@@ -955,7 +986,7 @@ class FileAnalyzer {
     if (!text || text.length > 300) return null;
     const re = SOURCES[this.fam];
     const probe = this.fam === "js" ? text.replace(/^new\s+/, "") : text;
-    if (!re.test(probe)) return null;
+    if (!re.test(probe) && !this.isRenamedRequest(n, probe)) return null;
     return { line: n.startPosition.row + 1, text: text.slice(0, 80) };
   }
 
