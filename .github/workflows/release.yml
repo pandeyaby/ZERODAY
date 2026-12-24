@@ -3,7 +3,7 @@
 #   - Docker image → ghcr.io/<owner>/zeroday:<version> + :latest (GITHUB_TOKEN),
 #     with BuildKit SBOM + provenance, a keyless cosign signature and a GitHub
 #     build-provenance attestation
-#   - npm package zeroday-cli (only when the NPM_TOKEN secret is set; with provenance)
+#   - npm package zeroday-cli (npm trusted publishing: no token; with provenance)
 #   - pre-release versions (X.Y.Z-rc.N): no :latest image, npm dist-tag "next",
 #     GitHub release marked pre-release
 #   - GitHub release: npm tarball, CycloneDX SBOM, SHA256SUMS, each attested
@@ -129,9 +129,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"
-          registry-url: https://registry.npmjs.org
 
-      # TypeScript, to compile the CLI. No install scripts next to the publish token.
+      # TypeScript, to compile the CLI. No install scripts next to the publish identity.
       - run: npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Compile + pack CLI package
@@ -168,15 +167,19 @@ jobs:
         with:
           subject-checksums: dist/SHA256SUMS
 
+      # Trusted publishing needs npm 11.5.1 or later; Node 22 has npm 10.
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+
+      # npm accepts this workflow file of this repository as the publisher (set on npmjs.com:
+      # package settings, Trusted Publisher, "npm publish" allowed). There is no token to
+      # leak or expire. A fork cannot publish, so it skips this.
       - name: Publish to npm
+        if: github.repository == 'pandeyaby/ZERODAY'
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           PRERELEASE: ${{ needs.verify.outputs.prerelease }}
         run: |
-          if [ -z "${NODE_AUTH_TOKEN}" ]; then
-            echo "::notice::NPM_TOKEN not set — skipping npm publish (tarball still attached to the release)."
-            exit 0
-          fi
           tag=latest; [ "${PRERELEASE}" = "true" ] && tag=next
           cd dist/npm && npm publish --provenance --access public --tag "$tag"
 
