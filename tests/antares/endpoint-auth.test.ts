@@ -54,6 +54,39 @@ describe("antares up: the pod's vLLM requires an API key", () => {
     assert.notEqual(second.apiKey, state.apiKey, "a new key per pod");
   });
 
+  it("a create request that gets no answer leaves no pod behind, and says why it failed", async () => {
+    const env = { RUNPOD_API_KEY: "rp-key", HF_TOKEN: "hf" } as unknown as NodeJS.ProcessEnv;
+    const attempt = async (arrived: boolean, listing = true) => {
+      let name = "";
+      const deleted: string[] = [];
+      globalThis.fetch = (async (url: unknown, init?: RequestInit) => {
+        const drop = () => Object.assign(new TypeError("fetch failed"), { cause: { code: "ECONNRESET" } });
+        if (init?.method === "POST") {
+          name = JSON.parse(String(init.body)).name;
+          throw drop();
+        }
+        if (init?.method === "DELETE") {
+          deleted.push(String(url).split("/").pop()!);
+          return new Response(null, { status: 204 });
+        }
+        if (!listing) throw drop();
+        if (String(url).endsWith("/pods")) return new Response(JSON.stringify([{ id: "other", name: "mine" }, ...(arrived ? [{ id: "lost", name }] : [])]));
+        return new Response("", { status: 404 });
+      }) as typeof fetch;
+      const message = await createPod({ env }).then(() => assert.fail("created"), (e: Error) => e.message);
+      assert.match(message, /ECONNRESET/);
+      assert.ok(!message.includes("rp-key"));
+      return { message, deleted };
+    };
+    const lost = await attempt(true);
+    assert.deepEqual(lost.deleted, ["lost"]);
+    assert.match(lost.message, /it is deleted/);
+    const none = await attempt(false);
+    assert.deepEqual(none.deleted, []);
+    assert.match(none.message, /lists no pod/);
+    assert.match((await attempt(true, false)).message, /delete it if it is there/);
+  });
+
   it("the pod state file is readable by the owner only", { skip: process.platform === "win32" }, () => {
     const dir = podDir();
     const mode = fs.statSync(path.join(dir, ".zeroday", "antares-pod.json")).mode & 0o777;

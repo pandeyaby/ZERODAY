@@ -48,6 +48,9 @@ export class RunpodError extends Error {
   }
 }
 
+/** The request may or may not have arrived. */
+class NoAnswerError extends RunpodError {}
+
 export function statePath(cwd = process.cwd()): string {
   return path.join(cwd, STATE_REL);
 }
@@ -82,13 +85,21 @@ export function hfToken(env = process.env): string {
 }
 
 async function api<T>(method: string, route: string, key: string, body?: unknown): Promise<{ status: number; data: T | null; text: string }> {
-  const res = await fetch(`${RUNPOD_API}${route}`, {
-    method,
-    headers: { Authorization: `Bearer ${key}`, ...(body ? { "Content-Type": "application/json" } : {}) },
-    ...(body ? { body: JSON.stringify(body) } : {}),
-    signal: AbortSignal.timeout(60_000),
-  });
-  const text = await res.text();
+  let res: Response;
+  let text: string;
+  try {
+    res = await fetch(`${RUNPOD_API}${route}`, {
+      method,
+      headers: { Authorization: `Bearer ${key}`, ...(body ? { "Content-Type": "application/json" } : {}) },
+      ...(body ? { body: JSON.stringify(body) } : {}),
+      signal: AbortSignal.timeout(60_000),
+    });
+    text = await res.text();
+  } catch (e) {
+    // Node says only "fetch failed"; the reason is in the cause.
+    const err = e as Error & { cause?: { code?: string; message?: string } };
+    throw new NoAnswerError(`Could not reach RunPod (${err.cause?.code || err.cause?.message || err.message}). Check your internet connection, VPN or proxy, then try again.`);
+  }
   let data: T | null = null;
   try {
     data = text ? (JSON.parse(text) as T) : null;
@@ -110,14 +121,30 @@ export interface CreatePodOptions {
   env?: NodeJS.ProcessEnv;
 }
 
+/** After a create request without an answer: no pod may keep running that nothing will delete. */
+async function undoCreate(name: string, env?: NodeJS.ProcessEnv): Promise<string> {
+  const check = `Look for "${name}" at https://console.runpod.io/pods and delete it if it is there.`;
+  try {
+    const res = await api<Array<{ id: string; name?: string }>>("GET", "/pods", runpodKey(env));
+    if (res.status >= 300 || !Array.isArray(res.data)) return check;
+    const pods = res.data.filter((p) => p.name === name);
+    if (!pods.length) return `RunPod lists no pod from this attempt. To be sure: ${check}`;
+    for (const p of pods) if (!(await deletePod(p.id, env))) return check;
+    return "The pod had been created anyway; it is deleted.";
+  } catch {
+    return check;
+  }
+}
+
 export async function createPod(opts: CreatePodOptions = {}): Promise<PodState> {
   const key = runpodKey(opts.env);
   const token = hfToken(opts.env);
   const model = opts.model ?? DEFAULT_MODEL;
   const maxMinutes = opts.maxMinutes ?? DEFAULT_MAX_MINUTES;
   const apiKey = `zd-${randomBytes(24).toString("base64url")}`;
+  const name = `zeroday-antares-${Date.now().toString(36)}`;
   const res = await api<{ id?: string; costPerHr?: number; machine?: { gpuTypeId?: string }; gpu?: { id?: string } }>("POST", "/pods", key, {
-    name: `zeroday-antares-${Date.now().toString(36)}`,
+    name,
     imageName: "vllm/vllm-openai:latest",
     gpuTypeIds: opts.gpus ?? DEFAULT_GPUS,
     gpuCount: 1,
@@ -128,6 +155,8 @@ export async function createPod(opts: CreatePodOptions = {}): Promise<PodState> 
     ports: ["8000/http"],
     env: { HF_TOKEN: token, HUGGING_FACE_HUB_TOKEN: token },
     dockerStartCmd: ["--model", model, "--max-model-len", String(opts.maxModelLen ?? DEFAULT_MAX_MODEL_LEN), "--host", "0.0.0.0", "--port", "8000", "--api-key", apiKey],
+  }).catch(async (e: Error) => {
+    throw e instanceof NoAnswerError ? new RunpodError(`${e.message}\n${await undoCreate(name, opts.env)}`) : e;
   });
   if (res.status >= 300 || !res.data?.id) {
     throw new RunpodError(`RunPod did not create the pod (HTTP ${res.status}): ${res.text}`);

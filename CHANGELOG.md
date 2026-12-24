@@ -35,6 +35,9 @@ All notable changes to ZERODAY. The stable surface is defined in
   value just compared equal to an allowed one, made-up requests in tests, and
   text that mentions a private key marker without a key, masked tokens
   (`ghp_xxxx…`), and English sentences read as SQL in PHP, Ruby and C#.
+- **`antares up`: a connection lost while the GPU was being created could leave it
+  running with nothing to delete it.** It now looks for that pod and deletes it, or
+  names it for you to check, and says why the connection failed.
 - `LICENSE` holds the plain Apache-2.0 text, so tools recognize it. The copyright
   line moved to `NOTICE`.
 
