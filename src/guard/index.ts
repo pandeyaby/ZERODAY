@@ -260,6 +260,8 @@ export async function guard(opts: GuardOptions): Promise<GuardResult> {
   }
 }
 
+const JS_FILE = /\.(?:[cm]?[jt]sx?|vue|svelte)$/i;
+
 const cwesFor = (o: GuardAntaresOptions): string[] => (o.cwes?.length ? o.cwes : ANTARES_CWES);
 
 /** Only documents, or built files that are skipped: said so, rather than leaving Antares out. */
@@ -294,9 +296,12 @@ async function askAntares(
     const r = sweepAntares(antares, { tree, repo: change.repo, outputDir: path.join(change.scratch, "antares"), cwes, timeoutMs: 20 * 60 * 1000 });
     const byFile = new Map<string, { file: string; cwes: string[]; title: string }>();
     for (const f of r.files) {
-      if (!change.changed.has(f.filePath)) continue;
+      if (!change.changed.has(f.filePath) || isLowPriorityPath(f.filePath)) continue;
+      // Prototype pollution is a JavaScript weakness; the model names it in other languages too.
+      const cweIds = f.cweIds.filter((c) => c !== "CWE-1321" || JS_FILE.test(f.filePath));
+      if (f.cweIds.length > 0 && cweIds.length === 0) continue;
       const s = byFile.get(f.filePath) ?? { file: f.filePath, cwes: [], title: f.title };
-      s.cwes = [...new Set([...s.cwes, ...f.cweIds])].sort();
+      s.cwes = [...new Set([...s.cwes, ...cweIds])].sort();
       byFile.set(f.filePath, s);
     }
     result.antares = { model: antares.model, cwes, filesRead, seconds: Math.round((Date.now() - t0) / 1000), suggestions: [...byFile.values()], unfinished: r.unfinished };

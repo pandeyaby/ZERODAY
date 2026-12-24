@@ -27,6 +27,8 @@ leaves your machine or CI runner.
 
 Static rules answer the first question. The second needs a model:
 missing authorization, broken authentication and ReDoS have no pattern to match.
+On 47 real vulnerabilities of these kinds, where our rules and Semgrep CE found
+none, Antares [pointed to the right weakness and file in 22](./docs/guard-benchmark.md#what-antares-1b-adds).
 [Antares-1B](https://cisco-foundation-ai.github.io/antares/), Cisco Foundation
 AI's model for finding vulnerable files, reads the change and
 suggests what to review. It never blocks. `zeroday antares up` starts it on your

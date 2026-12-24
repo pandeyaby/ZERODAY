@@ -34,8 +34,33 @@ measured again.
 
 {{FRESH_PER_CWE}}
 
-CWE-862, 287, 1333 and 1321 have no rules. That is what `guard --antares` is for;
-how much it adds to a change review is not measured yet.
+CWE-862, 287, 1333 and 1321 have no rules. That is what `guard --antares` is for.
+
+## What Antares-1B adds
+
+For the four weaknesses that have no rules, `guard --antares` reviewed 47 of the 48
+vulnerable changes above and, from each same project, one ordinary commit of similar
+size. (In the 48th the ordinary commit had only built files, which `guard` skips.)
+
+{{ANTARES}}
+
+- **It finds what the rules and Semgrep CE cannot.** Both caught none of these 47.
+  Antares named the right weakness in a file the real fix changed in 22.
+- **It reacts to the vulnerability, not to any change.** In 15 projects it named the
+  weakness on the vulnerable change only, in 1 on the ordinary change only.
+- **It also speaks up on a third of ordinary changes**, so it suggests and never
+  blocks. Not all of that is wrong: these commits come before the fix, and in 6 of the
+  8 where it named the same weakness, it pointed at a file the later fix changed.
+- **Not equally good everywhere.** For missing authorization the gap (4 against 2 of
+  11) is too small to conclude anything.
+- **1 in 10 reviews broke off** (37 of 376, one per weakness and change). `guard` lists
+  them as not checked.
+
+A review took 17 seconds in the median (13–53). One run on 2026-12-24, vLLM on an
+NVIDIA L40S; the whole session, start-up included, cost $0.87. The model may answer
+differently next time. After this run `guard` stopped listing two kinds of suggestion
+that cannot be right (prototype pollution outside JavaScript, and test files); the
+numbers are from before that.
 
 ## How it is measured
 
@@ -74,6 +99,7 @@ between the two tables is the reason to have both: on projects nobody tuned for,
 ```bash
 node scripts/pack-cli.mjs --no-pack
 python3 bench/guard/run.py run <work dir> <semgrep> <p/default.yml> --fresh
+python3 bench/guard/run.py antares <work dir> --fresh    # after `zeroday antares up`
 python3 bench/guard/run.py report
 ```
 

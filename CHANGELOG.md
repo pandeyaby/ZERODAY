@@ -10,7 +10,9 @@ All notable changes to ZERODAY. The stable surface is defined in
   reads the changed files and what they are linked to, and suggests what to
   review for weaknesses the rules have no model of: missing authorization, broken
   authentication, ReDoS and prototype pollution. It never blocks, and the result
-  says so when it did not run. `--antares-cwe` picks other weaknesses.
+  says so when it did not run. `--antares-cwe` picks other weaknesses. On 47 real
+  vulnerabilities where the rules and Semgrep CE found none, it named the right
+  weakness and file in 22 (47%); it also suggested something on 34% of ordinary changes.
 - **`guard` measured on real changes**, next to Semgrep CE:
   [`docs/guard-benchmark.md`](./docs/guard-benchmark.md). On 150 projects the rules
   were not tuned on, it catches 12% of real vulnerabilities (Semgrep CE: 8%, within

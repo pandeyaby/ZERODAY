@@ -310,8 +310,39 @@ def table(which):
     return "\n".join(out), "\n".join(per), len(ok), ordinary, failed
 
 
+def strip_antares(results):
+    """As in public(): for ordinary commits, what kind of suggestion there was, not where."""
+    cases = {c["id"]: c for f in ("cases.json", "cases-fresh.json") for c in json.loads((HERE / f).read_text())["cases"]}
+    for r in results:
+        for ch in r.get("changes", []):
+            if ch["kind"] == "ordinary":
+                truth = cases[r["id"]]["groundTruth"]
+                ch["antares"]["suggestions"] = [{"cwes": s["cwes"], "inFixedFile": s["file"] in truth} if "file" in s else s for s in ch["antares"]["suggestions"]]
+    return results
+
+
+def antares_table():
+    cases = {c["id"]: c for c in json.loads((HERE / "cases-fresh.json").read_text())["cases"]}
+    results = json.loads((HERE / "antares.json").read_text())["results"]
+    ok = [r for r in results if "error" not in r]
+
+    def named(r, k, where=lambda s: True):
+        return float(any(r["cwe"] in s["cwes"] and where(s) for s in r["changes"][k]["antares"]["suggestions"]))
+    truth = lambda r: (lambda s: s["file"] in cases[r["id"]]["groundTruth"])
+    right = {r["id"]: named(r, 0, truth(r)) for r in ok}
+    noise = {r["id"]: named(r, 1) for r in ok}
+    some = [{r["id"]: float(bool(r["changes"][k]["antares"]["suggestions"])) for r in ok} for k in (0, 1)]
+    row = lambda name, a, b: f"| {name} | {pct(list(a.values()))} ({int(sum(a.values()))} of {len(ok)}) | {pct(list(b.values()))} ({int(sum(b.values()))} of {len(ok)}) |"
+    out = ["| | Vulnerable change | Ordinary change |", "| --- | --- | --- |", row("Named the right weakness, in a file the fix changed (ordinary: in any file)", right, noise), row("Suggested anything", *some)]
+    per = ["| Weakness | Cases | Right weakness and file | Same weakness on the ordinary change | Rules, Semgrep |", "| --- | --- | --- | --- | --- |"]
+    for cwe in MODEL_ONLY:
+        ids = [r["id"] for r in ok if r["cwe"] == cwe]
+        per.append(f"| {cwe} | {len(ids)} | {int(sum(right[i] for i in ids))} | {int(sum(noise[i] for i in ids))} | 0 |")
+    return "\n".join(out) + "\n\n" + "\n".join(per)
+
+
 def report():
-    text = (HERE / "report.template.md").read_text()
+    text = (HERE / "report.template.md").read_text().replace("{{ANTARES}}", antares_table())
     for which, tag in (("-fresh", "FRESH"), ("", "FIRST")):
         main, per, n, ordinary, failed = table(which)
         for key, value in {"MAIN": main, "PER_CWE": per, "CASES": str(n), "ORDINARY": f"{ordinary:,}", "FAILED": f" {len(failed)} more could not be run ({', '.join(failed)})." if failed else ""}.items():
@@ -330,7 +361,7 @@ if __name__ == "__main__":
         cases = [c for c in json.loads((HERE / f"cases{SET}.json").read_text())["cases"] if c["cwe"] in MODEL_ONLY]
         with ThreadPoolExecutor(int(sys.argv[3]) if len(sys.argv) > 3 else 2) as ex:
             results = list(ex.map(lambda c: run_antares(c, work), cases))
-        (HERE / "antares.json").write_text(json.dumps({"schema": "zeroday.guard-bench.antares/v1", "results": results}, indent=1) + "\n")
+        (HERE / "antares.json").write_text(json.dumps({"schema": "zeroday.guard-bench.antares/v1", "results": strip_antares(results)}, indent=1) + "\n")
         print(sum("error" not in r for r in results), "of", len(results), "cases reviewed")
     elif sys.argv[1] != "run":
         sys.exit(__doc__)

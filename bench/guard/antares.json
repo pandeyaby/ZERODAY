@@ -1,0 +1,2366 @@
+{
+ "schema": "zeroday.guard-bench.antares/v1",
+ "results": [
+  {
+   "id": "GHSA-wjmq-rpqq-w4h9",
+   "cwe": "CWE-862",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 121,
+      "seconds": 20,
+      "suggestions": [],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 117,
+      "seconds": 15,
+      "suggestions": [],
+      "unfinished": [
+       "CWE-1333"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-9xm2-gw56-wj7m",
+   "cwe": "CWE-862",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 628,
+      "seconds": 43,
+      "suggestions": [],
+      "unfinished": [
+       "CWE-1333"
+      ]
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 628,
+      "seconds": 21,
+      "suggestions": [],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-55q6-r3hm-7ff4",
+   "cwe": "CWE-862",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 93,
+      "seconds": 44,
+      "suggestions": [
+       {
+        "file": "src/main/java/com/sonyericsson/jenkins/plugins/bfa/db/MongoDBKnowledgeBase.java",
+        "cwes": [
+         "CWE-287"
+        ],
+        "title": "Improper Authentication"
+       }
+      ],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 93,
+      "seconds": 28,
+      "suggestions": [],
+      "unfinished": [
+       "CWE-862"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-w65c-fvp5-fvc5",
+   "cwe": "CWE-862",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 17,
+      "seconds": 15,
+      "suggestions": [],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 17,
+      "seconds": 16,
+      "suggestions": [
+       {
+        "cwes": [
+         "CWE-1333"
+        ],
+        "inFixedFile": false
+       }
+      ],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-pc2w-4mq8-32qw",
+   "cwe": "CWE-862",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 41,
+      "seconds": 53,
+      "suggestions": [],
+      "unfinished": [
+       "CWE-287",
+       "CWE-1333"
+      ]
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 49,
+      "seconds": 18,
+      "suggestions": [],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-ggxw-g3cp-mgf8",
+   "cwe": "CWE-862",
+   "error": "Antares gave no answer"
+  },
+  {
+   "id": "GHSA-w89x-c962-c44g",
+   "cwe": "CWE-862",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 454,
+      "seconds": 17,
+      "suggestions": [
+       {
+        "file": "routers/router.go",
+        "cwes": [
+         "CWE-862"
+        ],
+        "title": "Missing Authorization"
+       }
+      ],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 454,
+      "seconds": 19,
+      "suggestions": [],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-mrpq-9jr3-rqq9",
+   "cwe": "CWE-862",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 29,
+      "seconds": 17,
+      "suggestions": [
+       {
+        "file": "src/main/java/io/jenkins/plugins/mcp/server/tool/McpToolWrapper.java",
+        "cwes": [
+         "CWE-1321"
+        ],
+        "title": "Improperly Controlled Modification of Object Prototype Attributes ('Prototype Pollution')"
+       },
+       {
+        "file": "src/main/java/io/jenkins/plugins/mcp/server/extensions/DefaultMcpServer.java",
+        "cwes": [
+         "CWE-287"
+        ],
+        "title": "Improper Authentication"
+       },
+       {
+        "file": "src/main/java/io/jenkins/plugins/mcp/server/extensions/JobScmExtension.java",
+        "cwes": [
+         "CWE-862"
+        ],
+        "title": "Missing Authorization"
+       }
+      ],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 26,
+      "seconds": 40,
+      "suggestions": [
+       {
+        "cwes": [
+         "CWE-862"
+        ],
+        "inFixedFile": false
+       }
+      ],
+      "unfinished": [
+       "CWE-1333"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-xchc-cqwg-g76q",
+   "cwe": "CWE-862",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 906,
+      "seconds": 17,
+      "suggestions": [],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 906,
+      "seconds": 17,
+      "suggestions": [],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-vhr5-ggp3-qq85",
+   "cwe": "CWE-862",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 398,
+      "seconds": 15,
+      "suggestions": [],
+      "unfinished": [
+       "CWE-862",
+       "CWE-1321"
+      ]
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 398,
+      "seconds": 21,
+      "suggestions": [],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-wvhv-qcqf-f3cx",
+   "cwe": "CWE-862",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 62,
+      "seconds": 16,
+      "suggestions": [
+       {
+        "file": "httpserver/filebased.go",
+        "cwes": [
+         "CWE-862"
+        ],
+        "title": "Missing Authorization"
+       },
+       {
+        "file": "httpserver/updown.go",
+        "cwes": [
+         "CWE-862"
+        ],
+        "title": "Missing Authorization"
+       }
+      ],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 62,
+      "seconds": 16,
+      "suggestions": [],
+      "unfinished": [
+       "CWE-287"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-p5w6-75f9-cc2p",
+   "cwe": "CWE-862",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 33,
+      "seconds": 21,
+      "suggestions": [
+       {
+        "file": "backend/handlers/assets.go",
+        "cwes": [
+         "CWE-862"
+        ],
+        "title": "Missing Authorization"
+       }
+      ],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 33,
+      "seconds": 38,
+      "suggestions": [
+       {
+        "cwes": [
+         "CWE-862"
+        ],
+        "inFixedFile": true
+       }
+      ],
+      "unfinished": [
+       "CWE-1333"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-f6qq-3m3h-4g42",
+   "cwe": "CWE-287",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 97,
+      "seconds": 16,
+      "suggestions": [
+       {
+        "file": "provider/providers.go",
+        "cwes": [
+         "CWE-862"
+        ],
+        "title": "Missing Authorization"
+       },
+       {
+        "file": "provider/providers_test.go",
+        "cwes": [
+         "CWE-862"
+        ],
+        "title": "Missing Authorization"
+       }
+      ],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 93,
+      "seconds": 46,
+      "suggestions": [
+       {
+        "cwes": [
+         "CWE-1333"
+        ],
+        "inFixedFile": false
+       }
+      ],
+      "unfinished": [
+       "CWE-287"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-vq6g-g6c7-5f2j",
+   "cwe": "CWE-287",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 21,
+      "seconds": 15,
+      "suggestions": [],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 344,
+      "seconds": 16,
+      "suggestions": [],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-gvrq-cg5r-7chp",
+   "cwe": "CWE-287",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 91,
+      "seconds": 16,
+      "suggestions": [
+       {
+        "file": "src/main/java/io/vertx/ext/stomp/impl/DefaultStompHandler.java",
+        "cwes": [
+         "CWE-287"
+        ],
+        "title": "Improper Authentication"
+       }
+      ],
+      "unfinished": [
+       "CWE-862",
+       "CWE-1321"
+      ]
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 91,
+      "seconds": 17,
+      "suggestions": [],
+      "unfinished": [
+       "CWE-287",
+       "CWE-1321"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-4g9m-rffv-h6wq",
+   "cwe": "CWE-287",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 29,
+      "seconds": 18,
+      "suggestions": [
+       {
+        "file": "worker/src/auth.ts",
+        "cwes": [
+         "CWE-287"
+        ],
+        "title": "Improper Authentication"
+       },
+       {
+        "file": "worker/src/index.ts",
+        "cwes": [
+         "CWE-287"
+        ],
+        "title": "Improper Authentication"
+       },
+       {
+        "file": "worker/src/types.ts",
+        "cwes": [
+         "CWE-287"
+        ],
+        "title": "Improper Authentication"
+       },
+       {
+        "file": "worker/test/http.test.ts",
+        "cwes": [
+         "CWE-287"
+        ],
+        "title": "Improper Authentication"
+       }
+      ],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 22,
+      "seconds": 20,
+      "suggestions": [
+       {
+        "cwes": [
+         "CWE-862"
+        ],
+        "inFixedFile": false
+       }
+      ],
+      "unfinished": [
+       "CWE-1321"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-q6qc-xp4q-rjq5",
+   "cwe": "CWE-287",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 40,
+      "seconds": 18,
+      "suggestions": [
+       {
+        "file": "src/embedded-server.ts",
+        "cwes": [
+         "CWE-1333",
+         "CWE-862"
+        ],
+        "title": "Inefficient Regular Expression Complexity"
+       }
+      ],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 40,
+      "seconds": 16,
+      "suggestions": [],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-vc7j-h8xg-fv5x",
+   "cwe": "CWE-287",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 59,
+      "seconds": 21,
+      "suggestions": [],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 59,
+      "seconds": 17,
+      "suggestions": [],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-fpvw-6m5v-hqfp",
+   "cwe": "CWE-287",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 60,
+      "seconds": 14,
+      "suggestions": [
+       {
+        "file": "internal/request/http.go",
+        "cwes": [
+         "CWE-1321"
+        ],
+        "title": "Improperly Controlled Modification of Object Prototype Attributes ('Prototype Pollution')"
+       }
+      ],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 60,
+      "seconds": 15,
+      "suggestions": [
+       {
+        "cwes": [
+         "CWE-287"
+        ],
+        "inFixedFile": true
+       }
+      ],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-mhjq-8c7m-3f7p",
+   "cwe": "CWE-287",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 2715,
+      "seconds": 18,
+      "suggestions": [
+       {
+        "file": "internal/proxy/authentication_interceptor.go",
+        "cwes": [
+         "CWE-862"
+        ],
+        "title": "Missing Authorization"
+       }
+      ],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 2715,
+      "seconds": 20,
+      "suggestions": [],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-mc97-99j4-vm2v",
+   "cwe": "CWE-287",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 179,
+      "seconds": 17,
+      "suggestions": [
+       {
+        "file": "server/ssh/middleware.go",
+        "cwes": [
+         "CWE-287"
+        ],
+        "title": "Improper Authentication"
+       }
+      ],
+      "unfinished": [
+       "CWE-1333",
+       "CWE-1321"
+      ]
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 179,
+      "seconds": 18,
+      "suggestions": [
+       {
+        "cwes": [
+         "CWE-862"
+        ],
+        "inFixedFile": false
+       }
+      ],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-v667-gc2r-2xm7",
+   "cwe": "CWE-287",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 138,
+      "seconds": 14,
+      "suggestions": [
+       {
+        "file": "back/loaders/express.ts",
+        "cwes": [
+         "CWE-862"
+        ],
+        "title": "Missing Authorization"
+       }
+      ],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 138,
+      "seconds": 21,
+      "suggestions": [],
+      "unfinished": [
+       "CWE-862"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-453r-g2pg-cxxq",
+   "cwe": "CWE-287",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 1342,
+      "seconds": 20,
+      "suggestions": [],
+      "unfinished": [
+       "CWE-1333"
+      ]
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 1342,
+      "seconds": 20,
+      "suggestions": [],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-3jp2-3mrg-2vxc",
+   "cwe": "CWE-287",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 153,
+      "seconds": 16,
+      "suggestions": [
+       {
+        "file": "oauthlib/common.py",
+        "cwes": [
+         "CWE-1333"
+        ],
+        "title": "Inefficient Regular Expression Complexity"
+       },
+       {
+        "file": "oauthlib/oauth2/rfc6749/grant_types/base.py",
+        "cwes": [
+         "CWE-287"
+        ],
+        "title": "Improper Authentication"
+       }
+      ],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 156,
+      "seconds": 51,
+      "suggestions": [],
+      "unfinished": [
+       "CWE-1333"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-68jq-fhch-4xq4",
+   "cwe": "CWE-1333",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 581,
+      "seconds": 19,
+      "suggestions": [],
+      "unfinished": [
+       "CWE-862"
+      ]
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 231,
+      "seconds": 16,
+      "suggestions": [],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-8j4g-w8fx-2239",
+   "cwe": "CWE-1333",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 360,
+      "seconds": 20,
+      "suggestions": [],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 360,
+      "seconds": 18,
+      "suggestions": [],
+      "unfinished": [
+       "CWE-862"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-xgh8-jp6q-p5x8",
+   "cwe": "CWE-1333",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 38,
+      "seconds": 15,
+      "suggestions": [],
+      "unfinished": [
+       "CWE-1333"
+      ]
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 33,
+      "seconds": 14,
+      "suggestions": [],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-23c5-xmqv-rm74",
+   "cwe": "CWE-1333",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 29,
+      "seconds": 16,
+      "suggestions": [
+       {
+        "file": "src/index.ts",
+        "cwes": [
+         "CWE-1321",
+         "CWE-1333",
+         "CWE-287",
+         "CWE-862"
+        ],
+        "title": "Improperly Controlled Modification of Object Prototype Attributes ('Prototype Pollution')"
+       }
+      ],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 29,
+      "seconds": 19,
+      "suggestions": [],
+      "unfinished": [
+       "CWE-287"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-jgm3-qmp2-c4p7",
+   "cwe": "CWE-1333",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 2341,
+      "seconds": 52,
+      "suggestions": [],
+      "unfinished": [
+       "CWE-287"
+      ]
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 2338,
+      "seconds": 18,
+      "suggestions": [],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-6655-6qjp-jx7x",
+   "cwe": "CWE-1333",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 94,
+      "seconds": 19,
+      "suggestions": [
+       {
+        "file": "soupsieve/css_parser.py",
+        "cwes": [
+         "CWE-1321",
+         "CWE-1333",
+         "CWE-287",
+         "CWE-862"
+        ],
+        "title": "Improperly Controlled Modification of Object Prototype Attributes ('Prototype Pollution')"
+       }
+      ],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 94,
+      "seconds": 26,
+      "suggestions": [
+       {
+        "cwes": [
+         "CWE-287"
+        ],
+        "inFixedFile": true
+       }
+      ],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-prg7-hcfm-mfcr",
+   "cwe": "CWE-1333",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 36,
+      "seconds": 16,
+      "suggestions": [
+       {
+        "file": "sqlparse/utils.py",
+        "cwes": [
+         "CWE-1333"
+        ],
+        "title": "Inefficient Regular Expression Complexity"
+       },
+       {
+        "file": "sqlparse/lexer.py",
+        "cwes": [
+         "CWE-287"
+        ],
+        "title": "Improper Authentication"
+       }
+      ],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 36,
+      "seconds": 49,
+      "suggestions": [
+       {
+        "cwes": [
+         "CWE-1321"
+        ],
+        "inFixedFile": false
+       }
+      ],
+      "unfinished": [
+       "CWE-862"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-r6ch-mqf9-qc9w",
+   "cwe": "CWE-1333",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 288,
+      "seconds": 16,
+      "suggestions": [],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 288,
+      "seconds": 15,
+      "suggestions": [],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-3p6v-hrg8-8qj7",
+   "cwe": "CWE-1333",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 9,
+      "seconds": 16,
+      "suggestions": [
+       {
+        "file": "Readability.js",
+        "cwes": [
+         "CWE-287",
+         "CWE-862"
+        ],
+        "title": "Improper Authentication"
+       }
+      ],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 9,
+      "seconds": 13,
+      "suggestions": [
+       {
+        "cwes": [
+         "CWE-1321",
+         "CWE-287"
+        ],
+        "inFixedFile": true
+       }
+      ],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-x4hg-hfwf-p9mw",
+   "cwe": "CWE-1333",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 122,
+      "seconds": 18,
+      "suggestions": [
+       {
+        "file": "src/dom/html-elements.ts",
+        "cwes": [
+         "CWE-1333",
+         "CWE-862"
+        ],
+        "title": "Inefficient Regular Expression Complexity"
+       }
+      ],
+      "unfinished": [
+       "CWE-287"
+      ]
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 127,
+      "seconds": 14,
+      "suggestions": [],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-jwrc-g2q2-pq5p",
+   "cwe": "CWE-1333",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 25,
+      "seconds": 18,
+      "suggestions": [
+       {
+        "file": "jwt/utils.py",
+        "cwes": [
+         "CWE-1321",
+         "CWE-1333"
+        ],
+        "title": "Improperly Controlled Modification of Object Prototype Attributes ('Prototype Pollution')"
+       }
+      ],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 25,
+      "seconds": 15,
+      "suggestions": [],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-r7g9-xpmj-5fcq",
+   "cwe": "CWE-1333",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 232,
+      "seconds": 18,
+      "suggestions": [],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 232,
+      "seconds": 15,
+      "suggestions": [],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-cmxg-94mg-jq94",
+   "cwe": "CWE-1321",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 2,
+      "seconds": 13,
+      "suggestions": [
+       {
+        "file": "packages/utils/src/generic/value-at-path.ts",
+        "cwes": [
+         "CWE-1333",
+         "CWE-862"
+        ],
+        "title": "Inefficient Regular Expression Complexity"
+       }
+      ],
+      "unfinished": [
+       "CWE-287",
+       "CWE-1321"
+      ]
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 1458,
+      "seconds": 50,
+      "suggestions": [],
+      "unfinished": [
+       "CWE-287",
+       "CWE-1321"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-2xv9-ghh9-xc69",
+   "cwe": "CWE-1321",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 146,
+      "seconds": 16,
+      "suggestions": [
+       {
+        "file": "src/object/set.ts",
+        "cwes": [
+         "CWE-1321"
+        ],
+        "title": "Improperly Controlled Modification of Object Prototype Attributes ('Prototype Pollution')"
+       }
+      ],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 146,
+      "seconds": 45,
+      "suggestions": [
+       {
+        "cwes": [
+         "CWE-1321"
+        ],
+        "inFixedFile": true
+       }
+      ],
+      "unfinished": [
+       "CWE-287"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-7px2-3c2p-q4v4",
+   "cwe": "CWE-1321",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 8,
+      "seconds": 16,
+      "suggestions": [
+       {
+        "file": "flatten.js",
+        "cwes": [
+         "CWE-1321",
+         "CWE-1333",
+         "CWE-287",
+         "CWE-862"
+        ],
+        "title": "Improperly Controlled Modification of Object Prototype Attributes ('Prototype Pollution')"
+       },
+       {
+        "file": "nest.js",
+        "cwes": [
+         "CWE-1321",
+         "CWE-287",
+         "CWE-862"
+        ],
+        "title": "Improperly Controlled Modification of Object Prototype Attributes ('Prototype Pollution')"
+       },
+       {
+        "file": "seek.js",
+        "cwes": [
+         "CWE-287",
+         "CWE-862"
+        ],
+        "title": "Improper Authentication"
+       },
+       {
+        "file": "test/flatten.js",
+        "cwes": [
+         "CWE-862"
+        ],
+        "title": "Missing Authorization"
+       },
+       {
+        "file": "test/nest.js",
+        "cwes": [
+         "CWE-862"
+        ],
+        "title": "Missing Authorization"
+       }
+      ],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 8,
+      "seconds": 16,
+      "suggestions": [
+       {
+        "cwes": [
+         "CWE-1321",
+         "CWE-1333",
+         "CWE-287",
+         "CWE-862"
+        ],
+        "inFixedFile": true
+       }
+      ],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-xp7r-j8r6-j9h3",
+   "cwe": "CWE-1321",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 2,
+      "seconds": 18,
+      "suggestions": [
+       {
+        "file": "src/index.ts",
+        "cwes": [
+         "CWE-1321",
+         "CWE-1333",
+         "CWE-287",
+         "CWE-862"
+        ],
+        "title": "Improperly Controlled Modification of Object Prototype Attributes ('Prototype Pollution')"
+       }
+      ],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 2,
+      "seconds": 20,
+      "suggestions": [
+       {
+        "cwes": [
+         "CWE-1321",
+         "CWE-1333",
+         "CWE-287",
+         "CWE-862"
+        ],
+        "inFixedFile": true
+       }
+      ],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-3q56-9cc2-46j4",
+   "cwe": "CWE-1321",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 13,
+      "seconds": 16,
+      "suggestions": [
+       {
+        "file": "modules/objectMergeDeep.js",
+        "cwes": [
+         "CWE-1321",
+         "CWE-1333",
+         "CWE-287",
+         "CWE-862"
+        ],
+        "title": "Improperly Controlled Modification of Object Prototype Attributes ('Prototype Pollution')"
+       }
+      ],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 13,
+      "seconds": 14,
+      "suggestions": [
+       {
+        "cwes": [
+         "CWE-1321"
+        ],
+        "inFixedFile": true
+       }
+      ],
+      "unfinished": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-9v98-6g37-x9g6",
+   "cwe": "CWE-1321",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 148,
+      "seconds": 16,
+      "suggestions": [],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 147,
+      "seconds": 18,
+      "suggestions": [],
+      "unfinished": [
+       "CWE-862"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-hwmc-4c8j-xxj7",
+   "cwe": "CWE-1321",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 60,
+      "seconds": 16,
+      "suggestions": [],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 60,
+      "seconds": 50,
+      "suggestions": [],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-2933-q333-qg83",
+   "cwe": "CWE-1321",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 32,
+      "seconds": 18,
+      "suggestions": [
+       {
+        "file": "lib/utils.js",
+        "cwes": [
+         "CWE-1321"
+        ],
+        "title": "Improperly Controlled Modification of Object Prototype Attributes ('Prototype Pollution')"
+       }
+      ],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 31,
+      "seconds": 17,
+      "suggestions": [],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-qjx8-664m-686j",
+   "cwe": "CWE-1321",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 4,
+      "seconds": 15,
+      "suggestions": [
+       {
+        "file": "src/assign.mjs",
+        "cwes": [
+         "CWE-1321",
+         "CWE-862"
+        ],
+        "title": "Improperly Controlled Modification of Object Prototype Attributes ('Prototype Pollution')"
+       }
+      ],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 3,
+      "seconds": 14,
+      "suggestions": [],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-c96f-x56v-gq3h",
+   "cwe": "CWE-1321",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 39,
+      "seconds": 15,
+      "suggestions": [
+       {
+        "file": "index.js",
+        "cwes": [
+         "CWE-1321"
+        ],
+        "title": "Improperly Controlled Modification of Object Prototype Attributes ('Prototype Pollution')"
+       }
+      ],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 39,
+      "seconds": 16,
+      "suggestions": [],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-hpqf-m68j-2pfx",
+   "cwe": "CWE-1321",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 22,
+      "seconds": 16,
+      "suggestions": [
+       {
+        "file": "lib/set.ts",
+        "cwes": [
+         "CWE-1321",
+         "CWE-287",
+         "CWE-862"
+        ],
+        "title": "Improperly Controlled Modification of Object Prototype Attributes ('Prototype Pollution')"
+       },
+       {
+        "file": "test/set.js",
+        "cwes": [
+         "CWE-862"
+        ],
+        "title": "Missing Authorization"
+       }
+      ],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 22,
+      "seconds": 15,
+      "suggestions": [
+       {
+        "cwes": [
+         "CWE-1321",
+         "CWE-1333",
+         "CWE-287"
+        ],
+        "inFixedFile": false
+       },
+       {
+        "cwes": [
+         "CWE-287"
+        ],
+        "inFixedFile": false
+       },
+       {
+        "cwes": [
+         "CWE-287"
+        ],
+        "inFixedFile": false
+       }
+      ],
+      "unfinished": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "GHSA-mjw6-4jj6-33hc",
+   "cwe": "CWE-1321",
+   "changes": [
+    {
+     "kind": "vulnerable",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 202,
+      "seconds": 15,
+      "suggestions": [
+       {
+        "file": "src/core/assembler.js",
+        "cwes": [
+         "CWE-1321",
+         "CWE-862"
+        ],
+        "title": "Improperly Controlled Modification of Object Prototype Attributes ('Prototype Pollution')"
+       },
+       {
+        "file": "src/core/utils/flex-assembler.js",
+        "cwes": [
+         "CWE-1333"
+        ],
+        "title": "Inefficient Regular Expression Complexity"
+       }
+      ],
+      "unfinished": []
+     }
+    },
+    {
+     "kind": "ordinary",
+     "antares": {
+      "model": "fdtn-ai/antares-1b",
+      "cwes": [
+       "CWE-862",
+       "CWE-287",
+       "CWE-1333",
+       "CWE-1321"
+      ],
+      "filesRead": 123,
+      "seconds": 15,
+      "suggestions": [
+       {
+        "cwes": [
+         "CWE-287"
+        ],
+        "inFixedFile": false
+       }
+      ],
+      "unfinished": []
+     }
+    }
+   ]
+  }
+ ]
+}

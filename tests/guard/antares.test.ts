@@ -94,6 +94,17 @@ describe("guard --antares", () => {
     assert.match(toMarkdown(r), /nothing to suggest in the changed files, but its review did not finish/);
   });
 
+  it("drops what cannot be right: prototype pollution outside JavaScript, and test files", async () => {
+    const dir = repo();
+    fs.mkdirSync(path.join(dir, "tests"));
+    fs.writeFileSync(path.join(dir, "app.py"), "x = 1\n");
+    fs.writeFileSync(path.join(dir, "tests", "admin.test.js"), "t();\n");
+    const at = (file_path: string, ...cwe_ids: string[]) => ({ file_path, cwe_ids, submission_rank: 1, title: "t" });
+    const { cli } = fakeCli({ findings: [at("app.py", "CWE-1321"), at("app.py", "CWE-287", "CWE-1321"), at("src/admin.js", "CWE-1321"), at("tests/admin.test.js", "CWE-862")] });
+    const r = await guard({ repo: dir, antares: { cli, endpoint } });
+    assert.deepEqual(r.antares!.suggestions.map((s) => [s.file, s.cwes]), [["app.py", ["CWE-287"]], ["src/admin.js", ["CWE-1321"]]]);
+  });
+
   it("says that it read nothing when the change has no source file", async () => {
     const dir = repo();
     spawnSync("git", ["checkout", "-q", "-f", "."], { cwd: dir });

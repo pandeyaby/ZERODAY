@@ -72,6 +72,9 @@ zeroday antares down
 - It is asked about missing authorization (CWE-862), broken authentication
   (CWE-287), ReDoS (CWE-1333) and prototype pollution (CWE-1321), where it finds
   more than rules do ([measured](./antares-benchmark.md)). `--antares-cwe` changes that.
+- **What to expect:** it pointed to the right weakness and file in 22 of 47 real
+  vulnerabilities, and suggested something on one in three ordinary changes
+  ([measured](./guard-benchmark.md#what-antares-1b-adds)).
 - **It suggests and never blocks.** A suggestion may be wrong, and may concern
   code that was there before the change.
 - If it cannot run, the result says `PARTIAL`. The rules' answer still counts.
