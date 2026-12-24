@@ -49,6 +49,44 @@ pull request summary lists it:
 // zeroday-ignore CWE-89: table name comes from a fixed list
 ```
 
+## Add Antares as a second reviewer
+
+The rules follow request input to dangerous calls. They cannot see what is
+*missing*, such as a permission check. `--antares` also asks
+[Antares-1B](https://cisco-foundation-ai.github.io/antares/) about that:
+
+```bash
+zeroday antares up                  # Antares on your own GPU account; deletes itself
+zeroday guard --antares             # your uncommitted changes
+zeroday antares down
+```
+
+- It reads the changed files and the files linked to them, not the whole repository.
+- It is asked about missing authorization (CWE-862), broken authentication
+  (CWE-287), ReDoS (CWE-1333) and prototype pollution (CWE-1321), where it finds
+  more than rules do ([measured](./antares-benchmark.md)). `--antares-cwe` changes that.
+- **It suggests and never blocks.** A suggestion may be wrong, and may concern
+  code that was there before the change.
+- If it cannot run, the result says `PARTIAL`. The rules' answer still counts.
+
+In CI, run Antares where your runners can reach it and give the job three
+settings. Pull requests from forks get no secrets, so they are checked by the
+rules alone:
+
+```yaml
+      - name: Check the change, with Antares
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          ANTARES_ENDPOINT: ${{ vars.ANTARES_ENDPOINT }}              # https://antares.example.com/v1
+          ZERODAY_ENDPOINT_API_KEY: ${{ secrets.ANTARES_API_KEY }}
+        run: |
+          pipx install cisco-antares-cli
+          cd / && npx --yes zeroday-cli@<version> guard --since "$BASE" --repo "$GITHUB_WORKSPACE" \
+            ${ANTARES_ENDPOINT:+--antares --remote-inference}
+```
+
+`--remote-inference` confirms that the code Antares reads is sent to that endpoint.
+
 ## Any other CI
 
 The command is the same everywhere. It needs Node.js 20+, git and full history:
@@ -89,7 +127,7 @@ the current folder, so a change could otherwise replace the scanner.
   [`benchmark.md`](./benchmark.md).
 - It does not check dependencies for published CVEs. Use Dependabot or
   OSV-Scanner for that, and `zeroday locate --cve …` to see where one matters.
-- Antares is not used here: it needs a GPU endpoint. Run `zeroday scan`
-  on a schedule for model-assisted review.
+- Antares is off unless you ask for it: it needs a GPU endpoint. Run
+  `zeroday scan` on a schedule for a review of the whole repository.
 - A developer can skip the local hook (`--no-verify`). The required CI check is
   the control.

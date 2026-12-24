@@ -4,18 +4,33 @@
 [![npm](https://img.shields.io/npm/v/zeroday-cli)](https://www.npmjs.com/package/zeroday-cli)
 [![Open in GitHub Codespaces](https://img.shields.io/badge/GitHub_Codespaces-Open-darkblue?logo=github)](https://codespaces.new/pandeyaby/ZERODAY)
 
-**An advisory just landed — which files in your repo should a human look at first?**
+**Catch vulnerabilities in the change that introduces them, on every commit and
+pull request.**
 
-Give ZERODAY a CWE, CVE or GHSA plus a repo you are authorized to assess. It
-checks your lockfiles against the advisory, ranks the files a reviewer should
-read first — with the line, the code and the reason — and writes standard
-**SARIF** for GitHub Code Scanning, IDEs and SIEMs. It runs on your machine: no
-API keys, no GPU, your source never leaves it.
+```bash
+cd your-repo && npx zeroday-cli connect
+```
 
-For the weaknesses rules can't model — missing authorization, broken
-authentication, ReDoS — one command starts
-[Antares-1B](https://cisco-foundation-ai.github.io/antares/) on your own GPU
-account, and `zeroday scan` puts both answers side by side.
+That adds a pre-commit hook and a GitHub or GitLab check. Each one compares the
+code before and after a change and blocks only what the change introduces:
+request input that reaches a database query, a shell, a file path or a page.
+Existing findings never block. No account, no API key, and your code never
+leaves your machine or CI runner.
+
+**Three questions it answers**
+
+| | Command | Needs |
+|--|--|--|
+| Does this change introduce a vulnerability? | `zeroday guard` | Node, git |
+| What else should a reviewer look at, such as a missing permission check? | `zeroday guard --antares` | [Antares-1B](https://cisco-foundation-ai.github.io/antares/) on your GPU |
+| An advisory just landed: which of our files matter? | `zeroday locate --cve CVE-…` | Node |
+
+Static rules answer the first question. The second needs a model:
+missing authorization, broken authentication and ReDoS have no pattern to match.
+[Antares-1B](https://cisco-foundation-ai.github.io/antares/), Cisco Foundation
+AI's open-weight model for finding vulnerable files, reads the change and
+suggests what to review. It never blocks. `zeroday antares up` starts it on your
+own GPU account in about 2 minutes.
 
 <a href="#demo"><img src="./docs/images/zeroday-demo-poster.png" alt="ZERODAY + Antares-1B demo video (3:32): antares up, then rules vs Antares on a real Traefik authentication advisory — rules say NOT SCANNED, Antares ranks the file the real fix changed first — then a whole-repo scan, the benchmark, and antares down" width="720"></a>
 

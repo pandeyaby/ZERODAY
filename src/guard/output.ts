@@ -21,6 +21,7 @@ export function verdict(r: GuardResult): string {
   const warnings = r.findings.length - blocking;
   const parts = [blocking > 0 ? `${plural(blocking, "new finding")} to review` : "no new blocking findings"];
   if (warnings > 0) parts.push(plural(warnings, "warning"));
+  if (r.antares?.suggestions.length) parts.push(`${plural(r.antares.suggestions.length, "file")} Antares would review`);
   if (r.notChecked.length > 0) parts.push("PARTIAL: some changed code was not checked");
   return parts.join(" · ");
 }
@@ -32,11 +33,13 @@ export function toText(r: GuardResult): string {
     L.push(`${location(f)}: ${f.blocking ? "error" : "warning"}: [${f.cwe}] ${clean(f.title)} — ${clean(f.note)}`);
   }
   for (const f of r.suppressed) L.push(`${location(f)}: note: [${f.cwe}] accepted: ${clean(f.reason)}`);
+  for (const s of r.antares?.suggestions ?? []) L.push(`${clean(s.file).replace(/^:/, "./:")}:1: note: [${s.cwes.join(", ")}] Antares suggests a review: ${clean(s.title)}`);
   if (L.length > 0) L.push("");
   L.push(`ZERODAY guard: ${verdict(r)}`);
   L.push(
     `  ${SCOPE[r.scope]} · ${plural(r.filesChanged, "file")} changed · ${r.existing} existing in affected files (not blocking) · ${r.fixed} fixed · ${r.suppressed.length} accepted`,
   );
+  if (r.antares) L.push(`  Antares (${clean(r.antares.model)}) read ${plural(r.antares.filesRead, "file")} for ${r.antares.cwes.join(", ")} in ${r.antares.seconds}s; suggestions never block`);
   for (const n of r.notChecked.slice(0, 20)) L.push(`  NOT CHECKED ${clean(n)}`);
   if (r.notChecked.length > 20) L.push(`  NOT CHECKED … and ${r.notChecked.length - 20} more`);
   if (!r.ok) L.push("  Fix it, or accept it with a comment on the line above: zeroday-ignore CWE-NN: reason");
@@ -54,11 +57,15 @@ function location(f: GuardFinding): string {
 export function toAnnotations(r: GuardResult): string {
   const data = (s: string) => clean(s).replace(/%/g, "%25");
   const prop = (s: string) => data(s).replace(/:/g, "%3A").replace(/,/g, "%2C");
+  const suggestions = (r.antares?.suggestions ?? []).map(
+    (s) => `::notice file=${prop(s.file)},title=${prop(`Antares ${s.cwes.join(" ")}`)}::${data(`Suggests a review: ${s.title}`)}`,
+  );
   return r.findings
     .map(
       (f) =>
         `::${f.blocking ? "error" : "warning"} file=${prop(f.file)},line=${f.line},endLine=${f.endLine},title=${prop(`ZERODAY ${f.cwe}`)}::${data(`${f.title} — ${f.note}`)}`,
     )
+    .concat(suggestions)
     .join("\n");
 }
 
@@ -73,6 +80,12 @@ export function toMarkdown(r: GuardResult): string {
       L.push(`| ${f.blocking ? "**review**" : "warning"} | ${code(`${f.file}:${f.line}`)} | ${f.cwe} | ${md(f.title)}. ${md(f.note)} |`);
     }
     L.push("");
+  }
+  if (r.antares) {
+    L.push(`**Antares** (${code(r.antares.model)}) read ${plural(r.antares.filesRead, "file")} for ${r.antares.cwes.join(", ")}:`, "");
+    if (r.antares.suggestions.length === 0) L.push("- nothing to suggest in the changed files");
+    for (const s of r.antares.suggestions) L.push(`- review ${code(s.file)} for ${s.cwes.join(", ")}: ${md(s.title)}`);
+    L.push("", "_Suggestions from a model. They never block, may be wrong, and may concern code that was there before._", "");
   }
   if (r.suppressed.length > 0) {
     L.push("**Accepted in this change** (`zeroday-ignore`):", "");

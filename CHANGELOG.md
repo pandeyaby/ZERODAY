@@ -3,6 +3,15 @@
 All notable changes to ZERODAY. The stable surface is defined in
 [`docs/stability.md`](./docs/stability.md).
 
+## Unreleased
+
+### Added
+- **`zeroday guard --antares`**: Antares-1B as a second reviewer of a change. It
+  reads the changed files and what they are linked to, and suggests what to
+  review for weaknesses the rules have no model of: missing authorization, broken
+  authentication, ReDoS and prototype pollution. It never blocks, and the result
+  says so when it did not run. `--antares-cwe` picks other weaknesses.
+
 ## 1.1.2
 
 Security release for the Desk web UI. **Upgrade if you run the Docker image**, in
