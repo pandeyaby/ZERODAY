@@ -11,7 +11,7 @@ VOICE = os.environ.get("KOKORO_VOICE", "af_heart")
 SPEED = 0.93  # a little slower than normal, to be easy to follow
 GAP = 0.45  # seconds of silence between sentences
 # The captions show the text as written; the voice gets a spelling it reads correctly.
-SAY = [(r"\bZERODAY\b", "Zero Day"), (r"\bAntares-1B\b", "Antares one B"), (r"\bGPU\b", "G P U"), (r"\bAI\b", "A I"),
+SAY = [(r"\bZERODAY\b", "Zero Day"), (r"\bAntares-1B\b", "Antares one B"), (r"\bGPU\b", "G P U"),
        (r"\bSemgrep\b", "Sem grep"), (r"\bCloudreve\b", "Cloud Reev"), (r"\bRunPod\b", "Run Pod"), (r"router\.go", "router dot go")]
 
 os.makedirs(OUT, exist_ok=True)
