@@ -7,9 +7,11 @@ Usage: python3 scripts/demo-video/capture.py            (RUNPOD_API_KEY and HF_T
        python3 scripts/demo-video/capture.py --no-gpu   (rules only, to try the script)
 
 Writes ~/zeroday-demo/recording.zip: the terminal text and how long each command
-took. Your keys are not in it, and your home folder is shown as ~.
+took, what nvidia-smi and vLLM report on the GPU during each review, and the steps
+Antares took (the searches and files it read in these public projects). Your keys
+are not in it, and your home folder is shown as ~.
 """
-import json, os, re, subprocess, sys, time, zipfile
+import json, os, subprocess, sys, threading, time, urllib.request, zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -30,6 +32,57 @@ def clean(text):
     for s in SECRETS:
         text = text.replace(s, "<secret>")
     return text.replace(str(Path.home()), "~")
+
+
+def on_gpu(command, timeout=20):
+    """Run a command inside the pod (Runpod's exec API); its output, or None."""
+    try:
+        pod = json.loads((WORK / ".zeroday/antares-pod.json").read_text())["podId"]
+        req = urllib.request.Request(
+            f"https://api.runpod.io/v2/pods/{pod}/exec",
+            data=json.dumps({"command": ["sh", "-c", command], "timeoutSeconds": timeout}).encode(),
+            headers={"Authorization": f"Bearer {os.environ['RUNPOD_API_KEY'].strip()}", "Content-Type": "application/json", "User-Agent": "zeroday-demo"},
+        )
+        with urllib.request.urlopen(req, timeout=timeout + 20) as res:
+            return clean(json.load(res)["stdout"])
+    except Exception as e:  # evidence is extra: never lose the review because of it
+        print(f"  (GPU reading failed: {clean(str(e))[:120]})", flush=True)
+        return None
+
+
+SMI = "nvidia-smi --query-gpu=name,utilization.gpu,memory.used,memory.total,power.draw,temperature.gpu --format=csv,noheader,nounits"
+METRICS = "python3 -c \"import urllib.request as u;print(u.urlopen('http://127.0.0.1:8000/metrics').read().decode())\" | grep -E '^vllm:(prompt_tokens_total|generation_tokens_total|num_requests_running|request_success_total)'"
+
+
+class Watch:
+    """While a review runs: nvidia-smi twice a second, vLLM's token counters before and after, Antares' own trace."""
+
+    def __init__(self, name):
+        self.name, self.samples, self.stop = name, [], threading.Event()
+        self.traces = Path(os.environ.get("ANTARES_DATA_DIR") or Path.home() / ".local/share/antares-cli") / "traces"
+
+    def loop(self):
+        while not self.stop.is_set():
+            out = on_gpu(f"for i in 1 2 3 4 5 6; do date +%s.%N | tr '\\n' ' '; {SMI}; sleep 0.5; done")
+            if out is None:
+                return
+            self.samples += out.splitlines()
+
+    def __enter__(self):
+        self.before, self.old = on_gpu(METRICS), set(self.traces.glob("*.jsonl"))
+        self.thread = threading.Thread(target=self.loop, daemon=True)
+        self.thread.start()
+        self.t0 = time.time()
+
+    def __exit__(self, *_):
+        t1 = time.time()
+        self.stop.set()
+        self.thread.join(timeout=45)
+        (OUT / f"gpu-{self.name}.json").write_text(json.dumps({"start": self.t0, "end": t1, "nvidiaSmi": self.samples, "metricsBefore": self.before, "metricsAfter": on_gpu(METRICS)}, indent=1))
+        steps = [json.loads(line) for f in sorted(set(self.traces.glob("*.jsonl")) - self.old) for line in clean(f.read_text()).splitlines()]
+        (OUT / f"trace-{self.name}.json").write_text(json.dumps(steps, indent=1))
+        busy = [int(x.split(",")[1]) for x in self.samples if x.count(",") == 5 and x.split(",")[1].strip().isdigit()]
+        print(f"  GPU: {len(busy)} readings, peak {max(busy, default=0)}% busy. Antares: {sum(x.get('phase') == 'tool_call' for x in steps)} steps recorded.", flush=True)
 
 
 def record(name, args, shown):
@@ -76,8 +129,10 @@ def main():
         try:
             if record("up", ["antares", "up", "--yes", "--max-minutes", "30"], "zeroday antares up"):
                 sys.exit("Antares did not start; see above.")
+            (OUT / "nvidia-smi.json").write_text(json.dumps({"text": on_gpu("nvidia-smi")}))
             for i, name in names.items():
-                record(f"antares-{i}", ["guard", "--repo", name, "--since", "HEAD~1", "--antares"], f"zeroday guard --repo {name} --since HEAD~1 --antares")
+                with Watch(i):
+                    record(f"antares-{i}", ["guard", "--repo", name, "--since", "HEAD~1", "--antares"], f"zeroday guard --repo {name} --since HEAD~1 --antares")
         finally:
             record("down", ["antares", "down"], "zeroday antares down")
     (OUT / "meta.json").write_text(json.dumps({"version": VERSION, "date": time.strftime("%Y-%m-%d"), "cases": {i: {"repo": n, "groundTruth": cases[i]["groundTruth"], "cwe": cases[i]["cwe"], "summary": cases[i]["summary"]} for i, n in names.items()}}, indent=1))
@@ -88,4 +143,5 @@ def main():
     print(f"\nDone. Send this file: {target}")
 
 
-main()
+if __name__ == "__main__":
+    main()
