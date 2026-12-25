@@ -63,10 +63,10 @@ size. (In the 48th the ordinary commit had only built files, which `guard` skips
 
 | | Vulnerable change | Ordinary change |
 | --- | --- | --- |
-| Named the right weakness, in a file the fix changed (ordinary: in any file) | 47% <sub>32–62</sub> (22 of 47) | 17% <sub>6–28</sub> (8 of 47) |
+| Named the right weakness | 47% <sub>32–62</sub> (22 of 47) | 17% <sub>6–28</sub> (8 of 47) |
 | Suggested anything | 64% <sub>49–77</sub> (30 of 47) | 34% <sub>21–49</sub> (16 of 47) |
 
-| Weakness | Cases | Right weakness and file | Same weakness on the ordinary change | Rules, Semgrep |
+| Weakness | Cases | Named on the vulnerable change | Named on the ordinary change | Rules, Semgrep |
 | --- | --- | --- | --- | --- |
 | CWE-862 | 11 | 4 | 2 | 0 |
 | CWE-287 | 12 | 4 | 1 | 0 |
@@ -74,7 +74,11 @@ size. (In the 48th the ordinary commit had only built files, which `guard` skips
 | CWE-1321 | 12 | 9 | 5 | 0 |
 
 - **It finds what the rules and Semgrep CE cannot.** Both caught none of these 47.
-  Antares named the right weakness in a file the real fix changed in 22.
+  Antares named the right weakness in 22.
+- **What is measured is the weakness, not the file.** `guard` shows suggestions for
+  changed files only, and here those are the files of the undone fix. How well Antares
+  finds the right file in a whole repository is measured in
+  [`antares-benchmark.md`](./antares-benchmark.md).
 - **It reacts to the vulnerability, not to any change.** In 15 projects it named the
   weakness on the vulnerable change only, in 1 on the ordinary change only.
 - **It also speaks up on a third of ordinary changes**, so it suggests and never

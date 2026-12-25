@@ -1,0 +1,11 @@
+{
+ "command": "zeroday antares down",
+ "exit": 0,
+ "seconds": 1.1,
+ "lines": [
+  [
+   1.1,
+   "Pod q4g4d10mu1o7vq deleted after 3 min (\u2248 $0.03)."
+  ]
+ ]
+}

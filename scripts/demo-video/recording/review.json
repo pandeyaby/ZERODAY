@@ -1,0 +1,620 @@
+{
+ "case": "GHSA-w89x-c962-c44g",
+ "gpu": "NVIDIA A40",
+ "seconds": 21.3,
+ "tokensIn": 291692,
+ "tokensOut": 3506,
+ "requests": 67,
+ "nvidiaSmi": [
+  {
+   "t": -3.96,
+   "util": 0,
+   "memMiB": 44001,
+   "memTotalMiB": 46068,
+   "watts": 109.37,
+   "celsius": 44
+  },
+  {
+   "t": -3.42,
+   "util": 0,
+   "memMiB": 44001,
+   "memTotalMiB": 46068,
+   "watts": 109.45,
+   "celsius": 44
+  },
+  {
+   "t": -2.89,
+   "util": 0,
+   "memMiB": 44001,
+   "memTotalMiB": 46068,
+   "watts": 109.4,
+   "celsius": 44
+  },
+  {
+   "t": -2.35,
+   "util": 0,
+   "memMiB": 44001,
+   "memTotalMiB": 46068,
+   "watts": 109.4,
+   "celsius": 44
+  },
+  {
+   "t": -1.81,
+   "util": 0,
+   "memMiB": 44001,
+   "memTotalMiB": 46068,
+   "watts": 109.39,
+   "celsius": 44
+  },
+  {
+   "t": -1.28,
+   "util": 0,
+   "memMiB": 44001,
+   "memTotalMiB": 46068,
+   "watts": 109.39,
+   "celsius": 44
+  },
+  {
+   "t": -0.08,
+   "util": 0,
+   "memMiB": 44001,
+   "memTotalMiB": 46068,
+   "watts": 109.4,
+   "celsius": 44
+  },
+  {
+   "t": 0.45,
+   "util": 0,
+   "memMiB": 44001,
+   "memTotalMiB": 46068,
+   "watts": 109.37,
+   "celsius": 44
+  },
+  {
+   "t": 0.99,
+   "util": 100,
+   "memMiB": 44039,
+   "memTotalMiB": 46068,
+   "watts": 142.93,
+   "celsius": 47
+  },
+  {
+   "t": 1.53,
+   "util": 0,
+   "memMiB": 44039,
+   "memTotalMiB": 46068,
+   "watts": 187.12,
+   "celsius": 47
+  },
+  {
+   "t": 2.07,
+   "util": 100,
+   "memMiB": 44039,
+   "memTotalMiB": 46068,
+   "watts": 202.6,
+   "celsius": 50
+  },
+  {
+   "t": 2.61,
+   "util": 70,
+   "memMiB": 44039,
+   "memTotalMiB": 46068,
+   "watts": 206.08,
+   "celsius": 49
+  },
+  {
+   "t": 3.64,
+   "util": 0,
+   "memMiB": 44039,
+   "memTotalMiB": 46068,
+   "watts": 226.46,
+   "celsius": 50
+  },
+  {
+   "t": 4.18,
+   "util": 100,
+   "memMiB": 44039,
+   "memTotalMiB": 46068,
+   "watts": 226.66,
+   "celsius": 51
+  },
+  {
+   "t": 4.72,
+   "util": 100,
+   "memMiB": 44039,
+   "memTotalMiB": 46068,
+   "watts": 221.13,
+   "celsius": 51
+  },
+  {
+   "t": 5.27,
+   "util": 100,
+   "memMiB": 44039,
+   "memTotalMiB": 46068,
+   "watts": 209.58,
+   "celsius": 50
+  },
+  {
+   "t": 5.81,
+   "util": 100,
+   "memMiB": 44039,
+   "memTotalMiB": 46068,
+   "watts": 227.59,
+   "celsius": 52
+  },
+  {
+   "t": 6.35,
+   "util": 100,
+   "memMiB": 44103,
+   "memTotalMiB": 46068,
+   "watts": 264.03,
+   "celsius": 54
+  },
+  {
+   "t": 7.73,
+   "util": 100,
+   "memMiB": 44103,
+   "memTotalMiB": 46068,
+   "watts": 219.22,
+   "celsius": 54
+  },
+  {
+   "t": 8.28,
+   "util": 0,
+   "memMiB": 44103,
+   "memTotalMiB": 46068,
+   "watts": 228.32,
+   "celsius": 52
+  },
+  {
+   "t": 8.82,
+   "util": 100,
+   "memMiB": 44103,
+   "memTotalMiB": 46068,
+   "watts": 231.86,
+   "celsius": 56
+  },
+  {
+   "t": 9.36,
+   "util": 100,
+   "memMiB": 44103,
+   "memTotalMiB": 46068,
+   "watts": 262.2,
+   "celsius": 54
+  },
+  {
+   "t": 9.92,
+   "util": 100,
+   "memMiB": 44103,
+   "memTotalMiB": 46068,
+   "watts": 249.27,
+   "celsius": 54
+  },
+  {
+   "t": 10.47,
+   "util": 100,
+   "memMiB": 44103,
+   "memTotalMiB": 46068,
+   "watts": 240.4,
+   "celsius": 54
+  },
+  {
+   "t": 11.68,
+   "util": 100,
+   "memMiB": 44103,
+   "memTotalMiB": 46068,
+   "watts": 244.31,
+   "celsius": 54
+  },
+  {
+   "t": 12.22,
+   "util": 100,
+   "memMiB": 44103,
+   "memTotalMiB": 46068,
+   "watts": 239.02,
+   "celsius": 55
+  },
+  {
+   "t": 12.76,
+   "util": 100,
+   "memMiB": 44103,
+   "memTotalMiB": 46068,
+   "watts": 241.55,
+   "celsius": 55
+  },
+  {
+   "t": 13.3,
+   "util": 81,
+   "memMiB": 44103,
+   "memTotalMiB": 46068,
+   "watts": 208.04,
+   "celsius": 52
+  },
+  {
+   "t": 13.84,
+   "util": 100,
+   "memMiB": 44103,
+   "memTotalMiB": 46068,
+   "watts": 223.56,
+   "celsius": 55
+  },
+  {
+   "t": 14.38,
+   "util": 49,
+   "memMiB": 44103,
+   "memTotalMiB": 46068,
+   "watts": 231.16,
+   "celsius": 54
+  },
+  {
+   "t": 15.76,
+   "util": 100,
+   "memMiB": 44103,
+   "memTotalMiB": 46068,
+   "watts": 250.15,
+   "celsius": 55
+  },
+  {
+   "t": 16.3,
+   "util": 100,
+   "memMiB": 44103,
+   "memTotalMiB": 46068,
+   "watts": 242.52,
+   "celsius": 56
+  },
+  {
+   "t": 16.84,
+   "util": 100,
+   "memMiB": 44103,
+   "memTotalMiB": 46068,
+   "watts": 214.94,
+   "celsius": 55
+  },
+  {
+   "t": 17.38,
+   "util": 100,
+   "memMiB": 44103,
+   "memTotalMiB": 46068,
+   "watts": 217.22,
+   "celsius": 56
+  },
+  {
+   "t": 17.93,
+   "util": 100,
+   "memMiB": 44103,
+   "memTotalMiB": 46068,
+   "watts": 245.2,
+   "celsius": 56
+  },
+  {
+   "t": 18.47,
+   "util": 100,
+   "memMiB": 44103,
+   "memTotalMiB": 46068,
+   "watts": 244.41,
+   "celsius": 56
+  },
+  {
+   "t": 19.5,
+   "util": 100,
+   "memMiB": 44103,
+   "memTotalMiB": 46068,
+   "watts": 242.35,
+   "celsius": 56
+  },
+  {
+   "t": 20.04,
+   "util": 100,
+   "memMiB": 44103,
+   "memTotalMiB": 46068,
+   "watts": 243.86,
+   "celsius": 58
+  },
+  {
+   "t": 20.58,
+   "util": 100,
+   "memMiB": 44103,
+   "memTotalMiB": 46068,
+   "watts": 254.99,
+   "celsius": 57
+  },
+  {
+   "t": 21.12,
+   "util": 100,
+   "memMiB": 44103,
+   "memTotalMiB": 46068,
+   "watts": 255.5,
+   "celsius": 57
+  },
+  {
+   "t": 21.66,
+   "util": 0,
+   "memMiB": 44103,
+   "memTotalMiB": 46068,
+   "watts": 197.71,
+   "celsius": 53
+  },
+  {
+   "t": 22.2,
+   "util": 0,
+   "memMiB": 44103,
+   "memTotalMiB": 46068,
+   "watts": 137.66,
+   "celsius": 52
+  }
+ ],
+ "steps": {
+  "CWE-1333": [
+   {
+    "t": 1.36,
+    "step": "find . -maxdepth 2 | head -n 200"
+   },
+   {
+    "t": 2.45,
+    "step": "rg -n \"regexp|regexp\\.Compile|\\.Match\\(\\)|\\.Replace\\(\\)|\\.Find\\(\\)|\\.FindAll\\(\\)|\\.FindStringRegexp\\(\" ."
+   },
+   {
+    "t": 3.44,
+    "step": "rg -n \"\\(\\?P<|(?P<|\\+\\)|\\*\\)|\\{[0-9]+\\}\" ."
+   },
+   {
+    "t": 4.21,
+    "step": "rg -n \"regexp\\.Compile\\(\" ."
+   },
+   {
+    "t": 4.94,
+    "step": "rg -n \"regexp\\.Compile\" ."
+   },
+   {
+    "t": 5.67,
+    "step": "rg -n \"\\.Match\\(\" ."
+   },
+   {
+    "t": 6.85,
+    "step": "rg -n \"\\.MatchString\\(\" ."
+   },
+   {
+    "t": 7.93,
+    "step": "rg -n \"regexp\\.Compile\" ."
+   },
+   {
+    "t": 9.15,
+    "step": "grep -RIn \"regexp\\.Compile\" ."
+   },
+   {
+    "t": 10.17,
+    "step": "grep -RIn \"MatchString\\(\" ."
+   },
+   {
+    "t": 10.98,
+    "step": "grep -RIn \"regexp\\.Compile\" ."
+   },
+   {
+    "t": 12.29,
+    "step": "grep -RIn \"regexp\\.Compile\" ."
+   },
+   {
+    "t": 13.12,
+    "step": "find . -maxdepth 2 | rg \"middleware|pkg|cmd|ent|inventory|service\""
+   },
+   {
+    "t": 14.29,
+    "step": "rg -n \"NameRegexp\" ."
+   },
+   {
+    "t": 15.95,
+    "step": "rg -n \"regexp\\.Compile\" pkg filemanager inventory service explorer"
+   },
+   {
+    "t": 17.02,
+    "step": "find pkg -maxdepth 2 | rg \"filemanager|inventory|service|explorer\""
+   },
+   {
+    "t": 18.06,
+    "step": "find pkg -name '*.go' | xargs grep -n \"NameRegexp\""
+   },
+   {
+    "t": 19.7,
+    "step": "submit_vulnerable_files [\"pkg/filemanager/fs/dbfs/validator.go\", \"inventory/types/types.go\", \"service/explorer/response.go\"]"
+   }
+  ],
+  "CWE-287": [
+   {
+    "t": 1.37,
+    "step": "find . -maxdepth 2 | head -n 200"
+   },
+   {
+    "t": 2.31,
+    "step": "rg -n \"Authenticate|authenticate|Auth\\.|auth\\.|Authenticate\\(\" ."
+   },
+   {
+    "t": 3.2,
+    "step": "rg -n \"func.*Authenticate|Authenticate\\(\" middleware pkg routers | head -n 200"
+   },
+   {
+    "t": 4.05,
+    "step": "find pkg -maxdepth 2 | rg \"auth|middleware|server|router\" | head -n 200"
+   },
+   {
+    "t": 4.93,
+    "step": "rg -n \"LoginRequired|LoginRequired\\(\" routers | head -n 200"
+   },
+   {
+    "t": 5.63,
+    "step": "read_file {\"path\": \"middleware/auth.go\"}"
+   },
+   {
+    "t": 6.74,
+    "step": "read_file {\"path\": \"pkg/auth/auth.go\"}"
+   },
+   {
+    "t": 7.92,
+    "step": "read_file {\"path\": \"pkg/auth/jwt.go\"}"
+   },
+   {
+    "t": 9.58,
+    "step": "read_file {\"path\": \"pkg/auth/jwt.go\"}"
+   },
+   {
+    "t": 11.18,
+    "step": "rg -n \"revoke|revoke\\.|RevokeToken|revoke_token|jwt_revoke\" pkg/"
+   },
+   {
+    "t": 12.42,
+    "step": "rg -n \"kv\\.Get|kv\\.Set|kv\\.Delete|kv\\.Range|cache\\.Driver|cache\" pkg/"
+   },
+   {
+    "t": 14.2,
+    "step": "rg -n \"jwt_revoke|RevokeTokenPrefix|RevokeToken|revoke_token|jwt_revoke\" pkg/auth pkg/setting"
+   },
+   {
+    "t": 15.25,
+    "step": "find pkg -maxdepth 2 | rg \"auth|setting|cache\""
+   },
+   {
+    "t": 16.25,
+    "step": "find pkg/cache -maxdepth 1"
+   },
+   {
+    "t": 17.27,
+    "step": "find pkg/cache -name '*.go'"
+   },
+   {
+    "t": 19.18,
+    "step": "submit_vulnerable_files [\"pkg/auth/jwt.go\"]"
+   }
+  ],
+  "CWE-862": [
+   {
+    "t": 1.31,
+    "step": "find . -maxdepth 2 | head -n 200"
+   },
+   {
+    "t": 4.28,
+    "step": "rg {\"pattern\": \"Authorize|authorization|Authorize\\\\(\", \"search-depth\": 2}"
+   },
+   {
+    "t": 5.2,
+    "step": "rg -n \"Authorize\\(\" . | head -n 200"
+   },
+   {
+    "t": 5.95,
+    "step": "find . -maxdepth 2 | grep -E \"middleware|middleware/|middlewares\""
+   },
+   {
+    "t": 6.81,
+    "step": "find . -path '*vendor*' | rg \"middleware|auth|auth.go\""
+   },
+   {
+    "t": 7.83,
+    "step": "find middleware -maxdepth 1 | sort | head -n 200"
+   },
+   {
+    "t": 9.04,
+    "step": "find routers -maxdepth 1 | sort | head -n 200"
+   },
+   {
+    "t": 9.92,
+    "step": "find . -maxdepth 2 | rg \"middleware/auth\\.|middleware/auth\\.go\""
+   },
+   {
+    "t": 10.71,
+    "step": "cat middleware/auth.go"
+   },
+   {
+    "t": 11.63,
+    "step": "rg -n \"Authorize|authoriz\\.|authorization\" routers middleware cmd | head -n 200"
+   },
+   {
+    "t": 12.68,
+    "step": "cat routers/router.go"
+   },
+   {
+    "t": 14.03,
+    "step": "rg -n \"Authorize|authorize|Authorization|Auth\" routers | head -n 200"
+   },
+   {
+    "t": 15.24,
+    "step": "rg -n \"DeleteOAuthGrant|DeleteOAuthGrantService|OAuthGrantDelete|oauthgrant\" routers | head -n 200"
+   },
+   {
+    "t": 16.41,
+    "step": "rg -n \"DeleteOAuthGrant\" routers controllers | head -n 200"
+   },
+   {
+    "t": 17.9,
+    "step": "find routers/controllers -maxdepth 1 | sort | head -n 200"
+   },
+   {
+    "t": 19.55,
+    "step": "submit_vulnerable_files [\"routers/router.go\", \"routers/controllers/oauth.go\"]"
+   }
+  ],
+  "CWE-1321": [
+   {
+    "t": 1.36,
+    "step": "find . -maxdepth 2 | head -n 200"
+   },
+   {
+    "t": 2.46,
+    "step": "rg -n \"\\.(yaml|yml|js|ts|go)$\" | head -n 200"
+   },
+   {
+    "t": 3.34,
+    "step": "rg -n \"\\.merge\\(\" . | head -n 200"
+   },
+   {
+    "t": 4.22,
+    "step": "rg -n \"merge\" . | head -n 200"
+   },
+   {
+    "t": 5.04,
+    "step": "rg -n \"\\.\\(\" . | head -n 200"
+   },
+   {
+    "t": 6.72,
+    "step": "rg -n \"Object\\.\" . | head -n 200"
+   },
+   {
+    "t": 7.89,
+    "step": "rg -n \"\\[\" . | head -n 200"
+   },
+   {
+    "t": 9.53,
+    "step": "rg -n \"\\.\\(\" pkg | head -n 200"
+   },
+   {
+    "t": 10.58,
+    "step": "rg -n \"\\.\\(\" pkg/wopi | head -n 200"
+   },
+   {
+    "t": 11.95,
+    "step": "rg -n \"UnmarshalJSON|\\.UnmarshalJSON\" . | head -n 200"
+   },
+   {
+    "t": 13.0,
+    "step": "rg -n \"UnmarshalJSON|\\.UnmarshalJSON\" . | head -n 200"
+   },
+   {
+    "t": 14.11,
+    "step": "rg -n \"\\[.*\\]\" . | head -n 200"
+   },
+   {
+    "t": 15.6,
+    "step": "rg -n \"UnmarshalJSON\" ."
+   },
+   {
+    "t": 17.65,
+    "step": "rg -n \"UnmarshalJSON\" pkg | head -n 200"
+   },
+   {
+    "t": 19.29,
+    "step": "read_file {\"path\": \"pkg/filemanager/fs/uri.go\"}"
+   },
+   {
+    "t": 21.24,
+    "step": "submit_vulnerable_files [\"pkg/filemanager/fs/uri.go\"]"
+   }
+  ]
+ }
+}

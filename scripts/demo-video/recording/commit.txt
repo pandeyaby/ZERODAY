@@ -1,0 +1,6 @@
+server.js:6: error: [CWE-78] Shell command built from dynamic input — Request input from line 6 (`req.query.dir`) reaches this call.
+
+ZERODAY guard: 1 new finding to review
+  staged changes · 1 file changed · 0 existing in affected files (not blocking) · 0 fixed · 0 accepted
+  Fix it, or accept it with a comment on the line above: zeroday-ignore CWE-NN: reason
+  Static rules for 10 CWEs; candidates for human review. No finding is not proof the change is safe.

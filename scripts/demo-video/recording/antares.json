@@ -1,0 +1,31 @@
+{
+ "command": "zeroday guard --repo cloudreve --since HEAD~1 --antares",
+ "exit": 0,
+ "seconds": 25.8,
+ "lines": [
+  [
+   25.8,
+   "routers/router.go:1: note: [CWE-862] Antares suggests a review: Missing Authorization"
+  ],
+  [
+   25.8,
+   ""
+  ],
+  [
+   25.8,
+   "ZERODAY guard: no new blocking findings \u00b7 1 file Antares would review"
+  ],
+  [
+   25.8,
+   "  changes since the base commit \u00b7 2 files changed \u00b7 1 existing in affected files (not blocking) \u00b7 0 fixed \u00b7 0 accepted"
+  ],
+  [
+   25.8,
+   "  Antares (fdtn-ai/antares-1b) read 454 files for CWE-862, CWE-287, CWE-1333, CWE-1321 in 22s; suggestions never block"
+  ],
+  [
+   25.8,
+   "  Static rules for 10 CWEs; candidates for human review. No finding is not proof the change is safe."
+  ]
+ ]
+}

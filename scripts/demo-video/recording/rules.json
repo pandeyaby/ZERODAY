@@ -1,0 +1,19 @@
+{
+ "command": "zeroday guard --repo cloudreve --since HEAD~1",
+ "exit": 0,
+ "seconds": 3.2,
+ "lines": [
+  [
+   3.2,
+   "ZERODAY guard: no new blocking findings"
+  ],
+  [
+   3.2,
+   "  changes since the base commit \u00b7 2 files changed \u00b7 1 existing in affected files (not blocking) \u00b7 0 fixed \u00b7 0 accepted"
+  ],
+  [
+   3.2,
+   "  Static rules for 10 CWEs; candidates for human review. No finding is not proof the change is safe."
+  ]
+ ]
+}
