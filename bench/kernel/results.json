@@ -1,0 +1,2127 @@
+{
+ "schema": "zeroday.kernel-bench.results/v2",
+ "date": "2027-01-02",
+ "model": "fdtn-ai/antares-1b",
+ "samples": 3,
+ "baselines": [
+  {
+   "cve": "CVE-2025-37864",
+   "files": 40,
+   "words": [
+    "net/dsa/user.c",
+    "net/dsa/port.c",
+    "net/dsa/switch.c",
+    "net/dsa/dsa.c",
+    "net/dsa/port.h"
+   ],
+   "largest": [
+    "net/dsa/user.c",
+    "net/dsa/port.c",
+    "net/dsa/dsa.c",
+    "net/dsa/switch.c",
+    "net/dsa/tag_sja1105.c"
+   ]
+  },
+  {
+   "cve": "CVE-2025-37887",
+   "files": 9,
+   "words": [
+    "drivers/net/ethernet/amd/pds_core/main.c",
+    "drivers/net/ethernet/amd/pds_core/fw.c",
+    "drivers/net/ethernet/amd/pds_core/dev.c",
+    "drivers/net/ethernet/amd/pds_core/adminq.c",
+    "drivers/net/ethernet/amd/pds_core/devlink.c"
+   ],
+   "largest": [
+    "drivers/net/ethernet/amd/pds_core/core.c",
+    "drivers/net/ethernet/amd/pds_core/main.c",
+    "drivers/net/ethernet/amd/pds_core/core.h",
+    "drivers/net/ethernet/amd/pds_core/dev.c",
+    "drivers/net/ethernet/amd/pds_core/adminq.c"
+   ]
+  },
+  {
+   "cve": "CVE-2025-37911",
+   "files": 32,
+   "words": [
+    "drivers/net/ethernet/broadcom/bnxt/bnxt.c",
+    "drivers/net/ethernet/broadcom/bnxt/bnxt_ethtool.c",
+    "drivers/net/ethernet/broadcom/bnxt/bnxt.h",
+    "drivers/net/ethernet/broadcom/bnxt/bnxt_sriov.c",
+    "drivers/net/ethernet/broadcom/bnxt/bnxt_ulp.c"
+   ],
+   "largest": [
+    "drivers/net/ethernet/broadcom/bnxt/bnxt_hsi.h",
+    "drivers/net/ethernet/broadcom/bnxt/bnxt.c",
+    "drivers/net/ethernet/broadcom/bnxt/bnxt_ethtool.c",
+    "drivers/net/ethernet/broadcom/bnxt/bnxt.h",
+    "drivers/net/ethernet/broadcom/bnxt/bnxt_tc.c"
+   ]
+  },
+  {
+   "cve": "CVE-2025-37958",
+   "files": 141,
+   "words": [
+    "mm/huge_memory.c",
+    "mm/rmap.c",
+    "mm/memory.c",
+    "mm/migrate.c",
+    "mm/hugetlb.c"
+   ],
+   "largest": [
+    "mm/hugetlb.c",
+    "mm/vmscan.c",
+    "mm/page_alloc.c",
+    "mm/memory.c",
+    "mm/slub.c"
+   ]
+  },
+  {
+   "cve": "CVE-2025-38101",
+   "files": 75,
+   "words": [
+    "kernel/trace/ring_buffer.c",
+    "kernel/trace/trace.c",
+    "kernel/trace/trace_events.c",
+    "kernel/trace/trace_events_hist.c",
+    "kernel/trace/trace.h"
+   ],
+   "largest": [
+    "kernel/trace/trace.c",
+    "kernel/trace/ftrace.c",
+    "kernel/trace/ring_buffer.c",
+    "kernel/trace/trace_events_hist.c",
+    "kernel/trace/trace_events.c"
+   ]
+  },
+  {
+   "cve": "CVE-2025-38124",
+   "files": 109,
+   "words": [
+    "net/ipv4/udp_offload.c",
+    "net/ipv4/udp.c",
+    "net/ipv4/tcp_offload.c",
+    "net/ipv4/ip_output.c",
+    "net/ipv4/af_inet.c"
+   ],
+   "largest": [
+    "net/ipv4/tcp_input.c",
+    "net/ipv4/tcp.c",
+    "net/ipv4/tcp_output.c",
+    "net/ipv4/udp.c",
+    "net/ipv4/nexthop.c"
+   ]
+  },
+  {
+   "cve": "CVE-2025-38147",
+   "files": 15,
+   "words": [
+    "net/netlabel/netlabel_domainhash.c",
+    "net/netlabel/netlabel_mgmt.c",
+    "net/netlabel/netlabel_kapi.c",
+    "net/netlabel/netlabel_calipso.c",
+    "net/netlabel/netlabel_unlabeled.c"
+   ],
+   "largest": [
+    "net/netlabel/netlabel_unlabeled.c",
+    "net/netlabel/netlabel_kapi.c",
+    "net/netlabel/netlabel_domainhash.c",
+    "net/netlabel/netlabel_mgmt.c",
+    "net/netlabel/netlabel_cipso_v4.c"
+   ]
+  },
+  {
+   "cve": "CVE-2025-38541",
+   "files": 14,
+   "words": [
+    "drivers/net/wireless/mediatek/mt76/mt7925/mac.c",
+    "drivers/net/wireless/mediatek/mt76/mt7925/mcu.c",
+    "drivers/net/wireless/mediatek/mt76/mt7925/main.c",
+    "drivers/net/wireless/mediatek/mt76/mt7925/init.c",
+    "drivers/net/wireless/mediatek/mt76/mt7925/debugfs.c"
+   ],
+   "largest": [
+    "drivers/net/wireless/mediatek/mt76/mt7925/mcu.c",
+    "drivers/net/wireless/mediatek/mt76/mt7925/main.c",
+    "drivers/net/wireless/mediatek/mt76/mt7925/mac.c",
+    "drivers/net/wireless/mediatek/mt76/mt7925/pci.c",
+    "drivers/net/wireless/mediatek/mt76/mt7925/mcu.h"
+   ]
+  },
+  {
+   "cve": "CVE-2025-38613",
+   "files": 3,
+   "words": [
+    "drivers/staging/gpib/common/gpib_os.c",
+    "drivers/staging/gpib/common/iblib.c",
+    "drivers/staging/gpib/common/ibsys.h"
+   ],
+   "largest": [
+    "drivers/staging/gpib/common/gpib_os.c",
+    "drivers/staging/gpib/common/iblib.c",
+    "drivers/staging/gpib/common/ibsys.h"
+   ]
+  },
+  {
+   "cve": "CVE-2025-38659",
+   "files": 45,
+   "words": [
+    "fs/gfs2/lock_dlm.c",
+    "fs/gfs2/glock.c",
+    "fs/gfs2/recovery.c",
+    "fs/gfs2/util.c",
+    "fs/gfs2/super.c"
+   ],
+   "largest": [
+    "fs/gfs2/glock.c",
+    "fs/gfs2/rgrp.c",
+    "fs/gfs2/bmap.c",
+    "fs/gfs2/inode.c",
+    "fs/gfs2/dir.c"
+   ]
+  },
+  {
+   "cve": "CVE-2025-38682",
+   "files": 15,
+   "words": [
+    "drivers/i2c/i2c-core-base.c",
+    "drivers/i2c/i2c-core-acpi.c",
+    "drivers/i2c/i2c-atr.c",
+    "drivers/i2c/i2c-core-smbus.c",
+    "drivers/i2c/i2c-smbus.c"
+   ],
+   "largest": [
+    "drivers/i2c/i2c-core-base.c",
+    "drivers/i2c/i2c-atr.c",
+    "drivers/i2c/i2c-core-acpi.c",
+    "drivers/i2c/i2c-core-smbus.c",
+    "drivers/i2c/i2c-dev.c"
+   ]
+  },
+  {
+   "cve": "CVE-2025-39709",
+   "files": 34,
+   "words": [
+    "drivers/media/platform/qcom/venus/firmware.c",
+    "drivers/media/platform/qcom/venus/vdec.c",
+    "drivers/media/platform/qcom/venus/venc.c",
+    "drivers/media/platform/qcom/venus/core.c",
+    "drivers/media/platform/qcom/venus/helpers.c"
+   ],
+   "largest": [
+    "drivers/media/platform/qcom/venus/helpers.c",
+    "drivers/media/platform/qcom/venus/vdec.c",
+    "drivers/media/platform/qcom/venus/hfi_plat_bufs_v6.c",
+    "drivers/media/platform/qcom/venus/venc.c",
+    "drivers/media/platform/qcom/venus/hfi_venus.c"
+   ]
+  },
+  {
+   "cve": "CVE-2025-39756",
+   "files": 73,
+   "words": [
+    "fs/file.c",
+    "fs/namespace.c",
+    "fs/eventpoll.c",
+    "fs/coredump.c",
+    "fs/namei.c"
+   ],
+   "largest": [
+    "fs/namespace.c",
+    "fs/namei.c",
+    "fs/dcache.c",
+    "fs/buffer.c",
+    "fs/fs-writeback.c"
+   ]
+  },
+  {
+   "cve": "CVE-2025-39803",
+   "files": 15,
+   "words": [
+    "drivers/ufs/core/ufshcd.c",
+    "drivers/ufs/core/ufs-mcq.c",
+    "drivers/ufs/core/ufs-sysfs.c",
+    "drivers/ufs/core/ufshcd-priv.h",
+    "drivers/ufs/core/ufshcd-crypto.h"
+   ],
+   "largest": [
+    "drivers/ufs/core/ufshcd.c",
+    "drivers/ufs/core/ufs-sysfs.c",
+    "drivers/ufs/core/ufs-mcq.c",
+    "drivers/ufs/core/ufshcd-priv.h",
+    "drivers/ufs/core/ufs_trace.h"
+   ]
+  },
+  {
+   "cve": "CVE-2025-39849",
+   "files": 32,
+   "words": [
+    "net/wireless/sme.c",
+    "net/wireless/scan.c",
+    "net/wireless/nl80211.c",
+    "net/wireless/mlme.c",
+    "net/wireless/trace.h"
+   ],
+   "largest": [
+    "net/wireless/nl80211.c",
+    "net/wireless/trace.h",
+    "net/wireless/reg.c",
+    "net/wireless/scan.c",
+    "net/wireless/util.c"
+   ]
+  },
+  {
+   "cve": "CVE-2025-39873",
+   "files": 10,
+   "words": [
+    "drivers/net/can/xilinx_can.c",
+    "drivers/net/can/grcan.c",
+    "drivers/net/can/janz-ican3.c",
+    "drivers/net/can/ti_hecc.c",
+    "drivers/net/can/at91_can.c"
+   ],
+   "largest": [
+    "drivers/net/can/xilinx_can.c",
+    "drivers/net/can/janz-ican3.c",
+    "drivers/net/can/grcan.c",
+    "drivers/net/can/ti_hecc.c",
+    "drivers/net/can/can327.c"
+   ]
+  },
+  {
+   "cve": "CVE-2025-39943",
+   "files": 44,
+   "words": [
+    "fs/smb/server/transport_rdma.c",
+    "fs/smb/server/smb2misc.c",
+    "fs/smb/server/transport_rdma.h",
+    "fs/smb/server/smb2pdu.c",
+    "fs/smb/server/ndr.c"
+   ],
+   "largest": [
+    "fs/smb/server/smb2pdu.c",
+    "fs/smb/server/transport_rdma.c",
+    "fs/smb/server/oplock.c",
+    "fs/smb/server/vfs.c",
+    "fs/smb/server/smbacl.c"
+   ]
+  },
+  {
+   "cve": "CVE-2025-71086",
+   "files": 10,
+   "words": [
+    "net/rose/af_rose.c",
+    "net/rose/rose_route.c",
+    "net/rose/rose_subr.c",
+    "net/rose/rose_in.c",
+    "net/rose/rose_timer.c"
+   ],
+   "largest": [
+    "net/rose/af_rose.c",
+    "net/rose/rose_route.c",
+    "net/rose/rose_subr.c",
+    "net/rose/rose_in.c",
+    "net/rose/rose_link.c"
+   ]
+  },
+  {
+   "cve": "CVE-2026-22976",
+   "files": 81,
+   "words": [
+    "net/sched/sch_qfq.c",
+    "net/sched/sch_taprio.c",
+    "net/sched/sch_fq.c",
+    "net/sched/sch_htb.c",
+    "net/sched/sch_generic.c"
+   ],
+   "largest": [
+    "net/sched/cls_flower.c",
+    "net/sched/cls_api.c",
+    "net/sched/sch_cake.c",
+    "net/sched/sch_taprio.c",
+    "net/sched/sch_api.c"
+   ]
+  },
+  {
+   "cve": "CVE-2026-23022",
+   "files": 30,
+   "words": [
+    "drivers/net/ethernet/intel/idpf/idpf_virtchnl.c",
+    "drivers/net/ethernet/intel/idpf/idpf_txrx.c",
+    "drivers/net/ethernet/intel/idpf/idpf_lib.c",
+    "drivers/net/ethernet/intel/idpf/idpf_virtchnl.h",
+    "drivers/net/ethernet/intel/idpf/idpf_main.c"
+   ],
+   "largest": [
+    "drivers/net/ethernet/intel/idpf/idpf_txrx.c",
+    "drivers/net/ethernet/intel/idpf/idpf_virtchnl.c",
+    "drivers/net/ethernet/intel/idpf/idpf_lib.c",
+    "drivers/net/ethernet/intel/idpf/virtchnl2.h",
+    "drivers/net/ethernet/intel/idpf/idpf_ethtool.c"
+   ]
+  },
+  {
+   "cve": "CVE-2026-23137",
+   "files": 23,
+   "words": [
+    "drivers/of/unittest.c",
+    "drivers/of/dynamic.c",
+    "drivers/of/overlay.c",
+    "drivers/of/of_reserved_mem.c",
+    "drivers/of/fdt.c"
+   ],
+   "largest": [
+    "drivers/of/unittest.c",
+    "drivers/of/base.c",
+    "drivers/of/property.c",
+    "drivers/of/overlay.c",
+    "drivers/of/fdt.c"
+   ]
+  },
+  {
+   "cve": "CVE-2026-23160",
+   "files": 19,
+   "words": [
+    "drivers/net/ethernet/marvell/octeon_ep/octep_main.c",
+    "drivers/net/ethernet/marvell/octeon_ep/octep_main.h",
+    "drivers/net/ethernet/marvell/octeon_ep/octep_tx.c",
+    "drivers/net/ethernet/marvell/octeon_ep/octep_cnxk_pf.c",
+    "drivers/net/ethernet/marvell/octeon_ep/octep_ctrl_mbox.h"
+   ],
+   "largest": [
+    "drivers/net/ethernet/marvell/octeon_ep/octep_main.c",
+    "drivers/net/ethernet/marvell/octeon_ep/octep_cnxk_pf.c",
+    "drivers/net/ethernet/marvell/octeon_ep/octep_cn9k_pf.c",
+    "drivers/net/ethernet/marvell/octeon_ep/octep_regs_cnxk_pf.h",
+    "drivers/net/ethernet/marvell/octeon_ep/octep_regs_cn9k_pf.h"
+   ]
+  },
+  {
+   "cve": "CVE-2026-23206",
+   "files": 30,
+   "words": [
+    "drivers/net/ethernet/freescale/dpaa2/dpaa2-switch.c",
+    "drivers/net/ethernet/freescale/dpaa2/dpaa2-switch-flower.c",
+    "drivers/net/ethernet/freescale/dpaa2/dpsw.c",
+    "drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c",
+    "drivers/net/ethernet/freescale/dpaa2/dpaa2-switch.h"
+   ],
+   "largest": [
+    "drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c",
+    "drivers/net/ethernet/freescale/dpaa2/dpaa2-switch.c",
+    "drivers/net/ethernet/freescale/dpaa2/dpni.c",
+    "drivers/net/ethernet/freescale/dpaa2/dpsw.c",
+    "drivers/net/ethernet/freescale/dpaa2/dpni.h"
+   ]
+  },
+  {
+   "cve": "CVE-2026-23298",
+   "files": 8,
+   "words": [
+    "drivers/net/can/usb/ucan.c",
+    "drivers/net/can/usb/gs_usb.c",
+    "drivers/net/can/usb/ems_usb.c",
+    "drivers/net/can/usb/usb_8dev.c",
+    "drivers/net/can/usb/nct6694_canfd.c"
+   ],
+   "largest": [
+    "drivers/net/can/usb/gs_usb.c",
+    "drivers/net/can/usb/ucan.c",
+    "drivers/net/can/usb/esd_usb.c",
+    "drivers/net/can/usb/f81604.c",
+    "drivers/net/can/usb/ems_usb.c"
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "cve": "CVE-2025-37864",
+   "arm": "cwe",
+   "sample": 0,
+   "files": [
+    "net/dsa/user.c"
+   ],
+   "seconds": 19,
+   "toolCalls": 19,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-37864",
+   "arm": "cwe",
+   "sample": 1,
+   "files": [
+    "net/dsa/dsa.c"
+   ],
+   "seconds": 15,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-37864",
+   "arm": "cwe",
+   "sample": 2,
+   "files": [
+    "net/dsa/dsa.c"
+   ],
+   "seconds": 15,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-37864",
+   "arm": "described",
+   "sample": 0,
+   "files": [
+    "net/dsa/dsa.c",
+    "net/dsa/user.c",
+    "net/dsa/tag_ocelot_8021q.c",
+    "net/dsa/tag_rtl8_4.c",
+    "net/dsa/tag_sja1105.c"
+   ],
+   "seconds": 14,
+   "toolCalls": 16,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-37864",
+   "arm": "described",
+   "sample": 1,
+   "files": [
+    "net/dsa/user.c"
+   ],
+   "seconds": 17,
+   "toolCalls": 19,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-37864",
+   "arm": "described",
+   "sample": 2,
+   "files": [],
+   "seconds": 45,
+   "toolCalls": 50,
+   "unfinished": true
+  },
+  {
+   "cve": "CVE-2025-37887",
+   "arm": "cwe",
+   "sample": 0,
+   "files": [
+    "drivers/net/ethernet/amd/pds_core/main.c"
+   ],
+   "seconds": 23,
+   "toolCalls": 23,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-37887",
+   "arm": "cwe",
+   "sample": 1,
+   "files": [
+    "drivers/net/ethernet/amd/pds_core/core.c"
+   ],
+   "seconds": 15,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-37887",
+   "arm": "cwe",
+   "sample": 2,
+   "files": [
+    "drivers/net/ethernet/amd/pds_core/core.c",
+    "drivers/net/ethernet/amd/pds_core/main.c",
+    "drivers/net/ethernet/amd/pds_core/fw.c",
+    "drivers/net/ethernet/amd/pds_core/devlink.c",
+    "drivers/net/ethernet/amd/pds_core/auxbus.c",
+    "drivers/net/ethernet/amd/pds_core/dev.c",
+    "drivers/net/ethernet/amd/pds_core/debugfs.c"
+   ],
+   "seconds": 17,
+   "toolCalls": 16,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-37887",
+   "arm": "described",
+   "sample": 0,
+   "files": [
+    "drivers/net/ethernet/amd/pds_core/core.c"
+   ],
+   "seconds": 12,
+   "toolCalls": 13,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-37887",
+   "arm": "described",
+   "sample": 1,
+   "files": [
+    "drivers/net/ethernet/amd/pds_core/fw.c"
+   ],
+   "seconds": 14,
+   "toolCalls": 13,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-37887",
+   "arm": "described",
+   "sample": 2,
+   "files": [
+    "drivers/net/ethernet/amd/pds_core/fw.c"
+   ],
+   "seconds": 17,
+   "toolCalls": 18,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-37911",
+   "arm": "cwe",
+   "sample": 0,
+   "files": [
+    "drivers/net/ethernet/broadcom/bnxt/bnxt_coredump.c"
+   ],
+   "seconds": 18,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-37911",
+   "arm": "cwe",
+   "sample": 1,
+   "files": [
+    "drivers/net/ethernet/broadcom/bnxt/bnxt_coredump.c"
+   ],
+   "seconds": 22,
+   "toolCalls": 18,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-37911",
+   "arm": "cwe",
+   "sample": 2,
+   "files": [],
+   "seconds": 42,
+   "toolCalls": 50,
+   "unfinished": true
+  },
+  {
+   "cve": "CVE-2025-37911",
+   "arm": "described",
+   "sample": 0,
+   "files": [
+    "drivers/net/ethernet/broadcom/bnxt/bnxt_coredump.c"
+   ],
+   "seconds": 20,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-37911",
+   "arm": "described",
+   "sample": 1,
+   "files": [
+    "drivers/net/ethernet/broadcom/bnxt/bnxt_coredump.c"
+   ],
+   "seconds": 22,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-37911",
+   "arm": "described",
+   "sample": 2,
+   "files": [
+    "drivers/net/ethernet/broadcom/bnxt/bnxt_ulp.c"
+   ],
+   "seconds": 17,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-37958",
+   "arm": "cwe",
+   "sample": 0,
+   "files": [
+    "mm/filemap.c",
+    "mm/migrate_device.c",
+    "mm/page-writeback.c",
+    "mm/shmem.c",
+    "mm/swap_state.c",
+    "mm/util.c",
+    "mm/memory-failure.c"
+   ],
+   "seconds": 18,
+   "toolCalls": 14,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-37958",
+   "arm": "cwe",
+   "sample": 1,
+   "files": [
+    "mm/slab_common.c",
+    "mm/slub.c"
+   ],
+   "seconds": 21,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-37958",
+   "arm": "cwe",
+   "sample": 2,
+   "files": [
+    "mm/vma.c"
+   ],
+   "seconds": 21,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-37958",
+   "arm": "described",
+   "sample": 0,
+   "files": [
+    "mm/huge_memory.c"
+   ],
+   "seconds": 18,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-37958",
+   "arm": "described",
+   "sample": 1,
+   "files": [
+    "mm/huge_memory.c"
+   ],
+   "seconds": 23,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-37958",
+   "arm": "described",
+   "sample": 2,
+   "files": [
+    "mm/huge_memory.c"
+   ],
+   "seconds": 21,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38101",
+   "arm": "cwe",
+   "sample": 0,
+   "files": [],
+   "seconds": 63,
+   "toolCalls": 50,
+   "unfinished": true
+  },
+  {
+   "cve": "CVE-2025-38101",
+   "arm": "cwe",
+   "sample": 1,
+   "files": [
+    "kernel/trace/ring_buffer.c"
+   ],
+   "seconds": 23,
+   "toolCalls": 18,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38101",
+   "arm": "cwe",
+   "sample": 2,
+   "files": [
+    "kernel/trace/ring_buffer.c"
+   ],
+   "seconds": 17,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38101",
+   "arm": "described",
+   "sample": 0,
+   "files": [
+    "kernel/trace/ring_buffer.c"
+   ],
+   "seconds": 20,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38101",
+   "arm": "described",
+   "sample": 1,
+   "files": [
+    "kernel/trace/ring_buffer.c"
+   ],
+   "seconds": 23,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38101",
+   "arm": "described",
+   "sample": 2,
+   "files": [
+    "kernel/trace/ring_buffer.c"
+   ],
+   "seconds": 18,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38124",
+   "arm": "cwe",
+   "sample": 0,
+   "files": [
+    "net/ipv4/fib_trie.c"
+   ],
+   "seconds": 20,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38124",
+   "arm": "cwe",
+   "sample": 1,
+   "files": [
+    "net/ipv4/cipso_ipv4.c"
+   ],
+   "seconds": 22,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38124",
+   "arm": "cwe",
+   "sample": 2,
+   "files": [
+    "net/ipv4/ip_input.c"
+   ],
+   "seconds": 17,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38124",
+   "arm": "described",
+   "sample": 0,
+   "files": [
+    "net/ipv4/udp_offload.c"
+   ],
+   "seconds": 22,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38124",
+   "arm": "described",
+   "sample": 1,
+   "files": [
+    "net/ipv4/udp_offload.c",
+    "net/ipv4/udp.c",
+    "net/ipv4/tcp_offload.c",
+    "net/ipv4/tcp.c"
+   ],
+   "seconds": 21,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38124",
+   "arm": "described",
+   "sample": 2,
+   "files": [
+    "net/ipv4/inet_fragment.c"
+   ],
+   "seconds": 15,
+   "toolCalls": 14,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38147",
+   "arm": "cwe",
+   "sample": 0,
+   "files": [
+    "net/netlabel/netlabel_unlabeled.c",
+    "net/netlabel/netlabel_domainhash.c",
+    "net/netlabel/netlabel_kapi.c",
+    "net/netlabel/netlabel_addrlist.c",
+    "net/netlabel/netlabel_calipso.c",
+    "net/netlabel/netlabel_cipso_v4.c",
+    "net/netlabel/netlabel_mgmt.c"
+   ],
+   "seconds": 16,
+   "toolCalls": 16,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38147",
+   "arm": "cwe",
+   "sample": 1,
+   "files": [
+    "net/netlabel/netlabel_unlabeled.c"
+   ],
+   "seconds": 19,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38147",
+   "arm": "cwe",
+   "sample": 2,
+   "files": [
+    "net/netlabel/netlabel_domainhash.c"
+   ],
+   "seconds": 15,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38147",
+   "arm": "described",
+   "sample": 0,
+   "files": [
+    "net/netlabel/netlabel_calipso.c",
+    "net/netlabel/netlabel_domainhash.c",
+    "net/netlabel/netlabel_mgmt.c",
+    "net/netlabel/netlabel_user.c"
+   ],
+   "seconds": 13,
+   "toolCalls": 14,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38147",
+   "arm": "described",
+   "sample": 1,
+   "files": [],
+   "seconds": 16,
+   "toolCalls": 15,
+   "unfinished": true
+  },
+  {
+   "cve": "CVE-2025-38147",
+   "arm": "described",
+   "sample": 2,
+   "files": [
+    "net/netlabel/netlabel_mgmt.c"
+   ],
+   "seconds": 14,
+   "toolCalls": 14,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38541",
+   "arm": "cwe",
+   "sample": 0,
+   "files": [
+    "drivers/net/wireless/mediatek/mt76/mt7925/mac.c"
+   ],
+   "seconds": 17,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38541",
+   "arm": "cwe",
+   "sample": 1,
+   "files": [
+    "drivers/net/wireless/mediatek/mt76/mt7925/pci_mac.c"
+   ],
+   "seconds": 16,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38541",
+   "arm": "cwe",
+   "sample": 2,
+   "files": [
+    "drivers/net/wireless/mediatek/mt76/mt7925/usb.c"
+   ],
+   "seconds": 20,
+   "toolCalls": 23,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38541",
+   "arm": "described",
+   "sample": 0,
+   "files": [
+    "drivers/net/wireless/mediatek/mt76/mt7925/init.c"
+   ],
+   "seconds": 14,
+   "toolCalls": 14,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38541",
+   "arm": "described",
+   "sample": 1,
+   "files": [
+    "drivers/net/wireless/mediatek/mt76/mt7925/init.c"
+   ],
+   "seconds": 15,
+   "toolCalls": 14,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38541",
+   "arm": "described",
+   "sample": 2,
+   "files": [
+    "drivers/net/wireless/mediatek/mt76/mt7925/main.c",
+    "drivers/net/wireless/mediatek/mt76/mt7925/mcu.c",
+    "drivers/net/wireless/mediatek/mt76/mt7925/mac.c"
+   ],
+   "seconds": 15,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38613",
+   "arm": "cwe",
+   "sample": 0,
+   "files": [
+    "drivers/staging/gpib/common/iblib.c"
+   ],
+   "seconds": 13,
+   "toolCalls": 16,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38613",
+   "arm": "cwe",
+   "sample": 1,
+   "files": [
+    "drivers/staging/gpib/common/iblib.c",
+    "drivers/staging/gpib/common/gpib_os.c"
+   ],
+   "seconds": 15,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38613",
+   "arm": "cwe",
+   "sample": 2,
+   "files": [
+    "drivers/staging/gpib/common/gpib_os.c"
+   ],
+   "seconds": 17,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38613",
+   "arm": "described",
+   "sample": 0,
+   "files": [
+    "drivers/staging/gpib/common/gpib_os.c",
+    "drivers/staging/gpib/common/iblib.c"
+   ],
+   "seconds": 14,
+   "toolCalls": 16,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38613",
+   "arm": "described",
+   "sample": 1,
+   "files": [
+    "drivers/staging/gpib/common/iblib.c"
+   ],
+   "seconds": 15,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38613",
+   "arm": "described",
+   "sample": 2,
+   "files": [
+    "drivers/staging/gpib/common/gpib_os.c"
+   ],
+   "seconds": 19,
+   "toolCalls": 19,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38659",
+   "arm": "cwe",
+   "sample": 0,
+   "files": [
+    "fs/gfs2/log.c"
+   ],
+   "seconds": 18,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38659",
+   "arm": "cwe",
+   "sample": 1,
+   "files": [
+    "fs/gfs2/inode.c"
+   ],
+   "seconds": 14,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38659",
+   "arm": "cwe",
+   "sample": 2,
+   "files": [
+    "fs/gfs2/glock.c"
+   ],
+   "seconds": 14,
+   "toolCalls": 14,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38659",
+   "arm": "described",
+   "sample": 0,
+   "files": [
+    "fs/gfs2/log.c",
+    "fs/gfs2/glops.c",
+    "fs/gfs2/meta_io.c",
+    "fs/gfs2/recovery.c"
+   ],
+   "seconds": 15,
+   "toolCalls": 14,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38659",
+   "arm": "described",
+   "sample": 1,
+   "files": [
+    "fs/gfs2/log.c"
+   ],
+   "seconds": 13,
+   "toolCalls": 13,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38659",
+   "arm": "described",
+   "sample": 2,
+   "files": [
+    "fs/gfs2/recovery.c"
+   ],
+   "seconds": 17,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38682",
+   "arm": "cwe",
+   "sample": 0,
+   "files": [
+    "drivers/i2c/i2c-dev.c"
+   ],
+   "seconds": 15,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38682",
+   "arm": "cwe",
+   "sample": 1,
+   "files": [
+    "drivers/i2c/i2c-atr.c"
+   ],
+   "seconds": 14,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38682",
+   "arm": "cwe",
+   "sample": 2,
+   "files": [
+    "drivers/i2c/i2c-atr.c"
+   ],
+   "seconds": 24,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38682",
+   "arm": "described",
+   "sample": 0,
+   "files": [
+    "drivers/i2c/i2c-core-base.c"
+   ],
+   "seconds": 17,
+   "toolCalls": 14,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38682",
+   "arm": "described",
+   "sample": 1,
+   "files": [
+    "drivers/i2c/i2c-core-base.c"
+   ],
+   "seconds": 23,
+   "toolCalls": 18,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-38682",
+   "arm": "described",
+   "sample": 2,
+   "files": [
+    "drivers/i2c/i2c-atr.c"
+   ],
+   "seconds": 20,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39709",
+   "arm": "cwe",
+   "sample": 0,
+   "files": [
+    "drivers/media/platform/qcom/venus/hfi_parser.c"
+   ],
+   "seconds": 19,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39709",
+   "arm": "cwe",
+   "sample": 1,
+   "files": [
+    "drivers/media/platform/qcom/venus/pm_helpers.c",
+    "drivers/media/platform/qcom/venus/core.h",
+    "drivers/media/platform/qcom/venus/hfi_platform_v4.c",
+    "drivers/media/platform/qcom/venus/hfi_msgs.c",
+    "drivers/media/platform/qcom/venus/venc_ctrls.c",
+    "drivers/media/platform/qcom/venus/hfi_parser.c"
+   ],
+   "seconds": 18,
+   "toolCalls": 16,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39709",
+   "arm": "cwe",
+   "sample": 2,
+   "files": [
+    "drivers/media/platform/qcom/venus/hfi_parser.c"
+   ],
+   "seconds": 16,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39709",
+   "arm": "described",
+   "sample": 0,
+   "files": [
+    "drivers/media/platform/qcom/venus/hfi_venus.c",
+    "drivers/media/platform/qcom/venus/core.c",
+    "drivers/media/platform/qcom/venus/hfi_parser.c",
+    "drivers/media/platform/qcom/venus/hfi_cmds.c",
+    "drivers/media/platform/qcom/venus/venc.c",
+    "drivers/media/platform/qcom/venus/pm_helpers.c"
+   ],
+   "seconds": 19,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39709",
+   "arm": "described",
+   "sample": 1,
+   "files": [
+    "drivers/media/platform/qcom/venus/core.c"
+   ],
+   "seconds": 14,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39709",
+   "arm": "described",
+   "sample": 2,
+   "files": [],
+   "seconds": 45,
+   "toolCalls": 50,
+   "unfinished": true
+  },
+  {
+   "cve": "CVE-2025-39756",
+   "arm": "cwe",
+   "sample": 0,
+   "files": [
+    "fs/super.c"
+   ],
+   "seconds": 22,
+   "toolCalls": 18,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39756",
+   "arm": "cwe",
+   "sample": 1,
+   "files": [
+    "fs/binfmt_elf_fdpic.c"
+   ],
+   "seconds": 19,
+   "toolCalls": 16,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39756",
+   "arm": "cwe",
+   "sample": 2,
+   "files": [
+    "fs/anon_inodes.c",
+    "fs/libfs.c",
+    "fs/aio.c"
+   ],
+   "seconds": 20,
+   "toolCalls": 16,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39756",
+   "arm": "described",
+   "sample": 0,
+   "files": [
+    "fs/file_table.c",
+    "fs/file.c",
+    "fs/locks.c",
+    "fs/namespace.c"
+   ],
+   "seconds": 21,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39756",
+   "arm": "described",
+   "sample": 1,
+   "files": [
+    "fs/file.c"
+   ],
+   "seconds": 21,
+   "toolCalls": 19,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39756",
+   "arm": "described",
+   "sample": 2,
+   "files": [
+    "fs/binfmt_elf_fdpic.c"
+   ],
+   "seconds": 11,
+   "toolCalls": 10,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39803",
+   "arm": "cwe",
+   "sample": 0,
+   "files": [
+    "drivers/ufs/core/ufshcd.c"
+   ],
+   "seconds": 15,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39803",
+   "arm": "cwe",
+   "sample": 1,
+   "files": [
+    "drivers/ufs/core/ufs-fault-injection.c"
+   ],
+   "seconds": 14,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39803",
+   "arm": "cwe",
+   "sample": 2,
+   "files": [
+    "drivers/ufs/core/ufshcd.c"
+   ],
+   "seconds": 17,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39803",
+   "arm": "described",
+   "sample": 0,
+   "files": [
+    "drivers/ufs/core/ufshcd.c"
+   ],
+   "seconds": 18,
+   "toolCalls": 14,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39803",
+   "arm": "described",
+   "sample": 1,
+   "files": [
+    "drivers/ufs/core/ufshcd.c"
+   ],
+   "seconds": 15,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39803",
+   "arm": "described",
+   "sample": 2,
+   "files": [
+    "drivers/ufs/core/ufs-mcq.c",
+    "drivers/ufs/core/ufshcd-priv.h",
+    "drivers/ufs/core/ufshcd.c"
+   ],
+   "seconds": 18,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39849",
+   "arm": "cwe",
+   "sample": 0,
+   "files": [
+    "net/wireless/nl80211.c",
+    "net/wireless/mesh.c",
+    "net/wireless/scan.c",
+    "net/wireless/util.c",
+    "net/wireless/ap.c",
+    "net/wireless/mlme.c",
+    "net/wireless/wext-priv.c"
+   ],
+   "seconds": 20,
+   "toolCalls": 18,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39849",
+   "arm": "cwe",
+   "sample": 1,
+   "files": [
+    "net/wireless/nl80211.c"
+   ],
+   "seconds": 21,
+   "toolCalls": 20,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39849",
+   "arm": "cwe",
+   "sample": 2,
+   "files": [
+    "net/wireless/nl80211.c"
+   ],
+   "seconds": 17,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39849",
+   "arm": "described",
+   "sample": 0,
+   "files": [
+    "net/wireless/nl80211.c",
+    "net/wireless/nl80211.h",
+    "net/wireless/wext-priv.c",
+    "net/wireless/wext-sme.c"
+   ],
+   "seconds": 17,
+   "toolCalls": 16,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39849",
+   "arm": "described",
+   "sample": 1,
+   "files": [
+    "net/wireless/wext-compat.c",
+    "net/wireless/wext-sme.c"
+   ],
+   "seconds": 15,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39849",
+   "arm": "described",
+   "sample": 2,
+   "files": [
+    "net/wireless/sme.c"
+   ],
+   "seconds": 16,
+   "toolCalls": 16,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39873",
+   "arm": "cwe",
+   "sample": 0,
+   "files": [
+    "drivers/net/can/vxcan.c"
+   ],
+   "seconds": 16,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39873",
+   "arm": "cwe",
+   "sample": 1,
+   "files": [
+    "drivers/net/can/bxcan.c"
+   ],
+   "seconds": 16,
+   "toolCalls": 14,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39873",
+   "arm": "cwe",
+   "sample": 2,
+   "files": [
+    "drivers/net/can/bxcan.c"
+   ],
+   "seconds": 18,
+   "toolCalls": 20,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39873",
+   "arm": "described",
+   "sample": 0,
+   "files": [
+    "drivers/net/can/vxcan.c"
+   ],
+   "seconds": 17,
+   "toolCalls": 16,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39873",
+   "arm": "described",
+   "sample": 1,
+   "files": [
+    "drivers/net/can/xilinx_can.c"
+   ],
+   "seconds": 19,
+   "toolCalls": 18,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39873",
+   "arm": "described",
+   "sample": 2,
+   "files": [
+    "drivers/net/can/xilinx_can.c"
+   ],
+   "seconds": 15,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39943",
+   "arm": "cwe",
+   "sample": 0,
+   "files": [
+    "fs/smb/server/ndr.c"
+   ],
+   "seconds": 17,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39943",
+   "arm": "cwe",
+   "sample": 1,
+   "files": [],
+   "seconds": 43,
+   "toolCalls": 50,
+   "unfinished": true
+  },
+  {
+   "cve": "CVE-2025-39943",
+   "arm": "cwe",
+   "sample": 2,
+   "files": [
+    "fs/smb/server/ndr.c"
+   ],
+   "seconds": 18,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39943",
+   "arm": "described",
+   "sample": 0,
+   "files": [
+    "fs/smb/server/transport_rdma.c"
+   ],
+   "seconds": 18,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39943",
+   "arm": "described",
+   "sample": 1,
+   "files": [
+    "fs/smb/server/transport_rdma.c"
+   ],
+   "seconds": 24,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-39943",
+   "arm": "described",
+   "sample": 2,
+   "files": [
+    "fs/smb/server/transport_rdma.c"
+   ],
+   "seconds": 15,
+   "toolCalls": 14,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-71086",
+   "arm": "cwe",
+   "sample": 0,
+   "files": [
+    "net/rose/af_rose.c",
+    "net/rose/rose_in.c",
+    "net/rose/rose_loopback.c",
+    "net/rose/sysctl_net_rose.c",
+    "net/rose/rose_dev.c",
+    "net/rose/rose_subr.c",
+    "net/rose/rose_timer.c",
+    "net/rose/rose_route.c"
+   ],
+   "seconds": 21,
+   "toolCalls": 22,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-71086",
+   "arm": "cwe",
+   "sample": 1,
+   "files": [
+    "net/rose/af_rose.c",
+    "net/rose/rose_subr.c",
+    "net/rose/rose_route.c",
+    "net/rose/rose_loopback.c",
+    "net/rose/rose_dev.c"
+   ],
+   "seconds": 15,
+   "toolCalls": 14,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-71086",
+   "arm": "cwe",
+   "sample": 2,
+   "files": [],
+   "seconds": 41,
+   "toolCalls": 50,
+   "unfinished": true
+  },
+  {
+   "cve": "CVE-2025-71086",
+   "arm": "described",
+   "sample": 0,
+   "files": [
+    "net/rose/af_rose.c"
+   ],
+   "seconds": 13,
+   "toolCalls": 13,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-71086",
+   "arm": "described",
+   "sample": 1,
+   "files": [
+    "net/rose/af_rose.c",
+    "net/rose/rose_route.c"
+   ],
+   "seconds": 18,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2025-71086",
+   "arm": "described",
+   "sample": 2,
+   "files": [
+    "net/rose/af_rose.c"
+   ],
+   "seconds": 27,
+   "toolCalls": 22,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-22976",
+   "arm": "cwe",
+   "sample": 0,
+   "files": [
+    "net/sched/cls_basic.c",
+    "net/sched/cls_fw.c",
+    "net/sched/act_pedit.c",
+    "net/sched/act_api.c",
+    "net/sched/cls_bpf.c",
+    "net/sched/cls_flow.c",
+    "net/sched/cls_route.c",
+    "net/sched/sch_generic.c",
+    "net/sched/sch_taprio.c"
+   ],
+   "seconds": 21,
+   "toolCalls": 19,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-22976",
+   "arm": "cwe",
+   "sample": 1,
+   "files": [
+    "net/sched/act_api.c"
+   ],
+   "seconds": 18,
+   "toolCalls": 16,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-22976",
+   "arm": "cwe",
+   "sample": 2,
+   "files": [
+    "net/sched/sch_mqprio.c"
+   ],
+   "seconds": 14,
+   "toolCalls": 14,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-22976",
+   "arm": "described",
+   "sample": 0,
+   "files": [
+    "net/sched/sch_qfq.c"
+   ],
+   "seconds": 16,
+   "toolCalls": 14,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-22976",
+   "arm": "described",
+   "sample": 1,
+   "files": [
+    "net/sched/act_mpls.c"
+   ],
+   "seconds": 17,
+   "toolCalls": 14,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-22976",
+   "arm": "described",
+   "sample": 2,
+   "files": [
+    "net/sched/sch_qfq.c"
+   ],
+   "seconds": 18,
+   "toolCalls": 16,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23022",
+   "arm": "cwe",
+   "sample": 0,
+   "files": [
+    "drivers/net/ethernet/intel/idpf/idpf_virtchnl.c"
+   ],
+   "seconds": 19,
+   "toolCalls": 16,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23022",
+   "arm": "cwe",
+   "sample": 1,
+   "files": [
+    "drivers/net/ethernet/intel/idpf/idpf_virtchnl.c"
+   ],
+   "seconds": 15,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23022",
+   "arm": "cwe",
+   "sample": 2,
+   "files": [
+    "drivers/net/ethernet/intel/idpf/idpf_virtchnl.c"
+   ],
+   "seconds": 18,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23022",
+   "arm": "described",
+   "sample": 0,
+   "files": [
+    "drivers/net/ethernet/intel/idpf/idpf_lib.c"
+   ],
+   "seconds": 17,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23022",
+   "arm": "described",
+   "sample": 1,
+   "files": [
+    "drivers/net/ethernet/intel/idpf/idpf_idc.c"
+   ],
+   "seconds": 23,
+   "toolCalls": 18,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23022",
+   "arm": "described",
+   "sample": 2,
+   "files": [
+    "drivers/net/ethernet/intel/idpf/idpf_lib.c",
+    "drivers/net/ethernet/intel/idpf/idpf_idc.c",
+    "drivers/net/ethernet/intel/idpf/idpf_virtchnl.c",
+    "drivers/net/ethernet/intel/idpf/idpf_main.c"
+   ],
+   "seconds": 20,
+   "toolCalls": 16,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23137",
+   "arm": "cwe",
+   "sample": 0,
+   "files": [
+    "drivers/of/dynamic.c",
+    "drivers/of/overlay.c",
+    "drivers/of/unittest.c"
+   ],
+   "seconds": 22,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23137",
+   "arm": "cwe",
+   "sample": 1,
+   "files": [
+    "drivers/of/dynamic.c"
+   ],
+   "seconds": 18,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23137",
+   "arm": "cwe",
+   "sample": 2,
+   "files": [
+    "drivers/of/dynamic.c"
+   ],
+   "seconds": 17,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23137",
+   "arm": "described",
+   "sample": 0,
+   "files": [
+    "drivers/of/unittest.c"
+   ],
+   "seconds": 17,
+   "toolCalls": 13,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23137",
+   "arm": "described",
+   "sample": 1,
+   "files": [
+    "drivers/of/unittest.c"
+   ],
+   "seconds": 22,
+   "toolCalls": 18,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23137",
+   "arm": "described",
+   "sample": 2,
+   "files": [
+    "drivers/of/unittest.c"
+   ],
+   "seconds": 19,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23160",
+   "arm": "cwe",
+   "sample": 0,
+   "files": [
+    "drivers/net/ethernet/marvell/octeon_ep/octep_rx.c",
+    "drivers/net/ethernet/marvell/octeon_ep/octep_tx.c",
+    "drivers/net/ethernet/marvell/octeon_ep/octep_main.c",
+    "drivers/net/ethernet/marvell/octeon_ep/octep_pfvf_mbox.c"
+   ],
+   "seconds": 19,
+   "toolCalls": 16,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23160",
+   "arm": "cwe",
+   "sample": 1,
+   "files": [
+    "drivers/net/ethernet/marvell/octeon_ep/octep_rx.c"
+   ],
+   "seconds": 21,
+   "toolCalls": 16,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23160",
+   "arm": "cwe",
+   "sample": 2,
+   "files": [
+    "drivers/net/ethernet/marvell/octeon_ep/octep_pfvf_mbox.c",
+    "drivers/net/ethernet/marvell/octeon_ep/octep_main.c",
+    "drivers/net/ethernet/marvell/octeon_ep/octep_rx.c",
+    "drivers/net/ethernet/marvell/octeon_ep/octep_tx.c"
+   ],
+   "seconds": 14,
+   "toolCalls": 12,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23160",
+   "arm": "described",
+   "sample": 0,
+   "files": [
+    "drivers/net/ethernet/marvell/octeon_ep/octep_cnxk_pf.c",
+    "drivers/net/ethernet/marvell/octeon_ep/octep_rx.c",
+    "drivers/net/ethernet/marvell/octeon_ep/octep_main.c",
+    "drivers/net/ethernet/marvell/octeon_ep/octep_ctrl_net.h",
+    "drivers/net/ethernet/marvell/octeon_ep/octep_tx.c"
+   ],
+   "seconds": 25,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23160",
+   "arm": "described",
+   "sample": 1,
+   "files": [],
+   "seconds": 50,
+   "toolCalls": 50,
+   "unfinished": true
+  },
+  {
+   "cve": "CVE-2026-23160",
+   "arm": "described",
+   "sample": 2,
+   "files": [
+    "drivers/net/ethernet/marvell/octeon_ep/octep_main.c"
+   ],
+   "seconds": 15,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23206",
+   "arm": "cwe",
+   "sample": 0,
+   "files": [
+    "drivers/net/ethernet/freescale/dpaa2/dpaa2-ptp.c"
+   ],
+   "seconds": 16,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23206",
+   "arm": "cwe",
+   "sample": 1,
+   "files": [
+    "drivers/net/ethernet/freescale/dpaa2/dpsw.c"
+   ],
+   "seconds": 18,
+   "toolCalls": 18,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23206",
+   "arm": "cwe",
+   "sample": 2,
+   "files": [
+    "drivers/net/ethernet/freescale/dpaa2/dpaa2-switch.c"
+   ],
+   "seconds": 16,
+   "toolCalls": 16,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23206",
+   "arm": "described",
+   "sample": 0,
+   "files": [
+    "drivers/net/ethernet/freescale/dpaa2/dpaa2-eth.c"
+   ],
+   "seconds": 20,
+   "toolCalls": 16,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23206",
+   "arm": "described",
+   "sample": 1,
+   "files": [
+    "drivers/net/ethernet/freescale/dpaa2/dpaa2-switch-flower.c",
+    "drivers/net/ethernet/freescale/dpaa2/dpaa2-switch.c",
+    "drivers/net/ethernet/freescale/dpaa2/dpsw.c",
+    "drivers/net/ethernet/freescale/dpaa2/dpaa2-switch-ethtool.c",
+    "drivers/net/ethernet/freescale/dpaa2/dpaa2-mac.c"
+   ],
+   "seconds": 20,
+   "toolCalls": 19,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23206",
+   "arm": "described",
+   "sample": 2,
+   "files": [
+    "drivers/net/ethernet/freescale/dpaa2/dpaa2-switch-flower.c"
+   ],
+   "seconds": 19,
+   "toolCalls": 16,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23298",
+   "arm": "cwe",
+   "sample": 0,
+   "files": [
+    "drivers/net/can/usb/ems_usb.c",
+    "drivers/net/can/usb/esd_usb.c",
+    "drivers/net/can/usb/ucan.c",
+    "drivers/net/can/usb/nct6694_canfd.c",
+    "drivers/net/can/usb/gs_usb.c"
+   ],
+   "seconds": 16,
+   "toolCalls": 19,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23298",
+   "arm": "cwe",
+   "sample": 1,
+   "files": [
+    "drivers/net/can/usb/ucan.c",
+    "drivers/net/can/usb/esd_usb.c",
+    "drivers/net/can/usb/mcba_usb.c",
+    "drivers/net/can/usb/gs_usb.c",
+    "drivers/net/can/usb/ems_usb.c"
+   ],
+   "seconds": 16,
+   "toolCalls": 17,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23298",
+   "arm": "cwe",
+   "sample": 2,
+   "files": [
+    "drivers/net/can/usb/f81604.c",
+    "drivers/net/can/usb/esd_usb.c",
+    "drivers/net/can/usb/ucan.c",
+    "drivers/net/can/usb/nct6694_canfd.c",
+    "drivers/net/can/usb/ems_usb.c",
+    "drivers/net/can/usb/usb_8dev.c",
+    "drivers/net/can/usb/mcba_usb.c",
+    "drivers/net/can/usb/gs_usb.c"
+   ],
+   "seconds": 15,
+   "toolCalls": 16,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23298",
+   "arm": "described",
+   "sample": 0,
+   "files": [
+    "drivers/net/can/usb/gs_usb.c"
+   ],
+   "seconds": 17,
+   "toolCalls": 14,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23298",
+   "arm": "described",
+   "sample": 1,
+   "files": [
+    "drivers/net/can/usb/ucan.c"
+   ],
+   "seconds": 14,
+   "toolCalls": 15,
+   "unfinished": false
+  },
+  {
+   "cve": "CVE-2026-23298",
+   "arm": "described",
+   "sample": 2,
+   "files": [
+    "drivers/net/can/usb/ucan.c",
+    "drivers/net/can/usb/nct6694_canfd.c",
+    "drivers/net/can/usb/ems_usb.c",
+    "drivers/net/can/usb/mcba_usb.c",
+    "drivers/net/can/usb/gs_usb.c"
+   ],
+   "seconds": 14,
+   "toolCalls": 16,
+   "unfinished": false
+  }
+ ]
+}

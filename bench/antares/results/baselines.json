@@ -1,0 +1,320 @@
+{
+ "schema": "zeroday.antares-bench.baselines/v1",
+ "cases": [
+  {
+   "caseId": "GHSA-q2vg-7qgx-x5fc",
+   "sourceFiles": 800,
+   "largest": [
+    "app/src/protyle/wysiwyg/index.ts",
+    "kernel/model/attribute_view.go",
+    "app/src/layout/dock/agent/AgentChat.ts"
+   ]
+  },
+  {
+   "caseId": "GHSA-p6gw-4frg-j7jw",
+   "sourceFiles": 50,
+   "largest": [
+    "wsgidav/request_server.py",
+    "wsgidav/dav_provider.py",
+    "wsgidav/util.py"
+   ]
+  },
+  {
+   "caseId": "GHSA-v8fg-2rw7-q452",
+   "sourceFiles": 129,
+   "largest": [
+    "src/model.js",
+    "src/dialects/abstract/query-generator.js",
+    "src/sequelize.js"
+   ]
+  },
+  {
+   "caseId": "GHSA-6rf4-v2fh-m6p4",
+   "sourceFiles": 71,
+   "largest": [
+    "src/lib/core.js",
+    "src/lib/util.js",
+    "src/plugins/submenu/table.js"
+   ]
+  },
+  {
+   "caseId": "GHSA-xpjq-3w4w-w5wr",
+   "sourceFiles": 262,
+   "largest": [
+    "lightrag/kg/postgres_impl.py",
+    "lightrag/lightrag.py",
+    "lightrag/operate.py"
+   ]
+  },
+  {
+   "caseId": "GHSA-3rm2-h79c-8qw6",
+   "sourceFiles": 134,
+   "largest": [
+    "packages/MdEditor/composition.ts",
+    "dev/Preview/index.tsx",
+    "packages/MdEditor/utils/scroll-auto.ts"
+   ]
+  },
+  {
+   "caseId": "GHSA-g28h-2cmm-rj9x",
+   "sourceFiles": 45,
+   "largest": [
+    "libs/ai-endpoints/langchain_nvidia_ai_endpoints/chat_models.py",
+    "libs/ai-endpoints/langchain_nvidia_ai_endpoints/_statics.py",
+    "libs/langgraph/langchain_nvidia_langgraph/builder/builder.py"
+   ]
+  },
+  {
+   "caseId": "GHSA-vr5f-w35q-98jp",
+   "sourceFiles": 599,
+   "largest": [
+    "ui/app/src/components/secrets/SecretEditorForm.tsx",
+    "internal/api/impl/proxy/proxy.go",
+    "ui/app/src/views/projects/ProjectTabs.tsx"
+   ]
+  },
+  {
+   "caseId": "GHSA-cv3r-c5h8-f4g5",
+   "sourceFiles": 40,
+   "largest": [
+    "index.ts",
+    "schemas.ts",
+    "tools/registry.ts"
+   ]
+  },
+  {
+   "caseId": "GHSA-jpf4-98qj-qr67",
+   "sourceFiles": 475,
+   "largest": [
+    "pkg/protocols/http/request.go",
+    "cmd/nuclei/main.go",
+    "pkg/types/types.go"
+   ]
+  },
+  {
+   "caseId": "GHSA-q69g-4hcv-6jg4",
+   "sourceFiles": 13,
+   "largest": [
+    "src/builders.ts",
+    "src/cli.ts",
+    "jest.config.js"
+   ]
+  },
+  {
+   "caseId": "GHSA-4x45-gxvp-6283",
+   "sourceFiles": 146,
+   "largest": [
+    "packages/cli/src/commands/build.ts",
+    "packages/core/src/upload.ts",
+    "packages/core/src/config.ts"
+   ]
+  },
+  {
+   "caseId": "GHSA-756x-9hf6-q4h4",
+   "sourceFiles": 892,
+   "largest": [
+    "omnigent/server/routes/sessions.py",
+    "omnigent/runner/app.py",
+    "omnigent/cli.py"
+   ]
+  },
+  {
+   "caseId": "GHSA-mw6r-2hvm-4rp2",
+   "sourceFiles": 13,
+   "largest": [
+    "src/qwed_mcp/tools.py",
+    "src/qwed_mcp/security/provenance.py",
+    "src/qwed_mcp/security/risk_gateway.py"
+   ]
+  },
+  {
+   "caseId": "GHSA-3496-9g83-7v6x",
+   "sourceFiles": 22,
+   "largest": [
+    "sqlparse/keywords.py",
+    "sqlparse/sql.py",
+    "sqlparse/engine/grouping.py"
+   ]
+  },
+  {
+   "caseId": "GHSA-2vh9-42vm-xmv2",
+   "sourceFiles": 1067,
+   "largest": [
+    "src/turbomind/kernels/linear_attn/kernel/sm_90/fused_fwd.h",
+    "src/turbomind/kernels/linear_attn/kernel/sm_120/fused_fwd.h",
+    "lmdeploy/pytorch/engine/model_agent/agent.py"
+   ]
+  },
+  {
+   "caseId": "GHSA-rhp5-r9x4-f5g2",
+   "sourceFiles": 302,
+   "largest": [
+    "nltk/stem/snowball.py",
+    "nltk/corpus/reader/framenet.py",
+    "nltk/downloader.py"
+   ]
+  },
+  {
+   "caseId": "GHSA-h7vf-4x9w-h99v",
+   "sourceFiles": 75,
+   "largest": [
+    "registry/remote/repository.go",
+    "content/file/file.go",
+    "content/oci/oci.go"
+   ]
+  },
+  {
+   "caseId": "GHSA-p2w3-6x73-2f6x",
+   "sourceFiles": 113,
+   "largest": [
+    "internal/deploy/deployer.go",
+    "internal/k8s/client.go",
+    "internal/web/notifications.go"
+   ]
+  },
+  {
+   "caseId": "GHSA-998g-7v5w-cr7g",
+   "sourceFiles": 67,
+   "largest": [
+    "defaultmodules/calendar/calendar.js",
+    "js/main.js",
+    "defaultmodules/weather/providers/openmeteo.js"
+   ]
+  },
+  {
+   "caseId": "GHSA-h5g6-xmh4-hc37",
+   "sourceFiles": 137,
+   "largest": [
+    "internal/server/router.go",
+    "internal/metadata/metadata.go",
+    "internal/server/app_apis.go"
+   ]
+  },
+  {
+   "caseId": "GHSA-8w27-c4vc-88q9",
+   "sourceFiles": 927,
+   "largest": [
+    "atc/atccmd/command.go",
+    "atc/db/build.go",
+    "atc/metric/emitter/prometheus.go"
+   ]
+  },
+  {
+   "caseId": "GHSA-xxhq-69mf-w8cr",
+   "sourceFiles": 279,
+   "largest": [
+    "internal/database/repo.go",
+    "internal/database/users.go",
+    "web/src/pages/repo/Commit.tsx"
+   ]
+  },
+  {
+   "caseId": "GHSA-89vx-jh4q-vg3w",
+   "sourceFiles": 134,
+   "largest": [
+    "src/handlers/record/record-handler.ts",
+    "src/config/config-initialiser.ts",
+    "src/listen/listener-registry.ts"
+   ]
+  },
+  {
+   "caseId": "GHSA-w89x-c962-c44g",
+   "sourceFiles": 315,
+   "largest": [
+    "inventory/setting.go",
+    "routers/router.go",
+    "pkg/webdav/internal/xml/xml.go"
+   ]
+  },
+  {
+   "caseId": "GHSA-4h97-p9wq-chqj",
+   "sourceFiles": 258,
+   "largest": [
+    "lemur/certificates/views.py",
+    "lemur/certificates/service.py",
+    "lemur/certificates/cli.py"
+   ]
+  },
+  {
+   "caseId": "GHSA-vq6g-g6c7-5f2j",
+   "sourceFiles": 194,
+   "largest": [
+    "social_core/backends/oauth.py",
+    "social_core/backends/saml.py",
+    "social_core/backends/open_id_connect.py"
+   ]
+  },
+  {
+   "caseId": "GHSA-v667-gc2r-2xm7",
+   "sourceFiles": 156,
+   "largest": [
+    "sample/notify.js",
+    "sample/notify.py",
+    "src/pages/crontab/index.tsx"
+   ]
+  },
+  {
+   "caseId": "GHSA-6765-c87h-8mrf",
+   "sourceFiles": 445,
+   "largest": [
+    "pkg/config/dynamic/middlewares.go",
+    "pkg/provider/kubernetes/crd/kubernetes.go",
+    "pkg/provider/kubernetes/gateway/kubernetes.go"
+   ]
+  },
+  {
+   "caseId": "GHSA-jx63-h26r-8cph",
+   "sourceFiles": 682,
+   "largest": [
+    "backend/src/applications/shares/services/shares-manager.service.ts",
+    "backend/src/applications/shares/services/shares-queries.service.ts",
+    "frontend/src/app/applications/spaces/components/spaces-browser.component.ts"
+   ]
+  },
+  {
+   "caseId": "GHSA-29g2-3rmr-qm68",
+   "sourceFiles": 206,
+   "largest": [
+    "packages/kit/src/runtime/client/client.js",
+    "packages/kit/src/exports/vite/index.js",
+    "packages/kit/src/core/postbuild/entities.js"
+   ]
+  },
+  {
+   "caseId": "GHSA-8j4g-w8fx-2239",
+   "sourceFiles": 245,
+   "largest": [
+    "src/types.ts",
+    "src/jsx/intrinsic-elements.ts",
+    "src/jsx/dom/render.ts"
+   ]
+  },
+  {
+   "caseId": "GHSA-8cw4-87c7-c6xx",
+   "sourceFiles": 230,
+   "largest": [
+    "packages/csv-parse/lib/api/index.js",
+    "packages/csv-parse/lib/api/normalize_options.js",
+    "packages/csv-stringify/lib/api/index.js"
+   ]
+  },
+  {
+   "caseId": "GHSA-vmg4-6gfg-83qx",
+   "sourceFiles": 774,
+   "largest": [
+    "packages/apostrophe/modules/@apostrophecms/doc-type/index.js",
+    "packages/apostrophe/modules/@apostrophecms/page/index.js",
+    "packages/apostrophe/modules/@apostrophecms/schema/index.js"
+   ]
+  },
+  {
+   "caseId": "GHSA-3rrr-jr9j-h3q3",
+   "sourceFiles": 607,
+   "largest": [
+    "packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/direction/materializedGeometry.ts",
+    "packages/mermaid/src/rendering-util/layout-algorithms/swimlanes/orthogonalRouter/router.ts",
+    "packages/mermaid/src/diagrams/sequence/sequenceRenderer.ts"
+   ]
+  }
+ ]
+}
