@@ -240,7 +240,7 @@ reviewable comment:
 ```yaml
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
-      - uses: pandeyaby/ZERODAY/.github/actions/zeroday-locate-gate@v1.2.1
+      - uses: pandeyaby/ZERODAY/.github/actions/zeroday-locate-gate@v1.2.2
         with:
           mode: rules
           repo: .

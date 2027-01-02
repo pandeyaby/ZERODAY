@@ -5,6 +5,11 @@ All notable changes to ZERODAY. The stable surface is defined in
 
 ## Unreleased
 
+## 1.2.2
+
+Documentation and benchmarks only; the tool is the same as 1.2.1. The README on npm
+now carries the corrected Antares claims.
+
 ### Changed
 - **New demo video**: `guard`, then Antares-1B reviewing a real change on a GPU, with
   the commands it runs and the measured GPU load. The narration uses a voice model
