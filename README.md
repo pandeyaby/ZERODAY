@@ -51,7 +51,7 @@ Without a change to look at, `zeroday locate` searches a whole repository:
 | **Antares-1B, one run** | **26%** | **31%** |
 | Antares-1B, two runs merged (`--samples 2`) | 29% | 36% |
 | Antares-1B on the 4 weakness types rules can't scan (rules: 0%) | 14% | 22% |
-| For comparison: always the largest source files (on those 4 types: 17%, 25%) | 14% | 17% |
+| For comparison: always the largest source files (on those 4 types: 17%, 33%) | 14% | 20% |
 
 What the data supports: searching a whole repository, Antares is far better than a
 random guess (1%), but at 35 cases its lead over the rules, and over simply opening the

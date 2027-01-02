@@ -11,7 +11,7 @@ Model: `fdtn-ai/antares-1b` via `cisco-antares-cli`.
 | | All: Hit@1 | All: Hit@3 | No rules: Hit@1 | No rules: Hit@3 |
 |---|---:|---:|---:|---:|
 | Random source file | 1% <sub>1–2</sub> | 4% <sub>2–6</sub> | 0% <sub>0–1</sub> | 1% <sub>1–2</sub> |
-| Largest source files | 14% <sub>3–26</sub> | 17% <sub>6–31</sub> | 17% <sub>0–42</sub> | 25% <sub>0–50</sub> |
+| Largest source files | 14% <sub>3–26</sub> | 20% <sub>9–34</sub> | 17% <sub>0–42</sub> | 33% <sub>8–58</sub> |
 | **Antares-1B alone** | 26% <sub>16–36</sub> | 31% <sub>21–43</sub> | 14% <sub>6–22</sub> | 22% <sub>8–36</sub> |
 
 Antares against the largest files, Hit@1: +11 points (95% CI −4 to +27) over all cases, −3 points (95% CI −28 to +17) on the weaknesses without rules (12 cases).

@@ -53,10 +53,12 @@ function fetchTrees(): void {
     git("fetch", "-q", "--depth=1", "--filter=tree:0", "origin", c.parentCommit);
     const names = git("ls-tree", `${c.parentCommit}:${c.scope}`).toString().split("\n").filter((l) => /^100/.test(l)).map((l) => l.split("\t")[1]!);
     const tar = git("archive", "--format=tar", c.parentCommit, "--", ...names.map((n) => `${c.scope}/${n}`));
-    fs.rmSync(out, { recursive: true, force: true });
-    fs.mkdirSync(out, { recursive: true });
-    const untar = spawnSync("tar", ["-xf", "-", "-C", out], { input: tar });
+    const part = `${out}.part`; // renamed when complete, so an interrupted download is not reused
+    for (const d of [out, part]) fs.rmSync(d, { recursive: true, force: true });
+    fs.mkdirSync(part, { recursive: true });
+    const untar = spawnSync("tar", ["-xf", "-", "-C", part], { input: tar });
     if (untar.status !== 0) throw new Error(`tar: ${untar.stderr}`);
+    fs.renameSync(part, out);
     console.log(`${path.basename(out)}  ${c.cve}  ${c.scope}: ${files(c).length} C files`);
   }
 }
