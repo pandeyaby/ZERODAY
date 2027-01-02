@@ -41,6 +41,8 @@ stopped by the rules, then Antares-1B reviewing a real authorization flaw on an 
 A40. You see every command it runs and the measured GPU load, at real speed. The GPU
 session cost $0.03.
 
+https://github.com/user-attachments/assets/81dc6b2b-e834-4677-b735-53043006d59d
+
 Without a change to look at, `zeroday locate` searches a whole repository:
 
 | Fixed file ranked #1 · [35 real advisories, 3 runs each](./docs/antares-benchmark.md) | Hit@1 | Top 3 |
