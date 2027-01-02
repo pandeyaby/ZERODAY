@@ -256,6 +256,30 @@ function antaresVsRulesLine(): string {
   );
 }
 
+/** What guessing scores on the same cases (bench/antares/baselines.py): a random source file, the largest ones. */
+function guessingLines(): string[] {
+  const file = path.join(ROOT, "bench/antares/results/baselines.json");
+  const base = new Map((JSON.parse(fs.readFileSync(file, "utf8")) as { cases: Array<{ caseId: string; sourceFiles: number; largest: string[] }> }).cases.map((b) => [b.caseId, b]));
+  const random = (c: Case, k: number) => {
+    const n = base.get(c.id)!.sourceFiles;
+    let miss = 1;
+    for (let i = 0; i < k; i++) miss *= Math.max(0, n - c.groundTruth.length - i) / Math.max(1, n - i);
+    return 1 - miss;
+  };
+  const largest = (c: Case, k: number) => Number(base.get(c.id)!.largest.slice(0, k).some((f) => c.groundTruth.includes(f)));
+  const antares = (c: Case, k: number) => perCase(okRuns("antares", (x) => x.id === c.id), (r) => Number(k === 1 ? r.hitAt1 : r.hitAt3)).get(c.id) ?? 0;
+  const cell = (v: number[]) => `${Math.round((100 * v.reduce((a, b) => a + b, 0)) / v.length)}%${ci(bootstrapMean(v))}`;
+  const out = ["| | All: Hit@1 | All: Hit@3 | No rules: Hit@1 | No rules: Hit@3 |", "|---|---:|---:|---:|---:|"];
+  for (const [name, f] of [["Random source file", random], ["Largest source files", largest], ["**Antares-1B alone**", antares]] as const)
+    out.push(`| ${name} | ${[() => true, modelOnly].flatMap((g) => [1, 3].map((k) => cell(cases.filter(g).map((c) => f(c, k))))).join(" | ")} |`);
+  const d = (g: (c: Case) => boolean, k: number) => {
+    const v = cases.filter(g).map((c) => antares(c, k) - largest(c, k));
+    return diffText({ diff: v.reduce((a, b) => a + b, 0) / v.length, ci: bootstrapMean(v) });
+  };
+  out.push("", `Antares against the largest files, Hit@1: ${d(() => true, 1)} over all cases, ${d(modelOnly, 1)} on the weaknesses without rules (${cases.filter(modelOnly).length} cases).`);
+  return out;
+}
+
 /** Paired differences table rows. */
 function pairedRows(): string[] {
   const out: string[] = ["| Comparison | Cases | Group | Hit@1 difference <sub>95% CI</sub> | Hit@3 difference <sub>95% CI</sub> |", "|---|---:|---|---:|---:|"];
@@ -309,6 +333,17 @@ if (excludedCases.length || cases.some((c) => c.groundTruthDropped?.length)) {
   );
   lines.push("");
 }
+lines.push("## Against guessing");
+lines.push("");
+lines.push(...guessingLines());
+lines.push("");
+lines.push(
+  "Antares is far better than a random guess. Against a reviewer who simply opens the largest file first, it is ahead over all " +
+    "cases, but not by a measurable margin, and on the weaknesses without rules it is **no better**. The advantage over the rules there is " +
+    "real only because the rules do not answer at all. Tests, documentation, vendored, built and generated files are left out of the guesses " +
+    "([`baselines.py`](../bench/antares/baselines.py)). Added 2027-01-02, after the same check on [Linux kernel code](./kernel-benchmark.md).",
+);
+lines.push("");
 lines.push("## What this shows");
 lines.push("");
 lines.push(

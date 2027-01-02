@@ -50,13 +50,15 @@ Without a change to look at, `zeroday locate` searches a whole repository:
 | ZERODAY rules alone | 14% | 20% |
 | **Antares-1B, one run** | **26%** | **31%** |
 | Antares-1B, two runs merged (`--samples 2`) | 29% | 36% |
-| **Antares-1B on the 4 weakness types rules can't scan** (rules: 0%) | **14%** | **22%** |
+| Antares-1B on the 4 weakness types rules can't scan (rules: 0%) | 14% | 22% |
+| For comparison: always the largest source files (on those 4 types: 17%, 25%) | 14% | 17% |
 
-What the data supports: where the rules cannot look, Antares finds fixed files they
-cannot (+22 points in the top 3, a measurable difference). Elsewhere, at 35 cases, the
-gap between Antares and the rules — and between one and two Antares runs — is within
-the noise. Antares-1B's File F1 here is 0.24 (95% CI 0.15–0.34), consistent with the
-0.209 on its model card's own benchmark; 34 of the 35 fixes postdate its training data.
+What the data supports: searching a whole repository, Antares is far better than a
+random guess (1%), but at 35 cases its lead over the rules, and over simply opening the
+largest file, is within the noise. On the four weakness types without rules the largest
+file does as well. Reviewing a *change* is where Antares clearly adds something (above).
+Antares-1B's File F1 here is 0.24 (95% CI 0.15–0.34), consistent with the 0.209 on its
+model card's own benchmark; 34 of the 35 fixes postdate its training data.
 Intervals, paired differences, per-case results and caveats:
 [`docs/antares-benchmark.md`](./docs/antares-benchmark.md).
 
@@ -373,6 +375,7 @@ details: [`docs/paths.md`](./docs/paths.md#live-antares-opt-in) ·
 | Antares accuracy on real advisories | [`docs/antares-benchmark.md`](./docs/antares-benchmark.md) |
 | GitHub Action guide | [`docs/github-action.md`](./docs/github-action.md) |
 | Accuracy numbers and how they're measured | [`docs/benchmark.md`](./docs/benchmark.md) |
+| Antares on 24 Linux kernel CVEs (it does not beat simple baselines) | [`docs/kernel-benchmark.md`](./docs/kernel-benchmark.md) |
 | `guard` on real changes, next to Semgrep | [`docs/guard-benchmark.md`](./docs/guard-benchmark.md) |
 | Stable commands, outputs, exit codes, `report.json` schema | [`docs/stability.md`](./docs/stability.md) · [`CHANGELOG.md`](./CHANGELOG.md) |
 | Verify a release (signatures, SBOMs) | [`docs/verify-release.md`](./docs/verify-release.md) |

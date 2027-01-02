@@ -6,6 +6,18 @@ Model: `fdtn-ai/antares-1b` via `cisco-antares-cli`.
 
 **Ground-truth corrections.** A file the fix *added* does not exist in the vulnerable snapshot, so it cannot be ranked. One case is left out because its only fixed file was added by the fix: [GHSA-w6w4-rjh9-9r58](https://github.com/advisories/GHSA-w6w4-rjh9-9r58). [GHSA-xpjq-3w4w-w5wr](https://github.com/advisories/GHSA-xpjq-3w4w-w5wr) drops `markdownSanitizeSchema.ts`; [GHSA-mw6r-2hvm-4rp2](https://github.com/advisories/GHSA-mw6r-2hvm-4rp2) drops `safe_parser.py`. All runs are re-scored from their recorded ranked lists.
 
+## Against guessing
+
+| | All: Hit@1 | All: Hit@3 | No rules: Hit@1 | No rules: Hit@3 |
+|---|---:|---:|---:|---:|
+| Random source file | 1% <sub>1–2</sub> | 4% <sub>2–6</sub> | 0% <sub>0–1</sub> | 1% <sub>1–2</sub> |
+| Largest source files | 14% <sub>3–26</sub> | 17% <sub>6–31</sub> | 17% <sub>0–42</sub> | 25% <sub>0–50</sub> |
+| **Antares-1B alone** | 26% <sub>16–36</sub> | 31% <sub>21–43</sub> | 14% <sub>6–22</sub> | 22% <sub>8–36</sub> |
+
+Antares against the largest files, Hit@1: +11 points (95% CI −4 to +27) over all cases, −3 points (95% CI −28 to +17) on the weaknesses without rules (12 cases).
+
+Antares is far better than a random guess. Against a reviewer who simply opens the largest file first, it is ahead over all cases, but not by a measurable margin, and on the weaknesses without rules it is **no better**. The advantage over the rules there is real only because the rules do not answer at all. Tests, documentation, vendored, built and generated files are left out of the guesses ([`baselines.py`](../bench/antares/baselines.py)). Added 2027-01-02, after the same check on [Linux kernel code](./kernel-benchmark.md).
+
 ## What this shows
 
 - **Antares reaches weaknesses the rules cannot model.** Missing authorization, authentication, ReDoS and prototype pollution: the rules find nothing; Antares-1B puts a fixed file in the top 3 in 22% (95% CI 8–36) of runs (paired difference +22 points (95% CI +8 to +36), measurable). Where the rules do apply, Antares vs rules on Hit@1 is +10 points (95% CI −10 to +30); over all cases +11 points (95% CI −2 to +25) — not a measurable difference at this sample size.

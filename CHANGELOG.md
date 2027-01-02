@@ -11,6 +11,12 @@ All notable changes to ZERODAY. The stable surface is defined in
   licensed for commercial use.
 
 ### Docs
+- **Simple baselines for the Antares benchmarks.** Always naming the largest source file
+  scores 14% on the 35 advisories (Antares 26%, not a measurable difference) and does as
+  well as Antares on the four weakness types without rules. The README says so now.
+- **New: 24 Linux kernel CVEs** ([`docs/kernel-benchmark.md`](./docs/kernel-benchmark.md)). Told only
+  the weakness type, Antares names the fixed file first in 22% of runs: better than chance
+  (6%), not better than the largest file (29%).
 - **Corrected a claim about `guard --antares`:** Antares named the right weakness in
   22 of 47 real vulnerabilities. We had written "the right weakness and file", but
   `guard` shows suggestions for changed files only, and in that test those are the

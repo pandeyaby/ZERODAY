@@ -2,7 +2,7 @@
  * Can Antares find the file a Linux kernel security fix changed? 24 published, fixed CVEs (manifest.json).
  *
  *   npm run bench:kernel -- gpu        everything: files, baselines, Antares on your RunPod account, report
- *   npm run bench:kernel -- baselines  files and the two baselines that need no GPU
+ *   npm run bench:kernel -- baselines  files and the baselines that need no GPU
  *   npm run bench:kernel -- antares    Antares on an endpoint that is already up
  *   npm run bench:kernel -- report     results.json → docs/kernel-benchmark.md
  *
@@ -16,7 +16,7 @@ import os from "node:os";
 import path from "node:path";
 import { createInterface } from "node:readline/promises";
 import { connectAntares, sweepAntares } from "../../src/locate/antares-sweep";
-import { type Case, type Run, render, wordRank } from "./score";
+import { type Case, render, type Results, type Run, wordRank } from "./score";
 
 const DIR = __dirname;
 const ROOT = path.resolve(DIR, "../..");
@@ -65,7 +65,8 @@ function baselines() {
   return cases.map((c) => {
     const all = files(c);
     if (!all.includes(c.file)) throw new Error(`${c.cve}: ${c.file} is missing`);
-    return { cve: c.cve, files: all.length, words: wordRank(c.description, all, (f) => fs.readFileSync(path.join(treeOf(c), f), "utf8")).slice(0, 5) };
+    const size = (f: string) => fs.statSync(path.join(treeOf(c), f)).size;
+    return { cve: c.cve, files: all.length, words: wordRank(c.description, all, (f) => fs.readFileSync(path.join(treeOf(c), f), "utf8")).slice(0, 5), largest: [...all].sort((a, b) => size(b) - size(a) || a.localeCompare(b)).slice(0, 5) };
   });
 }
 
@@ -121,7 +122,7 @@ async function antares(): Promise<void> {
   write(model);
 }
 
-function write(model: string | null): void {
+function write(model: string): void {
   const runs = cases.flatMap((c) => ARMS.flatMap((arm) => Array.from({ length: SAMPLES }, (_, n) => runFile(c, arm, n)))).filter((f) => fs.existsSync(f)).map((f) => JSON.parse(fs.readFileSync(f, "utf8")) as Run);
   fs.writeFileSync(RESULTS, JSON.stringify({ schema: "zeroday.kernel-bench.results/v2", date: new Date().toISOString().slice(0, 10), model, samples: SAMPLES, baselines: baselines(), runs }, null, 1) + "\n");
   console.log(`${runs.length} of ${cases.length * ARMS.length * SAMPLES} reviews in ${path.relative(process.cwd(), RESULTS)}`);
@@ -153,9 +154,12 @@ async function main(): Promise<void> {
   if (cmd === "one") return one(a[0]!, a[1]!, Number(a[2]));
   if (cmd === "gpu") return gpu();
   if (cmd === "baselines" || cmd === "antares") fetchTrees();
-  if (cmd === "baselines") return write(null);
+  if (cmd === "baselines") {
+    const old = fs.existsSync(RESULTS) ? (JSON.parse(fs.readFileSync(RESULTS, "utf8")) as Results) : { date: "", model: null, samples: SAMPLES, runs: [] };
+    return fs.writeFileSync(RESULTS, JSON.stringify({ ...old, baselines: baselines() }, null, 1) + "\n");
+  }
   if (cmd === "antares") return antares();
-  if (cmd === "report") return fs.writeFileSync(path.join(ROOT, "docs/kernel-benchmark.md"), render(cases, JSON.parse(fs.readFileSync(RESULTS, "utf8"))));
+  if (cmd === "report") return fs.writeFileSync(path.join(ROOT, "docs/kernel-benchmark.md"), render(cases, JSON.parse(fs.readFileSync(RESULTS, "utf8")), fs.readFileSync(path.join(DIR, "reading.md"), "utf8").trim()));
   console.log("npm run bench:kernel -- gpu | baselines | antares | report");
 }
 

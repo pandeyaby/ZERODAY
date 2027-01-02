@@ -23,7 +23,7 @@ export interface Results {
   date: string;
   model: string | null;
   samples: number;
-  baselines: Array<{ cve: string; files: number; words: string[] }>;
+  baselines: Array<{ cve: string; files: number; words: string[]; largest: string[] }>;
   runs: Run[];
 }
 
@@ -65,22 +65,25 @@ export function hits(cases: Case[], r: Results, arm: string, k: number): number[
   return cases.map((c) => {
     const b = r.baselines.find((x) => x.cve === c.cve)!;
     if (arm === "chance") return Math.min(1, k / b.files);
+    if (arm === "largest") return Number(b.largest.slice(0, k).includes(c.file));
     if (arm === "words") return Number(b.words.slice(0, k).includes(c.file));
     return r.runs.filter((x) => x.cve === c.cve && x.arm === arm && x.files.slice(0, k).includes(c.file)).length / r.samples;
   });
 }
 
 const pct = ([m, lo, hi]: [number, number, number]) => `${Math.round(m * 100)}% <sub>${Math.round(lo * 100)}–${Math.round(hi * 100)}</sub>`;
-const signed = ([m, lo, hi]: [number, number, number]) => `${m >= 0 ? "+" : "−"}${Math.abs(Math.round(m * 100))} points (95% ${Math.round(lo * 100)} to ${Math.round(hi * 100)})`;
+const n = (x: number) => String(Math.round(x * 100)).replace("-", "−");
+const signed = ([m, lo, hi]: [number, number, number]) => `${m >= 0 ? "+" : "−"}${Math.abs(Math.round(m * 100))} points (95% ${n(lo)} to ${n(hi)})`;
 
 export const ROWS: Array<[string, string]> = [
   ["chance", "Random guess"],
+  ["largest", "Always the largest files"],
   ["cwe", "**Antares-1B**, told only the weakness type"],
   ["words", "Text search for the description's words"],
   ["described", "**Antares-1B**, told the description too"],
 ];
 
-export function render(cases: Case[], r: Results): string {
+export function render(cases: Case[], r: Results, reading: string): string {
   const diff = (a: string, b: string, k: number) => {
     const x = hits(cases, r, a, k), y = hits(cases, r, b, k);
     return interval(x.map((v, i) => v - y[i]!));
@@ -100,12 +103,14 @@ ${ROWS.map(([arm, name]) => `| ${name} | ${pct(interval(hits(cases, r, arm, 1)))
 Percentages carry a 95% interval over CVEs. Measured ${r.date}, \`${r.model}\`.
 
 - Weakness type only, against a random guess: ${signed(diff("cwe", "chance", 1))} first, ${signed(diff("cwe", "chance", 3))} in three.
+- Weakness type only, against the largest files: ${signed(diff("cwe", "largest", 1))} first, ${signed(diff("cwe", "largest", 3))} in three.
 - With the description, against text search: ${signed(diff("described", "words", 1))} first, ${signed(diff("described", "words", 3))} in three.
-- ${r.runs.length} of ${planned} reviews ran; ${unfinished} broke off. Both count as misses unless the file was named.
+- ${r.runs.length} of ${planned} reviews ran; ${unfinished} broke off. A review without an answer counts as a miss.
+- Antares named ${mean(r.runs.map((x) => x.files.length)).toFixed(1)} files per review on average, so "in the first three" favors the baselines, which always name three.
 - A review took ${secs[Math.floor(secs.length / 2)] ?? 0} seconds in the median.
 - ZERODAY's rules have no model of these weaknesses in C and do not read it.
 
-{{READING}}
+${reading}
 
 ## How it is measured
 
@@ -116,6 +121,8 @@ Percentages carry a 95% interval over CVEs. Measured ${r.date}, \`${r.model}\`.
   the median. The fix is never fetched, and the model does not see the CVE number.
 - **Text search** ranks files by how many of the description's words they contain, rare words first. It shows
   how much the sentence alone gives away: in ${cases.filter((c) => c.functions.some((f) => c.description.includes(f.replace(/^_+/, "")))).length} of ${cases.length} it names the fixed function.
+- **Largest files** is the other rival without a model: large files collect more bugs. We added it after seeing
+  the results, because random guessing alone made Antares look better than it should.
 
 **Limits.** The folder is given, so this is not a search through the whole kernel. Antares names files, not
 functions, so functions are not scored. ${cases.length} cases allow only large differences to show.
@@ -124,8 +131,8 @@ functions, so functions are not scored. ${cases.length} cases allow only large d
 | --- | --- | --- | --- | --- | --- |
 ${cases.map((c) => {
     const b = r.baselines.find((x) => x.cve === c.cve)!;
-    const n = (arm: string) => r.runs.filter((x) => x.cve === c.cve && x.arm === arm && x.files.slice(0, 3).includes(c.file)).length;
-    return `| ${c.cve} | ${c.cwe} | ${b.files} | ${b.words.slice(0, 3).includes(c.file) ? "yes" : "no"} | ${n("cwe")} of ${r.samples} | ${n("described")} of ${r.samples} |`;
+    const found = (arm: string) => r.runs.filter((x) => x.cve === c.cve && x.arm === arm && x.files.slice(0, 3).includes(c.file)).length;
+    return `| ${c.cve} | ${c.cwe} | ${b.files} | ${b.words.slice(0, 3).includes(c.file) ? "yes" : "no"} | ${found("cwe")} of ${r.samples} | ${found("described")} of ${r.samples} |`;
   }).join("\n")}
 
 "Yes" and the counts mean: fixed file among the first three.

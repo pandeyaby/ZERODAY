@@ -20,9 +20,9 @@ describe("kernel benchmark", () => {
   });
 
   it("counts a run without an answer as a miss, and the order Antares gave", () => {
-    const r: Results = { date: "", model: null, samples: 3, baselines: [{ cve: "X", files: 10, words: ["d/a.c", "d/b.c"] }], runs: [run("cwe", 0, ["d/b.c"]), run("cwe", 1, ["d/a.c", "d/b.c"])] };
-    assert.deepEqual(["cwe", "described", "words", "chance"].map((a) => [hits(one, r, a, 1)[0], hits(one, r, a, 3)[0]]), [[1 / 3, 2 / 3], [0, 0], [0, 1], [0.1, 0.3]]);
-    assert.match(render(one, r), /2 of 6 reviews ran; 0 broke off/);
+    const r: Results = { date: "", model: null, samples: 3, baselines: [{ cve: "X", files: 10, words: ["d/a.c", "d/b.c"], largest: ["d/b.c"] }], runs: [run("cwe", 0, ["d/b.c"]), run("cwe", 1, ["d/a.c", "d/b.c"])] };
+    assert.deepEqual(["cwe", "described", "words", "chance", "largest"].map((a) => [hits(one, r, a, 1)[0], hits(one, r, a, 3)[0]]), [[1 / 3, 2 / 3], [0, 0], [0, 1], [0.1, 0.3], [1, 1]]);
+    assert.match(render(one, r, "text"), /2 of 6 reviews ran; 0 broke off/);
   });
 
   it("text search ranks by the description's rare words, not its common ones", () => {
