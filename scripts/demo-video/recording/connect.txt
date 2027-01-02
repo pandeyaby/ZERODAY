@@ -1,0 +1,4 @@
+ZERODAY connect: ~/shop
+  created   .git/hooks/pre-commit
+  created   .github/workflows/zeroday-guard.yml
+Next: commit .github/workflows/zeroday-guard.yml so everyone on the repository gets the check.

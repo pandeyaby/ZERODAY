@@ -28,19 +28,20 @@ leaves your machine or CI runner.
 Static rules answer the first question. The second needs a model:
 missing authorization, broken authentication and ReDoS have no pattern to match.
 On 47 real vulnerabilities of these kinds, where our rules and Semgrep CE found
-none, Antares [pointed to the right weakness and file in 22](./docs/guard-benchmark.md#what-antares-1b-adds).
+none, Antares [named the right weakness in 22](./docs/guard-benchmark.md#what-antares-1b-adds).
 [Antares-1B](https://cisco-foundation-ai.github.io/antares/), Cisco Foundation
 AI's model for finding vulnerable files, reads the change and
 suggests what to review. It never blocks. `zeroday antares up` starts it on your
 own GPU account in about 2 minutes.
 
-<a href="#demo"><img src="./docs/images/zeroday-demo-poster.png" alt="ZERODAY + Antares-1B demo video (3:32): antares up, then rules vs Antares on a real Traefik authentication advisory — rules say NOT SCANNED, Antares ranks the file the real fix changed first — then a whole-repo scan, the benchmark, and antares down" width="720"></a>
+<a href="./docs/media/zeroday-demo.mp4"><img src="./docs/images/zeroday-demo-poster.png" alt="ZERODAY + Antares-1B demo video, 3 minutes: Antares reviewing a real change on an NVIDIA A40, with the commands it runs on the left and the measured GPU load on the right" width="720"></a>
 
-<a id="demo"></a>▶ **The 3-minute demo** ([download MP4](./docs/media/zeroday-demo.mp4)) — every run in it is real:
-`antares up` on a RunPod A40 (ready in 2 minutes), a real authentication-bypass
-advisory, a scan of OWASP Juice Shop, and the benchmark. Total GPU cost: $0.53.
+<a id="demo"></a>▶ **The 3-minute demo** ([download MP4](./docs/media/zeroday-demo.mp4)): a commit
+stopped by the rules, then Antares-1B reviewing a real authorization flaw on an NVIDIA
+A40. You see every command it runs and the measured GPU load, at real speed. The GPU
+session cost $0.03.
 
-https://github.com/user-attachments/assets/abe2599a-498b-44f1-aa0e-84495c77ced5
+Without a change to look at, `zeroday locate` searches a whole repository:
 
 | Fixed file ranked #1 · [35 real advisories, 3 runs each](./docs/antares-benchmark.md) | Hit@1 | Top 3 |
 |---|---:|---:|
@@ -55,8 +56,7 @@ gap between Antares and the rules — and between one and two Antares runs — i
 the noise. Antares-1B's File F1 here is 0.24 (95% CI 0.15–0.34), consistent with the
 0.209 on its model card's own benchmark; 34 of the 35 fixes postdate its training data.
 Intervals, paired differences, per-case results and caveats:
-[`docs/antares-benchmark.md`](./docs/antares-benchmark.md). (The video shows the first
-single pass of an earlier 36-case set, which put two merged runs at 36%.)
+[`docs/antares-benchmark.md`](./docs/antares-benchmark.md).
 
 **How it decides.** By default there is no AI model involved: `--rules` parses
 JavaScript/TypeScript, Python, Java and Go with tree-sitter and traces request

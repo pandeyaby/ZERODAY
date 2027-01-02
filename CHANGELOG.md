@@ -5,6 +5,17 @@ All notable changes to ZERODAY. The stable surface is defined in
 
 ## Unreleased
 
+### Changed
+- **New demo video**: `guard`, then Antares-1B reviewing a real change on a GPU, with
+  the commands it runs and the measured GPU load. The narration uses a voice model
+  licensed for commercial use.
+
+### Docs
+- **Corrected a claim about `guard --antares`:** Antares named the right weakness in
+  22 of 47 real vulnerabilities. We had written "the right weakness and file", but
+  `guard` shows suggestions for changed files only, and in that test those are the
+  files of the fix, so the file part proved nothing. The count is unchanged.
+
 ## 1.2.1
 
 Everything in 1.2.0, which was released as a Docker image only, plus one fix. npm
@@ -35,7 +46,7 @@ of a change, and publishes how well `guard` does on real changes.
   authentication, ReDoS and prototype pollution. It never blocks, and the result
   says so when it did not run. `--antares-cwe` picks other weaknesses. On 47 real
   vulnerabilities where the rules and Semgrep CE found none, it named the right
-  weakness and file in 22 (47%); it also suggested something on 34% of ordinary changes.
+  weakness in 22 (47%); it also suggested something on 34% of ordinary changes.
 - **`guard` measured on real changes**, next to Semgrep CE:
   [`docs/guard-benchmark.md`](./docs/guard-benchmark.md). On 150 projects the rules
   were not tuned on, it catches 12% of real vulnerabilities (Semgrep CE: 8%, within
